@@ -6,6 +6,13 @@ An unofficial, fan-made **pixel-art map** of Stuart Turton's murder mystery. Wat
 
 ### 👉 [Open the map](https://aramtref.github.io/7-Deaths-of-Evelyn-Hardcastle-Map/)
 
+🎨 **Two looks, same story.** Switch any time with the **Look: Pixel / 3D** buttons at the top:
+
+- 👾 **Pixel**: a lit pixel-art dollhouse seen from above, with day and night lighting
+- 🏰 **3D**: an illustrated isometric model you can spin 360°, with both floors stacked
+
+The map remembers the look you picked.
+
 ---
 
 ## ⚠️ Spoiler warning
@@ -31,6 +38,7 @@ The final twists stay hidden behind the **Spoilers** button, and the map asks be
 | 🟡 **Aiden's hosts** | Highlight the bodies Aiden wakes up in |
 | 🔴 **Villains** | Highlight the footman and his allies (spoiler!) |
 | 🕯️ **19 years earlier** | Replay the morning Thomas died by the lake |
+| 🔄 **Spin the house (3D look)** | Drag to rotate the model all the way round |
 | 👗 **Costumes** | Michael's sun mask, Evelyn's ball gown, and two very different Plague Doctors |
 
 ---

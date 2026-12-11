@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 7½ Deaths of Evelyn Hardcastle, Hour by Hour (3D)</title>
+<meta name="claude:search" content="Interactive illustrated map of Blackheath, the manor in a murder-mystery novel, drawn as an isometric dollhouse: it shows where every character is at each hour of the day or in each chapter. You can follow a character, spin the map, see who is talking, hurt or dead, and reveal the ending only if you choose. Looks like a diorama with gardens, a lake and a forest, with a sky that changes with the time.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gótico de casa de campo inglesa, 1920, um jogo de detetive com tabuleiro
+   IDEA: a maquete do crime — um diorama isométrico de Blackheath com peões, como uma casa de bonecas aberta
+   PICTURE: o diorama ocupando a tela: casa sem telhado com móveis, 1º andar flutuando atrás, floresta, lago, portaria; céu e janelas mudam com a hora
+   COLOUR/TYPE: musgo profundo dominante, pedra-marfim de apoio, carmim só para narrador e disparo; Cinzel + Spectral
+   LAYOUT: título, maquete, linha do tempo/capítulos, peões e trajeto, editor */
+:root{color-scheme:light dark;--bg:light-dark(#e7eadf,#0d1411);--ink:light-dark(#15201a,#e8e5d8);--soft:light-dark(#4b5a50,#a6afa4);--card:light-dark(#f6f6ef,#15201b);--line:light-dark(#c7ccbc,#2a3930);--moss:#24392d;--blood:#b3122e;--bone:#efe8d5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Spectral,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--blood);outline-offset:2px}
+.band{padding:clamp(16px,3vw,32px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+#gate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 30%,rgba(40,22,14,.94),rgba(8,8,8,.97));font-family:Spectral,Georgia,serif}
+#gate .gbox{max-width:520px;background:#f4ecd4;color:#24180c;border:2px solid #6b4a22;border-radius:14px;padding:24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#gate h2{font:700 28px/1.1 Cinzel,serif;margin:4px 0 10px}#gate .gk{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7b5a2a}
+#gate .gw{background:#8b1a1a;color:#fff;padding:10px 12px;border-radius:8px}
+#gate .gb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#gate .gb button{flex:1 1 200px;min-height:44px;border-radius:10px;font:700 15px Spectral,serif;border:2px solid #24180c;background:#24180c;color:#f4ecd4;cursor:pointer}
+#gate #gYes{background:transparent;color:#8b1a1a;border-color:#8b1a1a}#gate .gs{font-size:13px;opacity:.75;margin:10px 0 0}
+.about{padding:14px 16px 28px}.about details{margin:8px 0}.about summary{font:700 18px Cinzel,serif;cursor:pointer}.about li{margin:4px 0}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT"><div class="gbox">
+<p class="gk">A fan-made companion map</p><h2 id="gateT">Blackheath, hour by hour</h2>
+<p>An interactive map of <i>The 7½ Deaths of Evelyn Hardcastle</i> by Stuart Turton: where every character is, hour by hour and chapter by chapter.</p>
+<p class="gw"><b>Spoiler warning.</b> Even the basic map shows who gets hurt, who dies and when. Read the book first if you can. The final twists stay hidden unless you choose to see them.</p>
+<div class="gb"><button id="gNo">Enter without the ending</button><button id="gYes">Enter with all spoilers</button></div>
+<p class="gs">You can change this later with the “Spoilers” button on the map.</p></div></div>
+
+
+<style>
+header.band{background:var(--moss);color:var(--bone);padding-bottom:16px}
+header h1{font-size:clamp(28px,4.6vw,46px)}
+.skin{float:right;display:flex;gap:4px;align-items:center;font:700 12px/1 system-ui,sans-serif;margin:4px 0 6px 12px}.skin a{padding:6px 10px;border:2px solid currentColor;border-radius:8px;color:inherit;text-decoration:none}.skin a[aria-current]{background:var(--bone);color:var(--moss)}
+header p{margin:.4em 0 0;max-width:62ch;opacity:.86}
+header .warn{display:inline-block;opacity:1;background:#b3122e;color:#fff;border-radius:10px;padding:6px 12px;font-size:14px;line-height:1.4;margin-top:10px}
+@media(max-width:600px){header.band{padding-top:12px;padding-bottom:10px}header p{font-size:14px;line-height:1.4}}
+</style>
+<header class="band"><div class="wrap">
+  <nav class="skin" aria-label="Appearance">Look: <a href="index.html" data-look="pixel">Pixel</a><a aria-current="page" data-look="3d">3D</a></nav>
+  <h1>The 7½ Deaths of Evelyn Hardcastle</h1>
+  <p class="warn">Warning: this map follows the whole book and contains spoilers for the mystery, including who dies. The ending's reveals only appear with the “Spoilers” button.</p>
+  <p>Where everyone was in <i>The 7½ Deaths of Evelyn Hardcastle</i>. Drag to wander the estate, pinch to zoom, tap a room or a character.</p>
+</div></header>
+
+<style>
+.stage{position:relative;height:min(calc(100svh - var(--barh,140px) - var(--hh,120px)),720px);min-height:380px;background:#1d2a26;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#map:active{cursor:grabbing}
+.tools{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px;max-height:calc(100% - 84px);overflow-y:auto}
+#moreBtn{display:none}.tools>*{flex-shrink:0}
+@media(max-width:600px){#moreBtn{display:block}.tools .opt{display:none}.tools.open .opt{display:block}.tools{max-height:calc(100% - 140px)}}
+.tools button{width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(13,20,17,.72);color:#f1ecdc;font-size:20px;backdrop-filter:blur(4px);font-size:15px}
+.flr{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.3);margin-bottom:4px}
+.tools .flr button{width:auto;height:auto;min-height:34px;border-radius:0;border:0;padding:3px 8px;font:700 11px Spectral,serif;background:rgba(13,20,17,.78);color:#f1ecdc;display:grid;line-height:1.1}
+.tools .flr button small{font-weight:400;font-size:10px;opacity:.85}
+.tools .flr button[aria-pressed=true]{background:#f2c94c;color:#1b1406;opacity:1}
+.fl1 .rl[data-lv="0"],.fl0 .rl[data-lv="1"]{display:none}
+.tools button.txt{font:600 11px Spectral,serif;width:auto;padding:0 8px;height:28px}
+.tools button[aria-pressed=false]{opacity:.55}.tools button.dim{opacity:.45}
+.clock{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:10px;color:#f6f1e1;text-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none}
+.clock b{display:block;font:700 clamp(32px,6vw,50px)/1 Cinzel,serif}
+.clock span{font-size:14px;opacity:.92}
+#aclk{width:clamp(44px,7vw,60px);height:clamp(44px,7vw,60px);flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+#here{position:absolute;left:10px;right:10px;bottom:72px;z-index:2;max-width:420px;background:rgba(246,244,234,.97);color:#15201a;border-radius:14px;padding:10px 14px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#here h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#here h3 button{border:0;background:none;font-size:24px;min-width:44px;min-height:40px;color:#15201a}
+#here .who{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#here .chip{background:#fff;border-color:#d4d6cb;color:#15201a}
+/* svg */
+.pl{font:600 11px Cinzel,serif;font-size:calc(var(--fs,12px)*1.0);fill:rgba(255,250,235,.72);stroke:rgba(20,32,26,.4);stroke-width:calc(var(--fs,12px)*.22);paint-order:stroke;text-anchor:middle;pointer-events:none;letter-spacing:.02em}
+.rl{font:400 9px Spectral,serif;font-size:calc(var(--fs,9px)*.82);fill:rgba(42,32,24,.62);stroke:rgba(250,244,228,.45);stroke-width:calc(var(--fs,9px)*.22);paint-order:stroke;text-anchor:middle;pointer-events:none;font-style:italic}
+.far .rl{display:none}
+.tk{cursor:pointer}
+.tk.atk .armR{animation:strike .6s ease-in-out}
+@keyframes strike{0%{transform:rotate(0)}40%{transform:rotate(-155deg)}62%{transform:rotate(25deg)}100%{transform:rotate(0)}}
+.tk.gun .armR{animation:aim .9s ease-in-out}
+@keyframes aim{0%{transform:rotate(0)}25%,80%{transform:rotate(-92deg)}100%{transform:rotate(0)}}
+.tk.hit .body{animation:shake .45s linear}.tk.hit .fig{filter:drop-shadow(0 0 3px #ff2a2a) drop-shadow(0 0 6px #ff2a2a)}
+@keyframes shake{20%{transform:translateX(-2.5px) rotate(-6deg)}40%{transform:translateX(2.5px) rotate(5deg)}60%{transform:translateX(-1.5px)}80%{transform:translateX(1px)}}
+.fx{pointer-events:none}.fx .pop{transform-box:fill-box;transform-origin:center;animation:pop .7s ease-out forwards}
+@keyframes pop{0%{transform:scale(.2);opacity:1}60%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+.fx .sl{stroke-dasharray:60;stroke-dashoffset:60;animation:slash .45s ease-out forwards}@keyframes slash{to{stroke-dashoffset:0}}
+.fx .tr{animation:fade .5s ease-out forwards}@keyframes fade{from{opacity:1}to{opacity:0}}
+.tk .body{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes breathe{50%{transform:scaleY(1.03) translateY(-.2px)}}
+.tk .head{transform-box:fill-box;transform-origin:50% 100%;animation:look 5.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes look{0%,40%,100%{transform:rotate(0)}50%,60%{transform:rotate(-6deg)}75%,85%{transform:rotate(5deg)}}
+.tk .armL,.tk .armR,.tk .legL,.tk .legR{transform-box:fill-box;transform-origin:50% 8%}
+.tk .armL{animation:sway 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}.tk .armR{animation:sway 2.6s ease-in-out infinite reverse;animation-delay:var(--d,0s)}
+@keyframes sway{50%{transform:rotate(4deg)}}
+.tk.a-lendo .armL{animation:none;transform:rotate(-24deg)}.tk.a-lendo .armR{animation:none;transform:rotate(24deg)}
+.book .pg{transform-box:fill-box;transform-origin:0 50%;animation:flip 3.4s ease-in-out infinite}@keyframes flip{0%,70%{transform:scaleX(1)}85%{transform:scaleX(-1)}100%{transform:scaleX(-1);opacity:0}}
+.tk.a-lendo .head{animation:none;transform:rotate(6deg)}
+.tk.a-escrevendo .armL{animation:none;transform:rotate(-28deg)}.tk.a-escrevendo .armR{animation:scrib .5s ease-in-out infinite alternate}@keyframes scrib{from{transform:rotate(30deg)}to{transform:rotate(40deg)}}
+.tk.a-comendo .armR,.tk.a-bebendo .armR,.tk.a-fumando .armR{animation:sip 3s ease-in-out infinite}@keyframes sip{0%,20%,75%,100%{transform:rotate(0)}38%,58%{transform:rotate(118deg)}}
+.tk.a-comendo .armL{animation:none;transform:rotate(-30deg)}
+.tk.a-brindando .armR{animation:toast 1.8s ease-in-out infinite}@keyframes toast{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-140deg)}}
+.smoke circle{animation:smk 3s ease-out infinite;opacity:0}.smoke circle:nth-child(2){animation-delay:.5s}.smoke circle:nth-child(3){animation-delay:1s}@keyframes smk{0%,40%{opacity:0;transform:translateY(2px)}55%{opacity:.8}100%{opacity:0;transform:translateY(-5px)}}
+.tk.a-cacando .armR{animation:hunt 4s ease-in-out infinite}@keyframes hunt{0%,45%,100%{transform:rotate(-12deg)}58%,85%{transform:rotate(-88deg)}}
+.tk.a-dancando .body{animation:dance 1.3s ease-in-out infinite}@keyframes dance{0%,100%{transform:rotate(-7deg) translateY(0)}25%{transform:rotate(0) translateY(-1.5px)}50%{transform:rotate(7deg)}75%{transform:rotate(0) translateY(-1.5px)}}
+.tk.a-dancando .armL{animation:wave1 1.3s ease-in-out infinite}.tk.a-dancando .armR{animation:wave2 1.3s ease-in-out infinite}@keyframes wave1{0%,100%{transform:rotate(140deg)}50%{transform:rotate(165deg)}}@keyframes wave2{0%,100%{transform:rotate(-165deg)}50%{transform:rotate(-140deg)}}
+.tk.a-investigando .armR{animation:mag 2.6s ease-in-out infinite}@keyframes mag{0%,100%{transform:rotate(-100deg)}50%{transform:rotate(-122deg)}}.tk.a-investigando .head{animation:none;transform:rotate(-7deg)}
+.tk.a-pintando .armR{animation:paint 1.1s ease-in-out infinite alternate}@keyframes paint{from{transform:rotate(-58deg)}to{transform:rotate(-80deg)}}
+.tk.a-chorando .armL{animation:none;transform:rotate(-122deg)}.tk.a-chorando .armR{animation:none;transform:rotate(122deg)}.tk.a-chorando .body{animation:sob 1s ease-in-out infinite}@keyframes sob{50%{transform:translateY(.8px) scaleY(.98)}}
+.tears circle{animation:tear 1.2s ease-in infinite}.tears circle:nth-child(2){animation-delay:.6s}@keyframes tear{from{transform:translateY(0);opacity:1}to{transform:translateY(6px);opacity:0}}
+.tk.a-limpando .armR{animation:dust .7s ease-in-out infinite alternate}@keyframes dust{from{transform:rotate(-25deg)}to{transform:rotate(-75deg)}}
+.tk.a-cozinhando .armR{animation:stir 1s ease-in-out infinite alternate}@keyframes stir{from{transform:rotate(-40deg)}to{transform:rotate(-55deg)}}
+.tk.a-correndo .body{animation:hop .26s ease-in-out infinite}.tk.a-correndo .legL,.tk.a-correndo .armR{animation:swing .26s ease-in-out infinite alternate}.tk.a-correndo .legR,.tk.a-correndo .armL{animation:swing .26s ease-in-out infinite alternate-reverse}
+.tk.walk .body{animation:hop .3s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-1.6px)}}
+.tk.walk .legL,.tk.walk .armR{animation:swing .3s ease-in-out infinite alternate}
+.tk.walk .legR,.tk.walk .armL{animation:swing .3s ease-in-out infinite alternate-reverse}
+.tk.walk .skirt{transform-box:fill-box;transform-origin:50% 0;animation:skirt .3s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes skirt{from{transform:skewX(-5deg)}to{transform:skewX(5deg)}}
+.zz text{animation:zz 2.4s ease-in-out infinite}.zz.sl text{animation-duration:3.6s}
+.blk{transform-box:fill-box;transform-origin:50% 100%;animation:blk 3.6s ease-in-out infinite}@keyframes blk{50%{transform:scaleY(1.12)}}.zz text:nth-child(2){animation-delay:.4s}.zz text:nth-child(3){animation-delay:.8s}
+@keyframes zz{0%{opacity:0;transform:translateY(3px)}40%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+.bub .bin{transform-box:fill-box;transform-origin:50% 100%;animation:bub 3.2s ease-in-out infinite}.t2 .bub .bin{animation-delay:-1.6s}
+@keyframes bub{0%{transform:scale(0);opacity:0}8%,42%{transform:scale(1);opacity:1}50%,100%{transform:scale(0);opacity:0}}
+.bub .dots circle{animation:dot 1s ease-in-out infinite}.bub .dots circle:nth-child(2){animation-delay:.15s}.bub .dots circle:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-2px);opacity:.4}}
+.talk .lbl .pill,.talk .lbl .nm{opacity:.85}
+.tk.spot .aid{display:inline}
+.mo{transform-box:fill-box;transform-origin:center;transform:scaleY(0)}
+.tk.talk .mo{animation:mouth 3.2s linear infinite}.tk.talk.t2 .mo,.tk.talk.t2 .armR,.tk.talk.t2 .head{animation-delay:-1.6s}
+@keyframes mouth{0%{transform:scaleY(0)}4%{transform:scaleY(1)}8%{transform:scaleY(.25)}12%{transform:scaleY(1)}16%{transform:scaleY(.3)}20%{transform:scaleY(.9)}24%{transform:scaleY(.2)}28%{transform:scaleY(1)}32%{transform:scaleY(.3)}36%{transform:scaleY(.9)}40%{transform:scaleY(.2)}44%,100%{transform:scaleY(0)}}
+.tk.talk .armR{animation:speak 3.2s ease-in-out infinite}
+@keyframes speak{0%,6%{transform:rotate(0)}14%{transform:rotate(-26deg)}22%{transform:rotate(-12deg)}32%{transform:rotate(-24deg)}44%,100%{transform:rotate(0)}}
+.tk.talk .armL{animation:none}
+.tk.talk .head{animation:listen 3.2s ease-in-out infinite}
+@keyframes listen{0%,54%{transform:rotate(0)}61%{transform:rotate(6deg)}67%{transform:rotate(0)}75%{transform:rotate(6deg)}82%,100%{transform:rotate(0)}}
+.tk .aid,.mini .aid{display:none}.tk.isaid .aid{display:inline}
+.tk .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.tk.spot .pulse{animation-duration:.8s;stroke-width:2.4}
+.tk.isaid .pill{stroke:#f2c94c;stroke-width:2}
+#fol{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fffdf6;color:#1b2a22;border-radius:22px;padding:4px 4px 4px 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:15px;white-space:nowrap}
+#fol button{min-height:38px;border-radius:19px;border:0;background:#1b2a22;color:#fff;padding:0 14px}
+#toast{position:absolute;left:50%;top:64px;transform:translate(-50%,-8px);max-width:min(92%,460px);background:rgba(16,24,20,.92);color:#fbf6e6;border-radius:12px;padding:10px 14px;font-size:15px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.clock b{font-size:28px}.clock{gap:7px}#fol{top:auto;bottom:126px}}
+.rot{display:flex;gap:4px}
+.noaid .tk.isaid:not(.spot) .aid{display:none}.noaid .tk.isaid .pill{stroke:none}
+.vilon .tk.vil .fig{filter:drop-shadow(0 0 2px #ff2a44) drop-shadow(0 0 6px #e0213a)}.vilon .tk.vil .pill{fill:#8b0f22;stroke:#ff6b7d;stroke-width:1.5}.vilon .tk.vil .nm{fill:#fff}
+.vilon.focus .tk.vil:not(.sel){opacity:.55;filter:none}
+.tools button.txt[aria-pressed=true]#aidHL{background:#f2c94c;color:#1b1406}.tools button.txt[aria-pressed=true]#vilHL{background:#b3122e;color:#fff}
+.past #world{filter:sepia(.55) saturate(.8)}
+.tools button#past[aria-pressed=true]{background:#f2c94c;color:#1b1406}.tools .rot button{width:34px}
+#doing{position:absolute;left:12px;top:96px;max-width:min(300px,62%);background:rgba(253,251,243,.95);color:#15201a;border-radius:12px;padding:8px 12px 8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;gap:8px;border-left:5px solid var(--c,#b3122e);pointer-events:none}
+#doing[hidden]{display:none}#doing i{display:none}#doing b{font-family:Cinzel,serif;font-size:15px;display:block}#doing .dl{font-size:13px;color:#4b5a50}#doing p{margin:3px 0 0;font-size:14px;line-height:1.35}
+@media(max-width:600px){#doing{top:84px;max-width:58%;padding:6px 10px}#doing p{font-size:13px}}
+.focus .tk:not(.sel):not(.withsel):not(.anon){opacity:.3;filter:grayscale(.85)}
+.focus .tk.withsel{opacity:.75}
+.focus .tk:not(.sel) .lbl{display:none}
+.focus .pl,.focus .rl{opacity:.2}
+.tk.sel .fig{filter:saturate(1.5) brightness(1.08) drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--hc,#fff))}
+.tk.sel .pill{fill:#fff8d6;stroke:#f2c94c;stroke-width:2}
+.tk .poof{animation:poof .7s ease-out}@keyframes poof{from{opacity:0}to{opacity:1}}
+.finds{position:absolute;right:12px;bottom:12px;left:12px;display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;gap:8px;pointer-events:none}.finds>*{pointer-events:auto}
+.fnd{min-height:48px;padding:2px 14px 2px 6px;border-radius:24px;border:0;background:#fffdf6;color:#1b2a22;font:700 15px Cinzel,serif;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;gap:4px}
+#aidBtn{min-height:48px;padding:8px 16px 8px 12px;border-radius:24px;border:0;background:#f2c94c;color:#1b1406;font:700 15px Cinzel,serif;box-shadow:0 6px 20px rgba(0,0,0,.4);display:flex;align-items:center;gap:8px}
+#aidBtn svg{flex:none}
+.tk .nm{font:600 11px Spectral,serif;fill:#fdf9ec;text-anchor:middle}
+.tk .pill{fill:rgba(16,24,20,.86)}
+.tk.sel .pill{fill:#fdf9ec}.tk.sel .nm{fill:#111}
+.tk.nar .pill{fill:#b3122e}
+.tk.dead .fig{filter:grayscale(1) brightness(.92)}.chip.gone svg{filter:grayscale(1)}.tk.dead .pill{fill:#3a3a3a}.tk.dead .nm{fill:#d8d4c8}.tk.hurt .pill{stroke:#b3122e;stroke-width:1.5}
+.nonames .tk:not(.sel):not(.nar) .lbl,.vfar .tk:not(.sel):not(.nar) .lbl{display:none}
+.arrowNar{animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.room{cursor:pointer}.room:hover{filter:brightness(1.07)}
+.hot{fill:transparent;cursor:pointer}
+.win{transition:fill 1s}
+</style>
+<section class="stage" aria-label="Illustrated map of the estate">
+  <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isometric model of Blackheath"></svg>
+  <div class="clock"><svg id="aclk" viewBox="-22 -22 44 44" aria-hidden="true"><circle r="20" fill="#f4ecd4" stroke="#6b4a22" stroke-width="2.4"/><circle r="17.2" fill="none" stroke="#c9b48a" stroke-width=".5"/><line x1="0" y1="-17" x2="0" y2="-14" stroke="#3a2a14" stroke-width="1.6" transform="rotate(0)"/><line x1="0" y1="-17" x2="0" y2="-15.5" stroke="#3a2a14" stroke-width="0.8" transform="rotate(30)"/><line x1="0" y1="-17" x2="0" y2="-15.5" stroke="#3a2a14" stroke-width="0.8" transform="rotate(60)"/><line x1="0" y1="-17" x2="0" y2="-14" stroke="#3a2a14" stroke-width="1.6" transform="rotate(90)"/><line x1="0" y1="-17" x2="0" y2="-15.5" stroke="#3a2a14" stroke-width="0.8" transform="rotate(120)"/><line x1="0" y1="-17" x2="0" y2="-15.5" stroke="#3a2a14" stroke-width="0.8" transform="rotate(150)"/><line x1="0" y1="-17" x2="0" y2="-14" stroke="#3a2a14" stroke-width="1.6" transform="rotate(180)"/><line x1="0" y1="-17" x2="0" y2="-15.5" stroke="#3a2a14" stroke-width="0.8" transform="rotate(210)"/><line x1="0" y1="-17" x2="0" y2="-15.5" stroke="#3a2a14" stroke-width="0.8" transform="rotate(240)"/><line x1="0" y1="-17" x2="0" y2="-14" stroke="#3a2a14" stroke-width="1.6" transform="rotate(270)"/><line x1="0" y1="-17" x2="0" y2="-15.5" stroke="#3a2a14" stroke-width="0.8" transform="rotate(300)"/><line x1="0" y1="-17" x2="0" y2="-15.5" stroke="#3a2a14" stroke-width="0.8" transform="rotate(330)"/><line id="hH" x1="0" y1="2" x2="0" y2="-9" stroke="#1e160c" stroke-width="2.2" stroke-linecap="round"/><line id="hM" x1="0" y1="3" x2="0" y2="-14" stroke="#1e160c" stroke-width="1.3" stroke-linecap="round"/><circle r="1.6" fill="#8b1a1a"/></svg><div><b id="clk">07:00</b><span id="clkSub">By time</span></div></div>
+  <div class="tools">
+    <div class="flr" role="group" aria-label="Floor"><button id="fl1" aria-pressed="false">First floor<small id="c1"></small></button><button id="fl0" aria-pressed="true">Ground floor<small id="c0"></small></button></div>
+    <button class="txt" id="gMode" aria-pressed="false">Drag: move</button>
+    <div class="rot"><button id="rotL" aria-label="Spin the map left">⟲</button><button id="rotR" aria-label="Spin the map right">⟳</button></div>
+    <button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button>
+    <button class="txt" id="moreBtn" aria-expanded="false">More…</button>
+    <button class="txt opt" id="vChar" title="Follow the chosen character up close">Character</button><button class="txt opt" id="vHouse">House</button><button class="txt opt" id="vAll">Estate</button>
+    <button class="txt opt" id="tNames" aria-pressed="true">Names</button>
+    <button class="txt opt" id="aidHL" aria-pressed="true">Aiden in yellow</button>
+    <button class="txt opt" id="vilHL" aria-pressed="false">Villains in red</button>
+    <button class="txt opt" id="past" aria-pressed="false">19 years earlier</button>
+    <button class="txt opt" id="spoil" aria-pressed="false" title="Show the ending's reveals">Spoilers</button>
+    <button class="txt opt" id="reset" aria-label="Start over: back to the start of the day, everyone visible, recentred">Start over</button>
+  </div>
+  <div class="finds"><button class="fnd" data-id="evelyn" aria-label="Show where Evelyn is"></button><button class="fnd" data-id="anna" aria-label="Show where Anna is"></button></div>
+  <div id="fol" style="display:none"><span>Following <b id="folN"></b></span><button id="folX" aria-label="Stop following">Stop</button></div>
+  <div id="doing" hidden><i></i><div><b class="dn"></b><span class="dl"></span><p class="dw"></p></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="here" role="dialog" aria-live="polite"></div>
+</section>
+
+<style>
+.ctl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#14211a;color:#f3efe2;border-top:3px solid var(--blood);box-shadow:0 -8px 24px rgba(0,0,0,.35);padding:10px max(3vw,10px) calc(10px + env(safe-area-inset-bottom))}
+body{padding-bottom:var(--barh,140px)}
+.cbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.tabs{display:flex;gap:4px;background:#0b130f;border-radius:24px;padding:3px;flex:none}
+.tabs button{min-height:40px;border-radius:20px;border:0;background:none;color:#cfd8cc;font-weight:600;padding:0 14px}
+.tabs button[aria-selected=true]{background:#f3efe2;color:#14211a}
+.prow{display:flex;align-items:center;gap:12px;flex:1 1 420px}
+.prow[hidden],.chcard[hidden]{display:none}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:var(--blood);color:#fff;font-size:20px;flex:none;box-shadow:0 0 0 3px rgba(179,18,46,.35)}
+.rwrap{flex:1;min-width:120px}
+input[type=range]{width:100%;accent-color:#e23a55;height:34px;margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:#a9b7a8;margin-top:-4px}
+.spdl{display:grid;font-size:12px;color:#a9b7a8;flex:none}
+.spdl select{min-height:40px;border-radius:10px;border:1px solid #3a5244;background:#0b130f;color:#f3efe2;padding:0 8px;font-size:15px}
+.chs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 4px;flex:1}
+.ch{scroll-snap-align:center;flex:none;min-width:86px;min-height:56px;border-radius:12px;border:1px solid #3a5244;background:#0b130f;color:#f3efe2;text-align:left;padding:5px 10px;position:relative}
+.ch small{display:block;color:#a9b7a8;font-size:13px;white-space:nowrap}
+.ch i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:5px}
+.ch[aria-current=true]{border:2px solid #f2c94c;background:#22341f}
+.ch[aria-current=true]::before{content:"";position:absolute;left:50%;top:-11px;transform:translateX(-50%);border:9px solid transparent;border-top:11px solid #e23a55;border-bottom:0}
+.nav{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #3a5244;background:#0b130f;color:#f3efe2;font-size:22px}
+.chcard{display:flex;gap:10px;align-items:center;flex-basis:100%;font-size:15px;color:#d8dccf}
+.chcard b{font-family:Cinzel,serif;color:#fff}
+.arrow{flex:none;width:0;height:0;border:9px solid transparent;border-top:14px solid #e23a55;border-bottom:0;animation:bob 1.2s ease-in-out infinite}
+@media(max-width:600px){.ctl{padding-top:8px}.tabs{order:0}.spdl{order:1;margin-left:auto;grid-auto-flow:column;align-items:center;gap:6px}.prow{order:2;flex-basis:100%}.chcard{order:3}}
+</style>
+<section class="ctl" id="ctl" aria-label="Time controls"><div class="wrap cbar">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="mTime" aria-selected="true">By time</button>
+    <button role="tab" id="mChap" aria-selected="false">By chapter</button>
+  </div>
+  <div id="pTime" class="prow">
+    <button class="play" id="play" aria-label="Play the day">▶</button>
+    <div class="rwrap"><input type="range" id="rng" min="180" max="1435" step="5" value="420" aria-label="Time"><div class="ticks"><span>3h</span><span>7h</span><span>11h</span><span>15h</span><span>19h</span><span>24h</span></div></div>
+    <label class="spdl">Speed<select id="spd"><option value="0.5">Very slow</option><option value="1">Slow</option><option value="2.5">Normal</option><option value="5">Fast</option><option value="10">Very fast</option></select></label>
+  </div>
+  <div id="pChap" class="prow" hidden>
+    <button class="nav" id="cPrev" aria-label="Previous chapter">‹</button><div class="chs" id="chs"></div><button class="nav" id="cNext" aria-label="Next chapter">›</button>
+  </div>
+  <div class="chcard" id="chcard" hidden><span class="arrow" aria-hidden="true"></span><div><b id="chT"></b> <span id="chS"></span></div></div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px 4px 6px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:15px;text-align:left}
+.chip .mini{flex:none;margin:-3px 0}
+.chip.off{opacity:.38}.chip.on{border:2px solid var(--ink)}
+.chip em{font-style:normal;font-size:12px;color:var(--soft)}
+.qk{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.qk button{min-height:40px;border-radius:20px;border:1px solid var(--line);background:none;padding:4px 14px}
+.it{list-style:none;padding:0;margin:0 0 0 8px;border-left:3px solid var(--c,var(--moss))}
+.it li{position:relative;padding:6px 0 8px 18px}
+.it li::before{content:"";position:absolute;left:-8px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--c,var(--moss))}
+.it li.now::before{background:var(--blood);border-color:var(--blood)}
+.it b{font-family:Cinzel,serif;white-space:nowrap}.it small{color:var(--soft)}
+.it .del{float:right;border:0;background:none;color:var(--soft);min-width:40px;min-height:36px;font-size:18px}
+.muted{color:var(--soft);font-size:15px}
+.replay{margin-top:4px;min-height:36px;border-radius:18px;border:1px solid var(--blood);background:none;color:var(--blood);padding:2px 12px;font-size:14px}
+.sample{font-size:13px;color:var(--soft);border-left:3px solid var(--blood);padding-left:8px;margin:10px 0 0}
+</style>
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Characters</h2>
+    <p class="muted">Tap a character to follow them; tap again to stop.</p>
+    <div class="qk"><button id="qAll">Everyone</button><button id="qHosts">Only Aiden's hosts</button><button id="qNone">Nobody</button></div>
+    <div class="chips" id="chips"></div>
+    <p class="sample">Floor plan, chapters, narrators and events checked against the book. Chapter numbers follow the Brazilian edition and may differ slightly in yours. Times the book does not state are marked as approximate. The ending's reveals only appear with the “Spoilers” button.</p>
+  </div>
+  <div>
+    <h2 id="itT">Route</h2>
+    <div id="itin"><p class="muted">Pick a character to see where they went that day.</p></div>
+  </div>
+</div></section>
+
+<style>
+.ed{background:var(--card);border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{font-family:Cinzel,serif;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:8px 0 14px}
+.form label{display:grid;gap:3px;font-size:14px;color:var(--soft)}
+.form input,.form select,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 10px;width:100%}
+.form .wide{grid-column:1/-1}
+.btn{min-height:44px;border-radius:22px;border:0;background:var(--moss);color:var(--bone);padding:6px 18px;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+textarea{min-height:140px;font:13px/1.4 ui-monospace,Menlo,monospace}
+.cl{list-style:none;padding:0;margin:0 0 12px}.cl li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:4px 0}
+.cl li span{flex:1}.cl button{border:0;background:none;color:var(--soft);min-width:40px;min-height:40px;font-size:18px}
+.look{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;padding-top:6px}
+#lkP{background:radial-gradient(circle at 50% 80%,#6f9a55,#3f6a3a);border-radius:16px;flex:none}
+fieldset{border:1px solid var(--line);border-radius:10px;display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px}
+legend{font-size:14px;color:var(--soft);padding:0 4px}
+fieldset label{display:flex!important;align-items:center;gap:6px;min-height:36px;color:var(--ink)!important;font-size:15px!important}
+fieldset input{width:20px!important;min-height:20px!important}
+#msg{min-height:1.4em;color:var(--blood);font-size:14px}
+</style>
+<section class="band ed"><div class="wrap">
+  <h2>Edit the data</h2>
+  <p class="muted">Changes are saved only in your own browser. Tip: with the first form open, tapping a room on the map picks it as the place.</p>
+  <details><summary>Record where someone was</summary>
+    <form class="form" id="fE">
+      <label>Character<select id="eC"></select></label>
+      <label>Place<select id="eL"></select></label>
+      <label>Time<input type="time" id="eT" value="09:00" required></label>
+      <label>Chapter (optional)<input type="number" id="eN" min="1" inputmode="numeric"></label>
+      <label>State<select id="eS"><option value="">No change</option><option value="ferido">Wounded (standing)</option><option value="acamado">Wounded, lying down / in bed</option><option value="dormindo">Asleep</option><option value="apagado">Unconscious</option><option value="morto">Dead</option><option value="ok">Recovered / fine</option></select></label>
+      <label>Doing<select id="eAc"><option value="">Nothing in particular</option><option value="lendo">Reading</option><option value="escrevendo">Writing</option><option value="comendo">Eating</option><option value="bebendo">Drinking</option><option value="brindando">Toasting / giving a speech</option><option value="fumando">Smoking</option><option value="cacando">Hunting</option><option value="dancando">Dancing</option><option value="investigando">Investigating</option><option value="pintando">Painting</option><option value="chorando">Crying</option><option value="limpando">Cleaning</option><option value="cozinhando">Cooking</option><option value="correndo">Running / fleeing</option></select></label>
+      <label class="wide">Note<input id="eX" placeholder="what happens there"></label>
+      <fieldset class="wide"><legend>Conversation (optional)</legend>
+        <label style="display:grid!important;gap:3px">Talking with<select id="eF"></select></label>
+        <label style="display:grid!important;gap:3px">Until<input type="time" id="eU"></label>
+        <label style="display:grid!important;gap:3px;flex:1;min-width:180px">Topic<input id="eAs" placeholder="e.g. the invitation to the ball"></label>
+      </fieldset>
+      <fieldset class="wide"><legend>Attack (optional)</legend>
+        <label style="display:grid!important;gap:3px">Attacks whom?<select id="eA"></select></label>
+        <label style="display:grid!important;gap:3px">With what?<select id="eW"><option value="faca">Knife</option><option value="revolver">Revolver</option><option value="punhos">Fists</option><option value="objeto">Heavy object</option></select></label>
+        <label style="display:grid!important;gap:3px">Victim ends up<select id="eR"><option value="ferido">Wounded</option><option value="apagado">Unconscious</option><option value="morto">Dead</option></select></label>
+        <label style="display:flex!important;gap:8px;align-items:center;flex-basis:100%"><input type="checkbox" id="eAt"> This character was attacked by someone unrevealed (no spoiler)</label>
+        <button type="button" class="btn ghost" id="eDemo" style="align-self:end">▶ Preview animation</button>
+      </fieldset>
+      <div><button class="btn">Add</button></div>
+    </form></details>
+  <details><summary>Chapters and narrators</summary>
+    <form class="form" id="fC">
+      <label>Chapter no.<input type="number" id="cN" min="1" required inputmode="numeric"></label>
+      <label>Narrator (host)<select id="cH"></select></label>
+      <label>Start time<input type="time" id="cT" value="09:00" required></label>
+      <label class="wide">Short summary<input id="cS"></label>
+      <div><button class="btn">Save chapter</button></div>
+    </form>
+    <ul class="cl" id="cList"></ul></details>
+  <details><summary>Adjust appearance</summary>
+    <div class="look">
+      <svg id="lkP" viewBox="-14 -44 28 47" width="110" height="185" aria-label="Figure preview"></svg>
+      <form class="form" id="fL" style="flex:1">
+        <label>Character<select id="lkC"></select></label>
+        <label>Build<select id="lkB"></select></label>
+        <label>Clothes<select id="lkR"></select></label>
+        <label>Clothes colour<input type="color" id="lkRC"></label>
+        <label>Hair<select id="lkH"></select></label>
+        <label>Hair colour<select id="lkHC"></select></label>
+        <label>Skin<select id="lkS"></select></label>
+        <label>Character colour<input type="color" id="lkK"></label>
+        <fieldset class="wide" id="lkX"><legend>Details</legend></fieldset>
+        <div><button type="button" class="btn ghost" id="lkReset">Reset to default</button></div>
+      </form>
+    </div></details>
+  <details><summary>Copy, paste or restore data</summary>
+    <textarea id="json" aria-label="Data as JSON"></textarea>
+    <div class="qk"><button class="btn" id="dCopy">Copy</button><button class="btn ghost" id="dLoad">Apply pasted text</button><button class="btn ghost" id="dReset">Restore original data</button></div>
+  </details>
+  <p id="msg" role="status"></p>
+</div></section>
+
+<section class="about wrap"><details open><summary>How to use</summary><ul>
+<li><b>Time bar:</b> press ▶ to play the day, drag the slider, or switch to “By chapter”.</li>
+<li><b>Move around:</b> drag to pan, pinch or use + / − to zoom, and spin the map with the ⟲ ⟳ buttons or “Drag: spin”.</li>
+<li><b>Follow someone:</b> tap a character on the map or in the list. Tap a room to see who is there.</li>
+<li><b>Floors:</b> switch between the ground floor and the first floor; people walk through doors and take the stairs.</li>
+<li><b>Highlights:</b> Aiden's hosts in yellow, villains in red (that one is a spoiler).</li>
+<li><b>19 years earlier:</b> replays the morning Thomas died.</li></ul></details>
+<details><summary>About</summary><p>Unofficial fan project, not affiliated with Stuart Turton or his publishers. All characters and events belong to the novel <i>The 7½ Deaths of Evelyn Hardcastle</i> (published in the US as <i>The 7½ Deaths…</i> and elsewhere as <i>The Seven Deaths of Evelyn Hardcastle</i>). Chapter numbers follow the Brazilian edition and may differ in yours. Times the book does not state are approximate.</p></details></section>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tm=s=>{const p=String(s).split(':').map(Number);return (p[0]||0)*60+(p[1]||0)};
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+
+/* ---------- projeção isométrica ---------- */
+const K=7,A=.866*K,B=.5*K;
+let ANG=0,CA=1,SA=0;
+const rp=(x,z)=>[x*CA-z*SA,x*SA+z*CA];
+const P0=(x,z,y=0)=>[(x-z)*A,(x+z)*B-y*K];
+const P=(x,z,y=0)=>{const r=rp(x,z);return P0(r[0],r[1],y)};
+const dep=(x,z)=>{const r=rp(x,z);return r[0]+r[1]};
+
+const pts=a=>a.map(p=>P(...p).map(n=>n.toFixed(1)).join(',')).join(' ');
+const poly=(a,f,ex='')=>`<polygon points="${pts(a)}" fill="${f}" ${ex}/>`;
+const plan=(y,inner)=>`<g transform="translate(0,${-y*K}) matrix(${A},${B},${-A},${B},0,0) matrix(${CA.toFixed(5)},${SA.toFixed(5)},${(-SA).toFixed(5)},${CA.toFixed(5)},0,0)">${inner}</g>`;
+const NS='vector-effect="non-scaling-stroke"';
+
+/* ---------- lugares ---------- */
+const UY=7,UZ=0;
+const LOCS=[];
+const R=(id,name,x0,z0,x1,z1,lv,k)=>LOCS.push({id,name,room:1,lv,k,x0,x1,z0,z1,x:(x0+x1)/2,z:(z0+z1)/2,y:lv?UY+1:1,r:Math.max(.6,Math.min(x1-x0,z1-z0)/2-1.2)});
+const O=(id,name,x,z,r,ly)=>LOCS.push({id,name,room:0,x,z,y:0,r,ly});
+// TÉRREO — conforme o mapa do livro (ala oeste, hall central, ala leste)
+R('biblioteca','Library',-30,2,-22,8,0,'biblio');R('escritorio','Study',-22,2,-15,8,0,'escritorio');R('visitas','Drawing room',-15,2,-8,8,0,'visitas');R('jantar','Dining room',-8,2,2,8,0,'jantar');
+R('galeria','Gallery (portraits)',-30,-1,2,2,0,'galeria');
+R('solario','Sunroom (winter garden)',-30,-8,-23,-1,0,'solario');R('jogos','Games room',-23,-8,-17,-1,0,'jogos');R('q_rashton','Jim Rashton\'s room',-17,-8,-13,-1,0,'quarto');R('q_pettigrew','Pettigrew\'s room',-13,-8,-9,-1,0,'quarto');
+R('q_evelyn','Evelyn\'s room',-9,-8,-4,-1,0,'quarto');R('q_helena','Helena\'s room',-4,-8,2,-1,0,'quarto');
+R('hall','Entrance hall',2,-8,10,8,0,'hall');
+R('corr_l','East wing corridor',10,-1,30,2,0,'corredor');R('q_raven','Lord Ravencourt\'s room',10,-8,17,-1,0,'quarto');R('gab_raven','Ravencourt\'s study',17,-8,24,-1,0,'gabinete');R('deposito','Storeroom',24,-8,30,-1,0,'deposito');
+R('salao','Ballroom',10,2,30,8,0,'salao');
+R('cozinha','Kitchen and servants\' hall (below stairs)',2,-16,10,-8,0,'cozinha');
+// 1º ANDAR
+R('q_davies','Donald Davies\'s room',-30,2,-24,8,1,'quarto');R('q_michael','Michael\'s room',-24,2,-18,8,1,'quarto');R('q_sutcliffe','Sutcliffe\'s room',-18,2,-13,8,1,'quarto');R('q_dance','Edward Dance\'s room',-13,2,-8,8,1,'quarto');R('q_herrington','Herrington\'s room',-8,2,2,8,1,'quarto');
+R('corredor','Corridor (first floor)',-30,-1,2,2,1,'corredor');
+R('q_grace','Grace Davies\'s room',-30,-8,-24,-1,1,'quarto');R('q_bell','Sebastian Bell\'s room',-24,-8,-18,-1,1,'quarto');R('q_dickie','Doctor Dickie\'s room',-18,-8,-13,-1,1,'quarto');R('q_daniel','Daniel Coleridge\'s room',-13,-8,-8,-1,1,'quarto');R('q_millicent','Millicent Derby\'s room',-8,-8,2,-1,1,'quarto');
+R('patamar','Hall landing',2,-8,10,0,1,'patamar');
+R('corr_l1','East wing (first floor)',10,-1,30,2,1,'corredor');R('q_derby','Jonathan Derby\'s room',10,-8,15,-1,1,'quarto');R('sala_aula','Schoolroom',15,-8,20,-1,1,'aula');R('q_infantil','Nursery',20,-8,25,-1,1,'infantil');R('q_stanwin','Ted Stanwin\'s room',25,-8,30,-1,1,'quarto');
+R('gab_principal','Master bedroom study',10,2,17,8,1,'gabinete');R('q_principal','Master bedroom',17,2,24,8,1,'principal');R('camarim','Camarim',24,2,30,8,1,'camarim');
+// ARREDORES
+O('espelho',"Reflecting pool",22,19,3.5,3);O('jardim','Back garden',-26,-18,4,3);O('carver','Ruins of Carver\'s cabin',-12,-34,3.5,6);
+O('cemiterio','Family graveyard',-48,-2,4.5,5);O('chale','Gardener\'s cottage',-50,-17,3,7);O('floresta','Forest',-42,28,6,10);
+O('estabulos','Stables',48,-4,4.5,8);O('portaria','Gatehouse',15,48,3.5,8);O('poco','Wishing well',28,38,3,4);
+O('lago','Lake',44,62,6,3);O('barcos','Boathouse',32,56,2.5,7);O('estrada','Road to the village',6,80,3.5,3);
+const LBY=Object.fromEntries(LOCS.map(l=>[l.id,l]));
+const G0=.6,G1=UY+.6;
+// portas: [id,x,z,cômodoA,cômodoB]
+const DOORS=[['d_bib_gal',-26,2,'biblioteca','galeria'],['d_esc_gal',-18.5,2,'escritorio','galeria'],['d_vis_gal',-11.5,2,'visitas','galeria'],['d_jan_gal',-3,2,'jantar','galeria'],
+ ['d_bib_esc',-22,5,'biblioteca','escritorio'],['d_esc_vis',-15,5,'escritorio','visitas'],['d_vis_jan',-8,5,'visitas','jantar'],['d_jan_hall',2,5,'jantar','hall'],['d_gal_hall',2,.5,'galeria','hall'],
+ ['d_sol_gal',-26.5,-1,'solario','galeria'],['d_jog_gal',-20,-1,'jogos','galeria'],['d_ras_gal',-15,-1,'q_rashton','galeria'],['d_pet_gal',-11,-1,'q_pettigrew','galeria'],['d_eve_gal',-6.5,-1,'q_evelyn','galeria'],['d_hel_gal',-1,-1,'q_helena','galeria'],
+ ['d_hall_corl',10,.5,'hall','corr_l'],['d_hall_sal',10,5,'hall','salao'],['d_rav_corl',13.5,-1,'q_raven','corr_l'],['d_gab_corl',20.5,-1,'gab_raven','corr_l'],['d_dep_corl',27,-1,'deposito','corr_l'],['d_sal_corl',20,2,'salao','corr_l'],['d_rav_gab',17,-4.5,'q_raven','gab_raven'],
+ ['d_hall_coz',6,-8,'hall','cozinha']];
+const UDOORS=[['u_dav',-27,2,'q_davies','corredor'],['u_mic',-21,2,'q_michael','corredor'],['u_sut',-15.5,2,'q_sutcliffe','corredor'],['u_dan',-10.5,2,'q_dance','corredor'],['u_her',-3,2,'q_herrington','corredor'],
+ ['u_gra',-27,-1,'q_grace','corredor'],['u_bel',-21,-1,'q_bell','corredor'],['u_dic',-15.5,-1,'q_dickie','corredor'],['u_dcl',-10.5,-1,'q_daniel','corredor'],['u_mil',-3,-1,'q_millicent','corredor'],
+ ['u_cor_pat',2,-.5,'corredor','patamar'],['u_pat_l1',10,-.5,'patamar','corr_l1'],
+ ['u_der',12.5,-1,'q_derby','corr_l1'],['u_aul',17.5,-1,'sala_aula','corr_l1'],['u_inf',22.5,-1,'q_infantil','corr_l1'],['u_stw',27.5,-1,'q_stanwin','corr_l1'],['u_gpr',13.5,2,'gab_principal','corr_l1'],['u_qpr',20.5,2,'q_principal','corr_l1'],['u_cam',27,2,'camarim','corr_l1'],['u_gpr_qpr',17,5,'gab_principal','q_principal']];
+const WP={d_front:[6,8,G0],porta:[6,11,0],d_sol_out:[-26.5,-8,G0],jw:[-26.5,-11,0],d_sal_out:[20,8,G0],terr:[20,11,0],d_coz_out:[6,-16,G0],fundos:[6,-19,0],
+ rot:[6,20,0],drive2:[6,34,0],gate:[6,45,0],ow:[-34,11,0],cw:[-40,3,0],ew:[34,22,0],sw:[46,8,0],pw:[54,30,0],lw:[36,48,0],nw:[-8,-26,0],ew2:[30,-14,0],chw:[-49,-10,0],
+ st_b:[6,6.8,G0],st_t:[6,-.6,G1]};
+const WPF={st_b:0,st_t:1,d_front:0,d_sol_out:0,d_sal_out:0,d_coz_out:0};
+for(const [n,x,z] of DOORS){WP[n]=[x,z,G0];WPF[n]=0}for(const [n,x,z] of UDOORS){WP[n]=[x,z,G1];WPF[n]=1}
+const NODE=id=>{if(WP[id])return WP[id];const l=LBY[id];return l?[l.x,l.z,l.room?l.y-.4:0]:null};
+const NODEF=id=>id in WPF?WPF[id]:WP[id]?-1:LBY[id]&&LBY[id].room?LBY[id].lv:-1;
+const EDG=[...DOORS.flatMap(([n,,,a,b])=>[[a,n],[n,b]]),...UDOORS.flatMap(([n,,,a,b])=>[[a,n],[n,b]]),
+ ['hall','st_b'],['st_b','st_t'],['st_t','patamar'],
+ ['hall','d_front'],['d_front','porta'],['solario','d_sol_out'],['d_sol_out','jw'],['jw','jardim'],['salao','d_sal_out'],['d_sal_out','terr'],['terr','espelho'],['cozinha','d_coz_out'],['d_coz_out','fundos'],
+ ['porta','rot'],['rot','terr'],['rot','drive2'],['drive2','gate'],['gate','portaria'],['gate','estrada'],['drive2','poco'],['poco','lw'],['lw','lago'],['lw','barcos'],['barcos','lago'],
+ ['porta','ow'],['ow','floresta'],['ow','cw'],['cw','cemiterio'],['cemiterio','chw'],['chw','chale'],['jardim','nw'],['nw','carver'],['fundos','nw'],['fundos','ew2'],['ew2','estabulos'],
+ ['rot','ew'],['ew','sw'],['sw','estabulos'],['estabulos','pw'],['pw','lago'],['jardim','chw']];
+const ADJ={};for(const [a,b] of EDG){(ADJ[a]=ADJ[a]||[]).push(b);(ADJ[b]=ADJ[b]||[]).push(a)}
+function route(a,b){ // nós intermediários entre dois lugares
+  if(a===b||!ADJ[a]||!ADJ[b])return [];
+  const dist={[a]:0},prev={},Q=new Set([a]);
+  while(Q.size){let u=null;for(const q of Q)if(u===null||dist[q]<dist[u])u=q;Q.delete(u);if(u===b)break;
+    for(const v of ADJ[u]||[]){const pu=NODE(u),pv=NODE(v),d=dist[u]+Math.hypot(pu[0]-pv[0],pu[1]-pv[1],pu[2]-pv[2]);if(dist[v]===undefined||d<dist[v]){dist[v]=d;prev[v]=u;Q.add(v)}}}
+  const path=[];let u=prev[b];while(u&&u!==a){path.unshift(u);u=prev[u]}return path;
+}
+const SP=id=>{const n=NODE(id);return P(n[0],n[1],n[2])};
+const floorOf=lid=>{const l=LBY[lid];return l&&l.room?l.lv:-1};
+
+/* ---------- dados de exemplo (aproximados) ---------- */
+const CH0=[['bell','Sebastian Bell','#e0a93b',1],['collins','Roger Collins (the butler)','#8c6d4f',1],['davies','Donald Davies','#3f8fd2',1],['ravencourt','Lord Ravencourt','#6a4fd9',1],['derby','Jonathan Derby','#e06a45',1],['dance','Edward Dance','#9aa3ad',1],['rashton','Jim Rashton','#2f8f55',1],['gold','Gregory Gold','#cf4f9f',1],
+['anna','Anna','#f2c79a',0],['evelyn','Evelyn Hardcastle','#9bc49b',0],['michael','Michael Hardcastle','#4fb8ae',0],['peter','Lord Peter Hardcastle','#2d3e70',0],['helena','Lady Helena Hardcastle','#8a2a50',0],['plague','Plague Doctor','#222222',0],['lacaio','The Footman','#7a7a2a',0],['daniel','Daniel Coleridge','#b8651d',0],['stanwin','Ted Stanwin','#556b2f',0],['cunningham','Charles Cunningham','#9fa0d8',0],['millicent','Millicent Derby','#b88fb0',0],['grace','Grace Davies','#e8a0a0',0],['madeline','Madeline Aubert','#a3c77a',0],['dickie','Doctor Dickie','#c9a46a',0],['lucy','Lucy Harper','#d98a6a',0],['lagrima','Silver Tear (the other Plague Doctor)','#c0c6cc',0]];
+const SPO='only',NSP='hide';
+const E0=[
+// Sebastian Bell — dia um (cap. 1–8)
+['bell','10:00','floresta','Wakes with no memory, shouting for Anna; hears a scream and a shot',1,null,{act:'correndo'}],
+['bell','10:40','hall','Reaches the house covered in mud; Daniel greets him',2],['bell','10:50','q_bell','Rests in his room; Doctor Dickie examines him',3],
+['bell','11:45','visitas','Almost noon: waits for Daniel; Ted Stanwin taunts him',4],['bell','12:05','escritorio','Talks with Michael and Daniel; the story of Thomas',4,null,{fala:'michael',ate:'12:20',assunto:'Thomas\'s death, 19 years ago'}],
+['bell','12:30','visitas','Meets the Plague Doctor',5,null,{fala:'plague',ate:'12:40',assunto:'The rules of the game'}],['bell','12:55','estabulos','Goes to the (empty) stables looking for a ride',5],
+['bell','13:40','visitas','Comes back; lunch is being cleared',6],['bell','13:50','solario','Finds Evelyn in the sunroom',6,null,{fala:'evelyn',ate:'14:05',assunto:'A walk?'}],
+['bell','14:15','portaria','Visits the wounded butler with Evelyn',6],['bell','14:35','poco','Walk with Evelyn through the forest to the wishing well',7,null,{fala:'evelyn',ate:'14:55',assunto:'Her childhood with Michael, and Thomas\'s death at the lake'}],
+['bell','15:25','q_bell','Back in his room',7],['bell','22:00','q_bell','Waits for the meeting; voices from the ball in the corridor',8],
+['bell','22:20','cemiterio','His meeting with Anna, at 10:20 pm; Evelyn comes along',8],['bell','22:35','cemiterio','Faints by the mausoleum',8,'apagado'],
+// Roger Collins, o mordomo — dia dois
+['collins','10:30','cozinha','Wakes below stairs to a racket',9],['collins','10:40','hall','Sees Bell arrive and Daniel come down the stairs',9],
+['collins','10:45','cozinha','Tea in the kitchen',9,null,{fala:'lucy',ate:'10:52',assunto:'A cup of tea'}],
+['collins','10:58','corredor','Attacked in the first-floor corridor',null,'ferido',{atacado:'?',arma:'knife',sp:NSP}],
+['collins','11:15','portaria','Taken by carriage to the gatehouse; Anna looks after him',13,'acamado'],
+['collins','17:50','portaria','Stabbed by the footman, but survives',42,'apagado'],['collins','21:45','portaria','Comes to; Anna is tied up in the corner',57,'acamado'],
+// Donald Davies — dia três
+['davies','03:17','q_davies','Wakes; the Plague Doctor is in the room',10],['davies','03:30','cozinha','Takes a lamp from the kitchen',10],
+['davies','03:45','estabulos','Wakes the stable master and flees',10],['davies','04:15','estrada','Walks a road that never reaches the village',10,null,{act:'correndo'}],
+['davies','11:20','estrada','Collapses on the road, exhausted, and sleeps',11,'dormindo'],['davies','21:38','estrada','Wakes in a carriage: he was found asleep on the road',52],
+['davies','21:50','estrada','Jumps out of the carriage',52,null,{act:'correndo'}],
+['davies','21:58','cemiterio','Ambushed by Daniel, two thugs and Silver Tear',52,null,{sp:SPO}],['davies','23:00','lago','Daniel drowns him in the lake',null,'morto',{sp:SPO}],
+// Lorde Ravencourt — dia quatro
+['ravencourt','07:00','q_raven','Asleep',null,'dormindo'],['ravencourt','10:30','q_raven','Wakes at 10:30; Cunningham dresses him',11],
+['ravencourt','11:30','biblioteca','In the library, spreading word',12,null,{act:'lendo'}],
+['ravencourt','12:00','solario','Chess with Evelyn',14,null,{fala:'evelyn',ate:'12:35',assunto:'A game of chess'}],
+['ravencourt','12:40','biblioteca','Twenty minutes until lunch',14],['ravencourt','13:00','visitas','Lunch',14,null,{act:'comendo'}],
+['ravencourt','13:15','gab_raven','Waits for Helena in his study (she never comes)',15],
+['ravencourt','14:00','galeria','Finds Lucy crying in the gallery',16,null,{fala:'lucy',ate:'14:15',assunto:'The attack near Carver\'s cabin'}],
+['ravencourt','15:00','gab_raven','Millicent Derby complains about Helena',17,null,{fala:'millicent',ate:'15:40',assunto:'Where is Helena?'}],
+['ravencourt','18:00','hall','The hunters return from the forest',18],['ravencourt','18:15','biblioteca','Looks something up in the encyclopaedia',18,null,{act:'lendo'}],
+['ravencourt','20:00','jantar','Dinner',19,null,{act:'comendo'}],['ravencourt','22:00','salao','The masked ball',20],
+['ravencourt','23:00','salao','Sees Evelyn at the reflecting pool through the window',20],['ravencourt','23:40','salao','Falls asleep in a ballroom chair',20,'dormindo'],
+// Jonathan Derby — dia cinco
+['derby','07:00','q_derby','Asleep on the floor, fully dressed',null,'dormindo'],['derby','08:43','q_derby','Wakes at 8:43',22],
+['derby','08:55','cozinha','Asks the servants about Carver\'s cabin',22],['derby','09:20','carver','Ruins of Charlie Carver\'s cabin; Evelyn armed',23],
+['derby','10:15','jardim','Talks with his mother on a garden bench',24,null,{fala:'millicent',ate:'10:30',assunto:'An apology'}],
+['derby','10:40','galeria','Watches Helena\'s locked door',25],['derby','10:50','visitas','Breakfast',25,null,{act:'comendo'}],
+['derby','11:00','q_infantil','Taken to the east wing by Stanwin\'s heavy',25],['derby','11:10','q_stanwin','In Stanwin\'s room',26],
+['derby','11:20','escritorio','Runs from Stanwin and is knocked out',26,'apagado'],['derby','11:30','q_infantil','Dragged, unconscious, to the nursery',28,'apagado'],
+['derby','18:00','q_stanwin','Wakes at 6 pm and searches Stanwin\'s room',28,'ok'],['derby','18:20','q_dickie','Searches Doctor Dickie\'s room',28],
+['derby','19:00','q_derby','Stares into the mirror',29,null,{act:'bebendo'}],['derby','19:40','galeria','Drinks before dinner',29,null,{act:'bebendo'}],
+['derby','19:55','q_evelyn','Searches Evelyn\'s room',29],['derby','20:15','hall','Watches Evelyn\'s door during dinner',30],
+['derby','22:45','espelho','Waiting near the reflecting pool',31],
+// Edward Dance — dia seis
+['dance','06:00','q_dance','A knock at the door: "don\'t leave the carriage" (approximate time)',32],['dance','09:30','q_dance','Wakes in an armchair; Sutcliffe and Herrington',34],
+['dance','10:30','jogos','Meeting with Peter Hardcastle and the lawyers',35,null,{act:'fumando'}],
+['dance','11:00','portaria','Finds Gold tied up and the butler asleep',36],['dance','11:30','estabulos','Goes to the stables',37],
+['dance','11:50','hall','Comes back; the hunters gather',38],['dance','12:00','visitas','Watches Stanwin confront Bell',38],
+['dance','12:15','floresta','The hunt',40,null,{act:'cacando'}],['dance','18:07','hall','Back from the hunt at 6:07 pm',41],
+// Jim Rashton — dia sete
+['rashton','10:13','corredor','Wakes locked in an attic cupboard; Anna lets him out',43],
+['rashton','10:30','solario','Goes down the narrow stairs to the sunroom',44],['rashton','10:40','q_rashton','Catches the footman breaking into his room',44],
+['rashton','10:58','corredor','Knocks Gold down with a vase',56,null,{sp:SPO}],
+['rashton','11:05','q_rashton','In his room, with Grace',45,null,{fala:'grace',ate:'11:25',assunto:'Where were you yesterday?'}],
+['rashton','11:40','q_stanwin','East wing: Stanwin\'s room',46],['rashton','12:30','floresta','Follows Daniel through the forest',47],
+['rashton','13:10','poco','Reaches the wishing well',47],['rashton','14:00','q_bell','Searches Bell\'s room with Grace and Cunningham',48],
+['rashton','14:30','poco','Throws a sack into the well, with Grace',49,null,{fala:'grace',ate:'14:40',assunto:'What\'s at the bottom of the well?'}],
+['rashton','14:42','portaria','Waits in the gatehouse for Anna, shotgun in hand',50],
+['rashton','20:00','espelho','Hiding in the bushes near the reflecting pool',51],
+// Gregory Gold — dia oito
+['gold','05:00','chale','Wakes in the cottage near the graveyard, before dawn',53],['gold','06:30','jardim','Creeps up to the sunroom through the bushes',54],
+['gold','07:12','hall','Meets Anna in the hall at 7:12',55,null,{fala:'anna',ate:'07:25',assunto:'A book about me'}],
+['gold','09:40','q_sutcliffe','Drinks in Sutcliffe\'s empty room',56,null,{act:'bebendo'}],
+['gold','10:56','corredor','Attacks the butler with a knife',56,null,{alvo:'collins',arma:'knife',res:'ferido',sp:SPO}],['gold','10:57','corredor','Knocked down by Rashton with a vase',56,'apagado',{sp:SPO}],
+['gold','11:15','portaria','Tied up by the wrists in a gatehouse room',36,'apagado'],
+['gold','22:00','portaria','Anna cuts him free',58,'ok'],['gold','22:20','estabulos','Shortcut through the stables and the paddock',58],
+['gold','22:55','lago','At the lake, with Anna',58],['gold','23:10','barcos','In the boathouse',59,null,{sp:SPO}],
+// Anna
+['anna','07:12','hall','Meets Gold',55],['anna','09:20','carver','In the forest, near Carver\'s cabin',23],
+['anna','10:13','corredor','Lets Rashton out of the attic cupboard',43],['anna','11:15','portaria','Nurses the butler in the gatehouse',13],
+['anna','14:42','floresta','Leaves the gatehouse to look for Evelyn',50],['anna','17:45','portaria','Dragged in by the footman and tied up',57],
+['anna','22:00','portaria','Frees Gold',58],['anna','22:55','lago','Goes to the lake with Gold',58],
+// Evelyn
+['evelyn','08:00','poco','Collects a note at the wishing well (approximate time)',47],['evelyn','09:20','carver','Attacked near Carver\'s cabin; revolver in hand',23],
+['evelyn','13:50','solario','Entertains the ladies in the sunroom',6],['evelyn','14:15','portaria','Takes Bell to visit the wounded butler',6],
+['evelyn','14:35','poco','Walks with Bell to the wishing well; remembers her childhood with Michael and the morning Thomas died at the lake',7,null,{fala:'bell',ate:'14:55',assunto:'Her childhood with Michael, and Thomas\'s death at the lake'}],
+['evelyn','15:20','salao','Has to be home by 3 pm to get ready for the ball',7],
+['evelyn','19:45','hall','Runs through the hall in tears',30,null,{act:'chorando'}],['evelyn','19:50','q_evelyn','In her room; Madeline does her hair',30],
+['evelyn','22:00','salao','At the ball',20],['evelyn','22:50','espelho','Walks out to the reflecting pool',31],
+['evelyn','23:00','espelho','The 11 pm shot: silver pistol in hand',31,'morto',{sp:NSP}],
+['evelyn','23:00','espelho','The 11 pm shot: drugged with poisoned whisky, she falls into the reflecting pool but survives',31,'apagado',{sp:SPO}],
+['evelyn','23:12','barcos','Flees through the woods, soaked, to the boathouse',59,null,{sp:SPO,act:'correndo'}],
+['evelyn','23:15','barcos','Shoots the real Evelyn',59,null,{alvo:'madeline',arma:'revolver',res:'morto',sp:SPO}],
+// Michael
+['michael','10:00','escritorio','In the study, dressed for the hunt',4],['michael','12:05','escritorio','Talks with Bell',4],['michael','12:15','floresta','The hunt',5,null,{act:'cacando'}],
+['michael','18:07','hall','Back from the hunt',41],['michael','19:30','hall','Greets the guests coming down to dinner',29],['michael','20:00','jantar','Dinner',19,null,{act:'comendo'}],
+['michael','22:00','salao','The ball',20,null,{act:'dancando'}],['michael','23:00','espelho','Kneels on the lawn, holding the body',20,null,{act:'chorando'}],
+// Peter Hardcastle
+['peter','10:30','jogos','Receives the lawyers and Dance',35,null,{act:'fumando'}],['peter','11:15','portaria','Hides in the gatehouse',17],
+['peter','20:00','jantar','Dinner',19,null,{act:'brindando'}],['peter','22:00','salao','The ball',20],
+// Helena
+['helena','07:00','q_helena','In the room',null,'dormindo'],['helena','09:00','q_helena','Vanishes in the morning; nobody sees her again',17],
+['helena','11:30','estabulos','Her appointment with the stable master',35],['helena','23:10','barcos','Dead in the boathouse',59,'morto',{sp:SPO}],
+// Médico da Peste
+['plague','03:17','q_davies','Visits Davies',10],['plague','12:30','visitas','Appears to Bell',5],['plague','21:38','portaria','Visits the butler',27],['plague','23:00','lago','Waits at the lake for the answer, at 11 pm',10],
+// Lacaio
+['lacaio','10:00','floresta','A presence in the forest',1],['lacaio','10:40','q_rashton','Breaks into Rashton\'s room and flees',44],
+['lacaio','17:45','portaria','Drags Anna in by force',57,null,{alvo:'collins',arma:'knife',res:'apagado'}],
+['lacaio','18:25','q_dance','"Run, rabbit"',41,null,{alvo:'dance',arma:'knife',res:'morto'}],
+['lacaio','23:32','solario','"Only two more"',51,null,{alvo:'rashton',arma:'knife',res:'morto'}],
+['lacaio','23:06','espelho','"Brave little rabbit"',31,null,{alvo:'derby',arma:'knife',res:'morto'}],
+// Daniel
+['daniel','10:40','hall','Greets Bell',2],['daniel','12:05','escritorio','Takes Bell to Michael',4],['daniel','12:15','floresta','The hunt',5,null,{act:'cacando'}],
+['daniel','16:00','floresta','Shoots Stanwin in the forest',60,null,{alvo:'stanwin',arma:'revolver',res:'morto',sp:SPO}],
+['daniel','18:07','hall','Back from the hunt',41],['daniel','20:00','jantar','Winks at Ravencourt',19,null,{act:'comendo'}],
+['daniel','11:00','portaria','Talks on the road with the Plague Doctor',36,null,{fala:'plague',ate:'11:15'}],['daniel','21:55','cemiterio','At the graveyard with thugs and Silver Tear',52,null,{sp:SPO}],
+['lagrima','21:55','cemiterio','The other Plague Doctor, Daniel\'s ally',52,null,{sp:SPO}],['lagrima','23:00','lago','At the lake',52,null,{sp:SPO}],['daniel','23:00','lago','At the lake',52,null,{sp:SPO}],
+// Stanwin
+['stanwin','10:50','visitas','Breakfast',25,null,{act:'comendo'}],['stanwin','12:00','visitas','Confronts Bell',4],['stanwin','12:15','floresta','The hunt',40,null,{act:'cacando'}],
+['stanwin','16:00','floresta','Found dead in the forest',40,'morto',{sp:NSP}],
+// Outros
+['cunningham','10:30','q_raven','Dresses Ravencourt',11],['cunningham','11:30','biblioteca','Waits for Ravencourt',15],['cunningham','14:00','q_bell','With Rashton and Grace',48],
+['millicent','10:15','jardim','On an iron bench facing the garden',24],['millicent','15:00','gab_raven','Visits Ravencourt',17],['millicent','20:00','jantar','Dinner',19,null,{act:'comendo'}],
+['grace','11:05','q_rashton','With Rashton',45],['grace','14:00','q_bell','Keeps watch at the door',48],['grace','14:30','poco','At the well with Rashton',49],['grace','20:00','jantar','Dinner',19,null,{act:'comendo'}],
+['madeline','22:50','portaria','Follows Gold and Anna with a lamp',59,null,{sp:SPO}],['madeline','23:05','barcos','Unmasked: she drops the French accent',59,null,{sp:SPO}],
+['madeline','09:20','carver','Attacked with Evelyn near Carver\'s cabin',23],['madeline','19:45','hall','Carries a tray to the dining room',30],['madeline','19:50','q_evelyn','Does Evelyn\'s hair',30],
+['dickie','10:50','q_bell','Examines Bell',3],['dickie','18:20','q_dickie','In the room',28],['dickie','23:05','espelho','Kneels by the body',31],
+['lucy','10:45','cozinha','In the kitchen',9],['lucy','11:55','visitas','Serves lunch; Stanwin mistreats her',38],['lucy','14:00','galeria','Cries in secret in the gallery',16,null,{act:'chorando'}],
+// Cenas encontradas na revisão do livro
+['rashton','23:15','solario','Hides behind a screen in the sunroom, where the body was taken',51],
+['evelyn','23:12','solario','The servants carry the body to the sunroom',51,'morto',{sp:NSP}],
+['cunningham','23:15','solario','Brings Michael to his sister\'s body and leaves',51],
+['cunningham','23:20','hall','Leaves the sunroom',51],
+['michael','23:16','solario','Alone with his sister\'s body',51],
+['michael','23:20','solario','Drops the grief and searches the body for a bullet hole',51,null,{sp:SPO}],
+['michael','21:50','q_bell','Drops by Bell\'s room, already in his sun costume, on the way to the ball',8,null,{fala:'bell',ate:'21:58',assunto:'The ball, and the Plague Doctor in the corridor'}],
+['evelyn','22:15','cemiterio','Goes with Bell to the graveyard with a lamp and a revolver; Anna never comes',8,null,{fala:'bell',ate:'22:33',assunto:'Waiting for Anna by the mausoleum'}],
+['daniel','11:35','biblioteca','Finds Ravencourt: says he is Aiden\'s last host and that Evelyn will die at the ball',14,null,{fala:'ravencourt',ate:'11:50',assunto:'Who will die at the ball'}],
+['cunningham','18:40','biblioteca','Comes back with news and helps Ravencourt back to his room',18,null,{fala:'ravencourt',ate:'18:55',assunto:'Sutcliffe\'s coat'}],
+['cunningham','21:45','jantar','Fetches Ravencourt from the empty dining room',20],
+['cunningham','22:00','salao','Props Ravencourt up at the ball; brings champagne',20,null,{fala:'ravencourt',ate:'22:20',assunto:'Evelyn\'s arranged marriage'}],
+['plague','22:20','salao','Pushes through the crowd at the ball',20],
+['lagrima','22:25','salao','Another Plague Doctor costume at the ball',20,null,{sp:SPO}],
+['dickie','12:20','portaria','Visits the butler with a companion (approximate time)',21],
+['derby','09:45','floresta','Finds Bell lost in the forest and marks the way back with flags',23],
+['stanwin','11:10','q_stanwin','Receives Derby: his mother is behind on her payments',26,null,{fala:'derby',ate:'11:18',assunto:'Millicent\'s debts'}],
+['stanwin','11:22','visitas','Hunts for Derby among the guests',26],
+['michael','11:15','visitas','Laughing with Doctor Dickie and Commander Herrington',26],
+['dickie','11:15','visitas','Chats with Michael; Stanwin sends him to treat the wounded thug',26],
+['stanwin','11:40','q_stanwin','Receives Rashton, who has worked out that Lucy is his daughter',46,null,{fala:'rashton',ate:'11:55',assunto:'Lucy Harper'}],
+['daniel','11:58','visitas','Tells Stanwin to let go of Lucy',38,null,{fala:'stanwin',ate:'12:02',assunto:'"Let the girl go, Ted"'}],
+['lucy','15:20','floresta','Brings the picnic basket to the hunters, with Madeline',40],
+['madeline','15:20','floresta','Brings the picnic basket to the hunters, with Lucy',40],
+['lucy','15:45','cozinha','Back to the kitchen',40],
+['madeline','15:45','cozinha','Back to the kitchen',40],
+['michael','15:35','floresta','Stanwin grips his shoulder during the hunt picnic',40,null,{fala:'stanwin',ate:'15:45'}],
+['dance','15:48','floresta','Takes Stanwin a brandy and confronts him',40,null,{fala:'stanwin',ate:'15:58',assunto:'Dance\'s secret'}],
+['daniel','12:40','floresta','Meets the footman in a clearing and takes a punch',47,null,{sp:SPO}],
+['lacaio','12:40','floresta','Meets Daniel in a clearing',47,null,{alvo:'daniel',arma:'fists',res:'ferido',sp:SPO}],
+['daniel','12:50','floresta','Walks off into the trees with the Plague Doctor',47,'ok',{sp:SPO}],
+['lagrima','12:48','floresta','Steps into the clearing and leads Daniel away',47,null,{sp:SPO,fala:'daniel',ate:'12:55'}],
+['rashton','16:00','q_evelyn','Searches Evelyn\'s room: a black revolver',50],
+['rashton','16:20','salao','Finds Evelyn by the ballroom stage',50,null,{fala:'evelyn',ate:'16:35',assunto:'A question about tonight'}],
+['evelyn','16:10','salao','By the stage with the bandleader; Madeline pins up her hair',50],
+['madeline','16:10','salao','Pins up Evelyn\'s hair, mouth full of pins',50],
+['cunningham','22:55','espelho','Holds Michael back, as Rashton asked',51],
+['rashton','23:01','espelho','Pulls Evelyn out of the water',51,null,{act:'correndo'}],
+['madeline','05:00','chale','Wakes beside Gold in the cottage',53,null,{fala:'gold',ate:'05:08'}],
+['madeline','05:12','cozinha','Runs back to the house, wrapped in a shawl',53,null,{act:'correndo'}],
+['plague','05:25','chale','Visits Gold before dawn',53,null,{fala:'gold',ate:'05:45',assunto:'Who tried to kill Evelyn?'}]];
+const C0=[[1,'bell','10:00','Wakes in the forest with no memory and hears a gunshot.'],[2,'bell','10:40','Reaches the house; Daniel greets him.'],[3,'bell','10:50','In his room, looking for clues about Anna.'],[4,'bell','11:45','Drawing room and study: Michael and the story of Thomas.'],
+[5,'bell','12:20','The hunt leaves; the Plague Doctor; the stables.'],[6,'bell','13:40','Evelyn in the sunroom; the walk begins.'],[7,'bell','14:35','The wishing well.'],[8,'bell','22:00','The meeting at the graveyard.'],
+[9,'collins','10:30','Wakes as the butler.'],[10,'davies','03:17','Wakes as Davies and runs.'],[11,'ravencourt','10:30','Wakes in Ravencourt\'s body.'],[12,'ravencourt','11:00','Off to the library.'],
+[13,'collins','11:15','Taken, wounded, to the gatehouse.'],[14,'ravencourt','11:40','Library, and chess in the sunroom.'],[15,'ravencourt','12:45','Cunningham; waiting in the study.'],[16,'ravencourt','14:00','Lucy crying in the gallery.'],
+[17,'ravencourt','15:00','Millicent Derby.'],[18,'ravencourt','18:00','The hunters return.'],[19,'ravencourt','20:00','Dinner.'],[20,'ravencourt','22:00','The ball and the 11 pm shot.'],
+[21,'collins','12:30','In the gatehouse with Anna.'],[22,'derby','08:43','Wakes as Derby.'],[23,'derby','09:20','The ruins of Carver\'s cabin.'],[24,'derby','10:15','The garden and his mother.'],
+[25,'derby','10:40','Helena\'s door; the east wing.'],[26,'derby','11:10','Stanwin\'s room.'],[27,'collins','14:00','The Plague Doctor in the gatehouse.'],[28,'derby','18:00','Wakes in the nursery.'],
+[29,'derby','19:00','Before dinner.'],[30,'derby','20:15','Watching Evelyn\'s room.'],[31,'derby','22:45','The reflecting pool.'],[32,'dance','06:00','A knock at the door.'],
+[33,'collins','16:45','Sedated, as it gets dark.'],[34,'dance','09:30','Wakes as Dance.'],[35,'dance','10:30','Peter Hardcastle and the lawyers.'],[36,'dance','11:00','In the gatehouse.'],
+[37,'dance','11:30','The stables.'],[38,'dance','11:50','The hunt gathers.'],[39,'collins','17:15','The Plague Doctor by candlelight.'],[40,'dance','14:00','The hunt in the forest.'],
+[41,'dance','18:07','The hunt returns.'],[42,'collins','17:50','The footman in the gatehouse.'],[43,'rashton','10:13','Wakes in an attic cupboard.'],[44,'rashton','10:30','The footman.'],
+[45,'rashton','11:05','In his room, with Grace.'],[46,'rashton','11:40','The east wing.'],[47,'rashton','12:30','Following Daniel in the forest.'],[48,'rashton','14:00','Bell\'s room.'],
+[49,'rashton','14:30','The well, with Grace.'],[50,'rashton','17:42','Waiting for Anna in the gatehouse.'],[51,'rashton','20:00','Near the reflecting pool.'],[52,'davies','22:30','The carriage.'],
+[53,'gold','05:00','Wakes as Gold.'],[54,'gold','06:30','The sunroom at dawn.'],[55,'gold','07:12','Anna in the hall.'],[56,'gold','09:40','Sutcliffe\'s room.'],
+[57,'collins','21:45','Anna tied up in the gatehouse.'],[58,'gold','22:00','Towards the lake.'],[59,'gold','23:00','The lake.'],[60,'gold','23:30','Afterwards.']];
+const seed=()=>{const d={chars:CH0.map(([id,name,color,host])=>({id,name,color,host:!!host})),entries:E0.map(([c,t,l,n,ch,st,x])=>({c,t,l,n,ch,st:st||undefined,...(x||{})})),chapters:C0.map(([n,host,t,s])=>({n,host,t,s})),_mig1:1,_mig2:1};return d};
+const KEY='blackheath-map-en-v1';
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const valid=d=>d&&Array.isArray(d.chars)&&Array.isArray(d.entries)&&Array.isArray(d.chapters);
+if(!valid(D))D=seed();
+function autoActs(D){
+  for(const e of D.entries){if(e.act)continue;
+    if(e.n==='The hunt')e.act='cacando';else if(e.l==='jantar'&&e.t==='19:30')e.act='comendo';else if(e.l==='salao'&&e.t==='22:00')e.act=e.c==='peter'?'brindando':'dancando';
+    else if(e.c==='rashton'&&e.n==='Investiga')e.act='investigando';else if(e.c==='davies'&&e.l==='estrada'&&e.t==='09:00')e.act='correndo'}
+}
+if(!D._mig2){D._mig2=1;autoActs(D);
+  for(const e of D.entries)if(e.c==='collins'&&e.l==='portaria'&&e.t==='12:00'&&e.st==='ferido')e.st='acamado';
+  if(D.chars.some(c=>c.id==='collins')&&!D.entries.some(e=>e.c==='collins'&&e.atacado))D.entries.push({c:'collins',t:'11:40',l:'portaria',n:'Attacked (approximate time)',st:'apagado',atacado:'?',arma:'objeto'});
+  if(D.chars.some(c=>c.id==='davies')&&!D.entries.some(e=>e.c==='davies'&&e.st==='apagado'))D.entries.push({c:'davies',t:'09:40',l:'estrada',n:'Out cold for a long while (approximate time)',st:'apagado'});
+}
+if(!D._mig1){D._mig1=1;if(!D.entries.some(e=>e.fala)&&D.chars.some(c=>c.id==='bell')&&D.chars.some(c=>c.id==='evelyn'))D.entries.push({c:'bell',t:'10:00',l:'jardim',n:'Walk with Evelyn (approximate)',fala:'evelyn',ate:'10:45',assunto:'A walk around the estate'})}
+for(const e of D.entries){if(e.st)continue;if(e.c==='collins'&&e.l==='portaria'&&e.t==='12:00')e.st='ferido';if(e.c==='evelyn'&&e.l==='espelho'&&e.t==='23:00')e.st='morto'}
+const save=()=>{if(S.scene==='past'){syncJson();return}try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}syncJson()};
+let OV={};
+const dchars=()=>D.chars.map(c=>OV[c.id]?{...c,...OV[c.id]}:c);
+const CBY=()=>Object.fromEntries(dchars().map(c=>[c.id,c]));
+const short=n=>String(n).replace(/^(Lord|Lady|Doctor|Dr\.)\s+/,'').split(' (')[0];
+
+/* ---------- estado ---------- */
+const S={mode:'time',T:420,ci:0,hidden:new Set(),sel:null,names:true,playing:null};
+const sortedCh=()=>[...D.chapters].sort((a,b)=>a.n-b.n);
+const curT=()=>S.mode==='time'?S.T:tm((sortedCh()[S.ci]||{t:'07:00'}).t);
+const ST={},ACT={};let TK_={};
+let SPOIL=false;try{SPOIL=localStorage.getItem('hardcastle-spoil')==='1'}catch(e){}
+const visE=e=>!e.sp||(e.sp==='only'?SPOIL:!SPOIL);
+function allEntries(){
+  const cb=CBY(),out=[];
+  D.entries.forEach((e,i)=>{if(!visE(e))return;out.push({...e,i});if(e.fala&&cb[e.fala])out.push({c:e.fala,t:e.t,l:e.l,ch:e.ch,n:'Talking with '+short((cb[e.c]||{name:'?'}).name)+(e.assunto?': '+e.assunto:''),i,der:1,talk:e.c});if(e.alvo&&cb[e.alvo])out.push({c:e.alvo,t:e.t,l:e.l,ch:e.ch,st:e.res||'ferido',n:'Attacked by '+short((cb[e.c]||{name:'?'}).name),i,der:1})});
+  return out;
+}
+function activeTalks(T,ch){return D.entries.filter(e=>e.fala&&visE(e)&&(ch&&e.ch&&+e.ch===+ch.n||tm(e.t)<=T&&T<=(e.ate?tm(e.ate):tm(e.t)+30)))}
+function stateAt(cid,T){let st='';for(const e of allEntries().filter(e=>e.c===cid&&LBY[e.l]&&tm(e.t)<=T).sort((p,q)=>tm(p.t)-tm(q.t)))st=e.st?e.st:(st==='dormindo'||st==='apagado')?'':st;return st==='ok'?'':st}
+function where(){
+  for(const k in ST)delete ST[k];for(const k in ACT)delete ACT[k];const out={},T=curT(),ch=S.mode==='chap'?sortedCh()[S.ci]:null,AE=allEntries();
+  for(const c of D.chars){
+    const es=AE.filter(e=>e.c===c.id&&LBY[e.l]);
+    let hit=ch?es.filter(e=>+e.ch===+ch.n).pop():null;
+    if(!hit){let best=null;for(const e of es){const m=tm(e.t);if(m<=T&&(!best||m>=tm(best.t)))best=e}hit=best}
+    if(hit&&typeof TELE!=='undefined'&&TELE.has(c.id)&&!ch&&T-tm(hit.t)>(hit.ate?tm(hit.ate)-tm(hit.t):30))hit=null;
+    if(hit){out[c.id]=hit.l;ACT[c.id]=hit.act||'';let st='';for(const e of [...es].sort((p,q)=>tm(p.t)-tm(q.t))){if(tm(e.t)>T&&e!==hit)continue;st=e.st?e.st:(st==='dormindo'||st==='apagado')?'':st;if(e===hit)break}if(hit.st)st=hit.st;ST[c.id]=st&&st!=='ok'?st:''}
+  }
+  return out;
+}
+
+/* ---------- desenho do diorama ---------- */
+let seedR=11;const rnd=()=>{seedR=(seedR*9301+49297)%233280;return seedR/233280};
+function isoBox(x0,z0,x1,z1,h,top,left,right,y=0){
+  const c=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],N=[[0,-1],[1,0],[0,1],[-1,0]];let o='';
+  for(let i=0;i<4;i++){const r=rp(N[i][0],N[i][1]);if(r[0]+r[1]<=1e-6)continue;const a=c[i],b=c[(i+1)%4];o+=poly([[a[0],a[1],y],[b[0],b[1],y],[b[0],b[1],y+h],[a[0],a[1],y+h]],r[1]>=r[0]?left:right)}
+  return o+poly([[x0,z0,y+h],[x1,z0,y+h],[x1,z1,y+h],[x0,z1,y+h]],top);
+}
+function isoBoxOld(x0,z0,x1,z1,h,top,left,right,y=0){
+  return poly([[x0,z1,y],[x1,z1,y],[x1,z1,y+h],[x0,z1,y+h]],left)+poly([[x1,z0,y],[x1,z1,y],[x1,z1,y+h],[x1,z0,y+h]],right)+poly([[x0,z0,y+h],[x1,z0,y+h],[x1,z1,y+h],[x0,z1,y+h]],top);
+}
+function cottage(x0,z0,x1,z1,h,rh,wall,roof){
+  const zc=(z0+z1)/2,t=h+rh;let s=isoBox(x0,z0,x1,z1,h,wall,shade(wall,-.12),shade(wall,.05));
+  const pcs=[{d:dep((x0+x1)/2,(z0+zc)/2),s:poly([[x0,z0,h],[x1,z0,h],[x1,zc,t],[x0,zc,t]],shade(roof,.1))},{d:dep((x0+x1)/2,(zc+z1)/2),s:poly([[x0,z1,h],[x1,z1,h],[x1,zc,t],[x0,zc,t]],roof)}];
+  for(const [x,n] of [[x1,1],[x0,-1]]){const r=rp(n,0);if(r[0]+r[1]>0)pcs.push({d:dep(x,zc)+50,s:poly([[x,z0,h],[x,z1,h],[x,zc,t]],shade(wall,.02))})}
+  s+=pcs.sort((a,b)=>a.d-b.d).map(p=>p.s).join('');
+  const mx=(x0+x1)/2;for(const [z,n] of [[z1,1],[z0,-1]]){const r=rp(0,n);if(r[0]+r[1]<=0)continue;
+    s+=poly([[mx-.6,z,0],[mx+.6,z,0],[mx+.6,z,2],[mx-.6,z,2]],'#4a3222');for(const wx of [x0+1,x1-2])s+=poly([[wx,z,1.2],[wx+1,z,1.2],[wx+1,z,2.3],[wx,z,2.3]],'#9fb5bd','class="win"');break}
+  return s;
+}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+function tree(x,z,s,kind){
+  const [px,py]=P(x,z);let o=`<ellipse cx="${px+4*s}" cy="${py+1}" rx="${7*s}" ry="${3.2*s}" fill="rgba(10,25,15,.35)"/>`;
+  if(kind){ // conífera
+    const g=['#1f3d2a','#2a5236','#3a6a45'];o+=`<rect x="${px-1*s}" y="${py-5*s}" width="${2*s}" height="${5*s}" fill="#4b3324"/>`;
+    for(let i=0;i<3;i++){const w=(9-i*2.2)*s,y=py-(4+i*7)*s;o+=`<polygon points="${px-w},${y} ${px+w},${y} ${px},${y-12*s}" fill="${g[i]}"/>`}
+  }else{
+    const c=['#2c5a34','#3b7042','#4e8a4f'];o+=`<rect x="${px-1.2*s}" y="${py-8*s}" width="${2.4*s}" height="${8*s}" fill="#5a3d28"/>`;
+    o+=`<circle cx="${px-3*s}" cy="${py-12*s}" r="${6*s}" fill="${c[0]}"/><circle cx="${px+3.5*s}" cy="${py-13*s}" r="${6.5*s}" fill="${c[1]}"/><circle cx="${px}" cy="${py-17*s}" r="${6*s}" fill="${c[1]}"/><circle cx="${px+1.5*s}" cy="${py-19*s}" r="${3*s}" fill="${c[2]}"/>`;
+  }
+  return o;
+}
+function furniture(l){ // móveis desenhados em planta, por tipo de cômodo
+  const {x0,z0,x1,z1}=l,W=x1-x0,Dd=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2,r=(x,z,w,d,f,ex='')=>`<rect x="${x.toFixed(2)}" y="${z.toFixed(2)}" width="${w.toFixed(2)}" height="${d.toFixed(2)}" fill="${f}" ${ex}/>`,ci=(x,z,rr,f,ex='')=>`<circle cx="${x}" cy="${z}" r="${rr}" fill="${f}" ${ex}/>`;
+  const back=z1<=-.5;
+  switch(l.k){
+    case'hall':{let s='';for(let i=0;i<8;i++)for(let j=0;j<16;j++)if((i+j)%2)s+=r(x0+i,z0+j,1,1,'#3b3a36');return s+r(cx-2.4,z1-1.2,4.8,1,'#7a2a2e')}
+    case'biblio':return r(x0+.3,z0+.3,W-.6,.8,'#4a2c18')+r(x0+.3,z0+.3,.8,Dd-.6,'#4a2c18')+r(x1-1.1,z0+.3,.8,Dd-.6,'#4a2c18')+r(cx-2,cz-1,4,2.2,'#6b2b2b')+r(cx-1,cz-.4,2,1,'#3a2414')+ci(x0+2,z1-1.4,.8,'#4e6b4f');
+    case'escritorio':return r(cx-1.8,cz,3.6,1.8,'#3a2414')+r(cx-.6,cz+2,1.2,.9,'#5a3a1e')+r(x0+.3,z0+.3,W-.6,.8,'#4a2c18')+r(x1-2,z0+1.4,1.4,.9,'#d9c6a0',`stroke="#7a5a3a" stroke-width=".1"`)+ci(x0+1.2,z1-1.2,.7,'#2b2b2e');
+    case'visitas':return r(cx-2.8,cz-1.6,5.6,3.2,'#7d3b3b')+r(cx-2.8,z0+.5,5.6,1.1,'#4e6b4f')+r(x0+.4,cz-1.4,1.1,2.8,'#4e6b4f')+r(cx-.8,cz-.4,1.6,1,'#5b3a24')+r(x1-2.2,z1-1.6,1.9,1.2,'#1e1e22')+r(x1-1.4,z0+.4,1,1.6,'#5b3a24');
+    case'jantar':return r(x0+1.4,cz-1.1,W-2.8,2.2,'#5a3620')+Array.from({length:Math.floor((W-3)/1.2)},(_,i)=>r(x0+1.7+i*1.2,cz-1.9,.7,.6,'#3a2414')+r(x0+1.7+i*1.2,cz+1.3,.7,.6,'#3a2414')).join('')+ci(cx,cz,.6,'#f2d98a')+ci(cx-2.5,cz,.4,'#f2d98a')+ci(cx+2.5,cz,.4,'#f2d98a');
+    case'galeria':return r(x0+.5,cz-.35,W-1,.7,'#8a2a3a')+Array.from({length:Math.floor(W/2.6)},(_,i)=>r(x0+1+i*2.6,z0+.1,1.4,.25,['#b9893a','#6b4f8a','#3a6b5a','#8a3a3a'][i%4])).join('');
+    case'solario':{let s=r(cx-1,cz-1,2,2,'#d6cdb4')+`<g>${Array.from({length:4},(_,i)=>Array.from({length:4},(_,j)=>(i+j)%2?r(cx-1+i*.5,cz-1+j*.5,.5,.5,'#2b2b2b'):'').join('')).join('')}</g>`+r(cx-2.2,cz-.6,.9,1.2,'#b08850')+r(cx+1.3,cz-.6,.9,1.2,'#b08850');for(const [a,b] of [[x0+1,z0+1],[x1-1,z0+1],[x0+1,z1-1],[x1-1,z1-1],[x0+1,cz]])s+=ci(a,b,.9,'#3e7a43')+ci(a+.3,b-.3,.5,'#5ea05a');return s}
+    case'jogos':return r(cx-2,cz-1.2,4,2.4,'#2f6b3e',`stroke="#5a3a1e" stroke-width=".35"`)+ci(cx-.8,cz,.18,'#f4f1e8')+ci(cx+.6,cz+.4,.18,'#b3122e')+r(x0+.4,z0+.4,.6,3,'#5a3a1e');
+    case'quarto':{const bz=back?z0+.4:z1-4.4,pz=back?bz+.2:bz+3.4;return r(cx-1.5,bz,3,4,'#7c3a45')+r(cx-1.3,pz,2.6,.8,'#f4eee0')+r(cx-2.7,bz+.2,1,1,'#4a2c18')+r(cx-1.6,back?bz+4.6:bz-2,3.2,1.6,'#8b5e4a','opacity=".45"')}
+    case'principal':return r(cx-2,z1-5,4,4.4,'#5e2a3a')+r(cx-1.8,z1-1.4,3.6,.8,'#f4eee0')+r(cx-3.4,z1-4.6,1,1,'#4a2c18')+r(cx-2,z0+.6,4,1.8,'#8b5e4a','opacity=".45"');
+    case'gabinete':return r(cx-1.6,cz-.8,3.2,1.6,'#3a2414')+r(cx-.5,cz+1,1,.8,'#5a3a1e')+r(x0+.3,z0+.3,W-.6,.7,'#4a2c18');
+    case'deposito':return [[x0+.6,z0+.6],[x0+2,z0+.6],[x0+.6,z0+2],[x1-2,z1-2],[x1-3.3,z1-2]].map(([a,b])=>r(a,b,1.2,1.2,'#9b7a4e',`stroke="#6b4f2e" stroke-width=".12"`)).join('');
+    case'cozinha':return r(x0+.3,z0+.3,W-.6,1.1,'#7b8a8a')+r(cx-2,cz-.8,4,2,'#a9865c')+ci(x1-1.4,z1-1.4,.9,'#3b3b40')+r(x0+.4,z1-1.6,2,1.2,'#5e6b6b');
+    case'aula':return r(cx-2.5,z0+.3,5,.5,'#1f3328')+Array.from({length:4},(_,i)=>r(x0+1+(i%2)*2.4,cz-.4+Math.floor(i/2)*1.8,1.4,.9,'#8a6440')).join('');
+    case'infantil':return r(cx-1,z0+.5,2,3,'#d9a7b0')+r(cx-.8,z0+.7,1.6,.6,'#f4eee0')+ci(x1-1.2,z1-1.3,.5,'#c94f4f')+ci(x0+1.2,z1-1,.4,'#3f8fd2')+r(x0+.6,cz,1.4,.5,'#b08850');
+    case'camarim':return r(x0+.4,z0+.4,1,W>4?3:2,'#4a2c18')+r(cx-.7,z1-1.2,1.4,.3,'#cfe0ff')+r(cx-1.2,cz-.6,2.4,1.2,'#7c3a45','opacity=".5"');
+    case'salao':return r(x0+1,z0+1,W-2,Dd-2,'#c9a66b')+r(x0+2,z0+1.6,W-4,Dd-3.2,'none',`stroke="#8a6a3b" stroke-width=".15"`)+ci(cx,cz,1.6,'#f6e3a7','opacity=".85"')+ci(cx-6,cz,1,'#f6e3a7','opacity=".7"')+ci(cx+6,cz,1,'#f6e3a7','opacity=".7"')+r(x1-2.2,z0+.4,1.8,Dd-.8,'#2b2b2b');
+    case'corredor':return W>Dd?r(x0+.4,cz-.35,W-.8,.7,'#8a2a3a'):r(cx-.35,z0+.4,.7,Dd-.8,'#8a2a3a');
+    case'patamar':return r(x0+.6,z0+.6,W-1.2,Dd-1.2,'#7d2a3a','opacity=".6"');
+  }
+  return '';
+}
+function buildMap(){
+  let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d3a"/><stop offset="1" stop-color="#162320"/></linearGradient>
+  <linearGradient id="lawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa35c"/><stop offset=".6" stop-color="#5f8f4c"/><stop offset="1" stop-color="#4b7a41"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter></defs>
+  <rect id="bgsky" x="-3000" y="-3000" width="6000" height="6000" fill="url(#sky)"/><g id="world">`;
+  const X0=-66,X1=70,Z0=-48,Z1=88;
+  seedR=11;s+=isoBox(X0,Z0,X1,Z1,5,'url(#lawn)','#3d2c20','#2e2118',-5);
+  let g='';
+  for(let i=0;i<90;i++){const x=X0+rnd()*(X1-X0),z=Z0+rnd()*(Z1-Z0);g+=`<ellipse cx="${x.toFixed(1)}" cy="${z.toFixed(1)}" rx="${(2+rnd()*5).toFixed(1)}" ry="${(1.5+rnd()*3).toFixed(1)}" fill="#8fb768" opacity=".25"/>`}
+  const trail=(d,w=1.1)=>`<path d="${d}" stroke="#c8b98f" stroke-width="${w}" fill="none" stroke-dasharray="1.6 .8" stroke-linecap="round"/>`;
+  g+=`<path d="M6,8 L6,${Z1}" stroke="#d8cba6" stroke-width="3.4" fill="none"/><path d="M4.3,8 L4.3,${Z1} M7.7,8 L7.7,${Z1}" stroke="#b9a983" stroke-width=".2" fill="none"/>`;
+  g+=`<rect x="12" y="8" width="18" height="4" fill="#d6ccb2"/><path d="M6,20 C 14,21 26,22 34,22" stroke="#d8cba6" stroke-width="2" fill="none"/>`;
+  g+=trail('M34,22 C 42,20 46,12 48,2',1.6)+trail('M6,11 C -10,12 -26,12 -34,11 C -40,8 -42,4 -45,0')+trail('M-34,11 C -38,18 -40,22 -42,26')+trail('M-49,-6 L-50,-14');
+  g+=trail('M-26.5,-8 L-26,-15')+trail('M-26,-21 C -20,-28 -15,-31 -12,-32')+trail('M6,-16 C 6,-20 20,-16 30,-14 C 40,-12 44,-8 46,-6',1.4)+trail('M-30,-18 C -40,-16 -46,-14 -49,-14');
+  g+=trail('M6,34 C 14,36 22,37 26,38 C 32,42 34,46 36,48 C 38,52 40,56 41,58')+trail('M48,2 C 52,14 54,24 54,30 C 52,42 48,52 46,56')+trail('M20,12 L22,16');
+  // espelho d'água
+  g+=`<rect x="16.4" y="15.6" width="11.2" height="6.8" rx=".6" fill="#cfc6b0"/><rect x="17.2" y="16.4" width="9.6" height="5.2" rx=".3" fill="#2f6f8f"/><path d="M18.5,17.6 h3 M22,19.2 h3 M19,20.4 h2.5" stroke="#a7d6e6" stroke-width=".25"/>`;
+  // jardim dos fundos
+  g+=`<rect x="-32" y="-24" width="12" height="11" fill="#4e7d3f"/>`;for(const [a,b,w,d] of [[-32,-24,12,.8],[-32,-13.8,5,.8],[-25,-13.8,5,.8],[-32,-24,.8,11],[-20.8,-24,.8,11],[-29,-21,6,.7],[-29,-21,.7,5],[-24.5,-18.5,3.2,.7]])g+=`<rect x="${a}" y="${b}" width="${w}" height="${d}" fill="#244a2a"/>`;g+=`<circle cx="-26" cy="-18" r="1.1" fill="#d9a7b0"/>`;
+  // cemitério, ruínas, estábulos, padoque, lago, lagoa
+  g+=`<rect x="-55" y="-8" width="13" height="12" fill="#5d7f48" stroke="#2b2620" stroke-width=".35"/>`;
+  g+=`<ellipse cx="-12" cy="-34" rx="5" ry="3.4" fill="#2e2a24" opacity=".6"/>`;
+  g+=`<rect x="39" y="-13" width="18" height="18" fill="#bcb08e"/><rect x="45" y="10" width="13" height="14" fill="none" stroke="#7a5a3a" stroke-width=".35" stroke-dasharray="1 .6"/>`;
+  g+=`<ellipse cx="53" cy="-22" rx="6" ry="3" fill="#2f6a86"/>`;
+  g+=`<ellipse cx="44" cy="62" rx="13" ry="9" fill="#2f6a86"/><ellipse cx="43.5" cy="61.5" rx="11.4" ry="7.6" fill="#3c809e"/><path d="M38,59 h4 M45,63 h5 M40,65 h2" stroke="#9fd0e0" stroke-width=".3"/>`;
+  for(let i=0;i<18;i++){const a=rnd()*6.28;g+=`<circle cx="${(44+Math.cos(a)*13.2).toFixed(1)}" cy="${(62+Math.sin(a)*9.2).toFixed(1)}" r=".5" fill="#3e6b34"/>`}
+  g+=`<rect x="2" y="${Z1-2}" width="8" height="2" fill="#d8cba6"/>`;
+  s+=plan(0,g);
+  const obj=[];
+  for(let i=0;i<520;i++){
+    const x=X0+2+rnd()*(X1-X0-4),z=Z0+2+rnd()*(Z1-Z0-4),edge=x<X0+10||x>X1-8||z<Z0+8||z>Z1-6;
+    const dense=Math.hypot(x+44,z-30)<20||Math.hypot(x+2,z+38)<20||Math.hypot(x-60,z-40)<12||Math.hypot(x-24,z-46)<9||Math.hypot(x+30,z-58)<16;
+    const keep=dense?rnd()<.85:edge?rnd()<.55:rnd()<.05;if(!keep)continue;
+    const clear=(x>-36&&x<36&&z>-22&&z<13)||(Math.abs(x-6)<4.5&&z>6)||[[22,19,8],[-26,-18,8],[-48,-2,9],[-50,-17,5],[48,-4,12],[51,17,9],[15,48,6],[44,62,14],[32,56,5],[28,38,3.5],[-12,-34,5],[53,-22,7],[33,17,5]].some(([a,b,r])=>Math.hypot(x-a,z-b)<r);
+    if(clear)continue;obj.push({d:dep(x,z),s:tree(x,z,.6+rnd()*.45,rnd()<.4)});
+  }
+  obj.push({d:dep(48,-7),s:cottage(41,-11,55,-3,4.5,3.2,'#a07a52','#5b4636')});
+  obj.push({d:dep(15,48),s:cottage(12,45,18,51,4.5,3.2,'#d9ccb0','#4a5563')});
+  obj.push({d:dep(-50,-17),s:cottage(-53,-20,-47,-15,3.4,2.6,'#b39a74','#5b4636')});
+  obj.push({d:dep(32,56),s:cottage(29,53,35,58,3.2,2.4,'#8b6a48','#4a3426')});
+  obj.push({d:dep(33,17),s:isoBox(30,14,36,20,3,'rgba(220,245,245,.55)','rgba(200,235,240,.45)','rgba(180,220,230,.4)')});
+  for(let i=0;i<8;i++){const gx=-53+(i%4)*2.8,gz=-1+Math.floor(i/4)*3.2;obj.push({d:dep(gx,gz),s:isoBox(gx,gz,gx+.9,gz+.4,1.4,'#c9c6bd','#8d8a82','#a9a69d')})}
+  obj.push({d:dep(-50,-6),s:isoBox(-52,-7.4,-47.5,-4.4,3,'#e2ddd0','#b9b3a4','#cfc9bb')+isoBox(-52.4,-7.8,-47.1,-4,.4,'#d2ccbd','#a9a394','#bfb9ab',3)});
+  for(const [a,b,c,d,h] of [[-14,-36,-10,-35.6,1.3],[-14.4,-36,-14,-32,.9],[-10.4,-33,-10,-31.5,.7]])obj.push({d:dep(a,b),s:isoBox(a,b,c,d,h,'#4a3f36','#2e2620','#3a3029')});
+  obj.push({d:dep(28,38),s:isoBox(27,37,29,39,1.1,'#8d8a82','#6e6b64','#7d7a73')+plan(1.1,`<rect x="27.4" y="37.4" width="1.2" height="1.2" fill="#141414"/>`)});
+  for(const gx of [3,8.2])obj.push({d:dep(gx,45),s:isoBox(gx,44.6,gx+.8,45.4,3,'#c9bfa6','#a99f86','#b9af96')});
+  obj.push({d:dep(6,Z1-2.8),s:isoBox(5.8,Z1-3,6.2,Z1-2.6,3,'#6b4c33','#4a3222','#5a3d28')+isoBox(5.8,Z1-2.7,8.6,Z1-2.5,.8,'#e9dfc6','#cfc4aa','#ddd3bb',2.2)});
+  obj.sort((a,b)=>a.d-b.d);
+  const back=obj.filter(o=>o.d<-6),front=obj.filter(o=>o.d>=-6);
+  s+=back.map(o=>o.s).join('');
+  s+=house();
+  s+=front.map(o=>o.s).join('');
+  // rótulos de cômodos
+  for(const l of LOCS.filter(l=>l.room)){const [px,py]=P(l.x,l.z,l.lv?UY+.7:.7);s+=`<text class="rl" data-lv="${l.lv}" x="${px}" y="${py+3}">${esc(l.name)}</text>`}
+  s+=`</g><rect id="tint" x="-3000" y="-3000" width="6000" height="6000" fill="#000" opacity="0" style="mix-blend-mode:multiply;pointer-events:none"/>
+  <g id="glows" style="pointer-events:none"></g><g id="trail" style="pointer-events:none"></g><g id="toks"></g><g id="places" style="pointer-events:none">`;
+  for(const l of LOCS.filter(l=>!l.room)){const [px,py]=P(l.x,l.z,l.ly||4);s+=`<text class="pl" x="${px}" y="${py-6}">${esc(l.name)}</text>`}
+  s+='</g>';
+  return s;
+}
+function iwallItems(list,y0,h){ // paredes internas com vãos de porta e portas abertas
+  const pcs=[],doors=[],gw=1.7;
+  for(const [ax,c,a0,a1,gaps] of list){let cur=a0;for(const g of [...gaps].sort((p,q)=>p-q)){if(g-gw/2>cur)pcs.push([ax,c,cur,g-gw/2]);doors.push([ax,c,g]);cur=g+gw/2}if(a1>cur)pcs.push([ax,c,cur,a1])}
+  const t=.14,items=[];
+  for(const [ax,c,u0,u1] of pcs)items.push(ax==='x'?{d:dep((u0+u1)/2,c),s:isoBox(u0,c-t,u1,c+t,h,'#efe7d3','#cfc4aa','#ddd3bb',y0)}:{d:dep(c,(u0+u1)/2),s:isoBox(c-t,u0,c+t,u1,h,'#efe7d3','#cfc4aa','#ddd3bb',y0)});
+  for(const [ax,c,g] of doors){const h2=h*.92;
+    if(ax==='x'){const x0=g-gw/2,k=P(x0,c+1.25,y0+h2/2);items.push({d:dep(x0,c+.75),s:poly([[x0,c,y0],[x0,c+1.5,y0],[x0,c+1.5,y0+h2],[x0,c,y0+h2]],'#7a4a2a','stroke="#4a2c18" stroke-width=".6"')+`<circle cx="${k[0]}" cy="${k[1]}" r="1" fill="#d8b45a"/>`})}
+    else{const z0=g-gw/2,k=P(c+1.25,z0,y0+h2/2);items.push({d:dep(c+.75,z0),s:poly([[c,z0,y0],[c+1.5,z0,y0],[c+1.5,z0,y0+h2],[c,z0,y0+h2]],'#6e4226','stroke="#4a2c18" stroke-width=".6"')+`<circle cx="${k[0]}" cy="${k[1]}" r="1" fill="#d8b45a"/>`})}}
+  return items;
+}
+const iwalls=(list,y0,h)=>iwallItems(list,y0,h).sort((p,q)=>p.d-q.d).map(i=>i.s).join('');
+const STX0=4.6,STX1=7.4,STZB=6.6,STZT=.6;
+function stairItems(from,to){const out=[],n=10,dz=(STZB-STZT)/n,dy=(UY-G0+.6)/n;
+  for(let i=0;i<n;i++){if(i<from||i>to)continue;const z1=STZB-i*dz,z0=z1-dz,yt=G0-.6+(i+1)*dy;
+    out.push({d:dep((STX0+STX1)/2,(z0+z1)/2)+yt*.02,s:isoBox(STX0,z0,STX1,z1,yt,'#8a2a2e','#5e3a22','#6e4428',0)})}
+  return out;
+}
+function bannister(){const x=STX1+.15,a=P(x,STZB,G0+1.6),b=P(x,STZT,UY+1.4);return `<path d="M${a[0]},${a[1]} L${b[0]},${b[1]}" stroke="#4a2c18" stroke-width="2" stroke-linecap="round"/>`+[0,.25,.5,.75,1].map(f=>{const z=STZB-(STZT-STZB)*-f,y=G0+(UY-G0)*f,p=P(x,z,y+.4),q=P(x,z,y+1.6);return `<path d="M${p[0]},${p[1]} L${q[0]},${q[1]}" stroke="#4a2c18" stroke-width="1.2"/>`}).join('')}
+// móveis em 3D (caixas) por cima da planta
+function furn3d(l,y0){
+  const {x0,z0,x1,z1}=l,W=x1-x0,cx=(x0+x1)/2,cz=(z0+z1)/2,back=z1<=-.5,o=[];
+  const B=(a,b,c,d,h,top,lf,rt,yy=y0)=>o.push({d:dep((a+c)/2,(b+d)/2),s:isoBox(a,b,c,d,h,top,lf||shade(top,-.25),rt||shade(top,-.12),yy)});
+  switch(l.k){
+    case'quarto':{const bz=back?z0+.4:z1-4.4;B(cx-1.5,bz,cx+1.5,bz+4,.55,'#7c3a45');const pz=back?bz+.2:bz+3.2;B(cx-1.3,pz,cx+1.3,pz+.8,.25,'#f4eee0','#d9d2c0','#e6dfcc',y0+.55);B(cx-1.5,back?bz-.2:bz+4,cx+1.5,back?bz+.2:bz+4.4,1.3,'#4a2c18');B(cx-2.7,bz+.2,cx-1.7,bz+1.2,.7,'#5a3a22');break}
+    case'principal':{const bz=z1-5;B(cx-2,bz,cx+2,bz+4.4,.6,'#5e2a3a');B(cx-1.8,z1-1.4,cx+1.8,z1-.6,.25,'#f4eee0','#d9d2c0','#e6dfcc',y0+.6);B(cx-2,z1-.6,cx+2,z1-.2,1.6,'#4a2c18');break}
+    case'visitas':B(cx-2.8,z0+.5,cx+2.8,z0+1.6,.5,'#4e6b4f');B(cx-2.8,z0+.5,cx+2.8,z0+.9,1.1,'#3e5a40');B(x0+.4,cz-1.4,x0+1.5,cz+1.4,.5,'#4e6b4f');B(x0+.4,cz-1.4,x0+.8,cz+1.4,1.1,'#3e5a40');B(cx-.8,cz-.4,cx+.8,cz+.6,.45,'#5b3a24');B(x1-2.2,z1-1.6,x1-.3,z1-.4,1,'#1e1e22');break;
+    case'jantar':B(x0+1.4,cz-1.1,x1-1.4,cz+1.1,.75,'#5a3620');for(let i=0;i<Math.floor((W-3)/1.2);i++){B(x0+1.7+i*1.2,cz-1.9,x0+2.4+i*1.2,cz-1.3,.45,'#3a2414');B(x0+1.7+i*1.2,cz+1.3,x0+2.4+i*1.2,cz+1.9,.45,'#3a2414')}break;
+    case'biblio':B(x0+.3,z0+.3,x1-.3,z0+1.1,2.2,'#4a2c18');B(x0+.3,z0+1.1,x0+1.1,z1-.3,2.2,'#4a2c18');B(x1-1.1,z0+1.1,x1-.3,z1-.3,2.2,'#4a2c18');B(cx-1,cz-.4,cx+1,cz+.6,.7,'#3a2414');break;
+    case'escritorio':B(cx-1.8,cz,cx+1.8,cz+1.8,.8,'#3a2414');B(cx-.6,cz+2,cx+.6,cz+2.9,.5,'#5a3a1e');B(x0+.3,z0+.3,x1-.3,z0+1.1,2.2,'#4a2c18');break;
+    case'jogos':B(cx-2,cz-1.2,cx+2,cz+1.2,.75,'#2f6b3e','#4a2c18','#5a3a1e');break;
+    case'gabinete':B(cx-1.6,cz-.8,cx+1.6,cz+.8,.8,'#3a2414');B(x0+.3,z0+.3,x1-.3,z0+1,2,'#4a2c18');break;
+    case'cozinha':B(x0+.3,z0+.3,x1-.3,z0+1.4,.9,'#7b8a8a');B(cx-2,cz-.8,cx+2,cz+1.2,.7,'#a9865c');B(x0+.4,z1-1.6,x0+2.4,z1-.4,.9,'#3b3b40');break;
+    case'deposito':for(const [a,b] of [[x0+.6,z0+.6],[x0+2,z0+.6],[x0+.6,z0+2],[x1-2,z1-2],[x1-3.3,z1-2]])B(a,b,a+1.2,b+1.2,1,'#9b7a4e');break;
+    case'aula':B(cx-2.5,z0+.3,cx+2.5,z0+.6,1.8,'#1f3328');for(let i=0;i<4;i++){const a=x0+1+(i%2)*2.4,b=cz-.4+Math.floor(i/2)*1.8;B(a,b,a+1.4,b+.9,.55,'#8a6440')}break;
+    case'infantil':B(cx-1,z0+.5,cx+1,z0+3.5,.45,'#d9a7b0');break;
+    case'camarim':B(x0+.4,z0+.4,x0+1.4,z0+3.4,2.2,'#4a2c18');break;
+    case'salao':B(x1-2.2,z0+.4,x1-.4,z1-.4,.4,'#5a3620');B(x1-2,z0+.8,x1-.8,z0+2.4,1,'#1e1e22');break;
+  }
+  return o;
+}
+function sideList(x0,z0,x1,z1){return [{id:'N',a:[x0,z0],b:[x1,z0],n:[0,-1]},{id:'S',a:[x0,z1],b:[x1,z1],n:[0,1]},{id:'W',a:[x0,z0],b:[x0,z1],n:[-1,0]},{id:'E',a:[x1,z0],b:[x1,z1],n:[1,0]}]}
+const isFront=sd=>{const r=rp(sd.n[0],sd.n[1]);return r[0]+r[1]>0};
+function segPts(sd,u0,u1,y0,y1){const [ax,az]=sd.a,[bx,bz]=sd.b,L=Math.hypot(bx-ax,bz-az),f0=u0/L,f1=u1/L,p=f=>[ax+(bx-ax)*f,az+(bz-az)*f];const A_=p(f0),B_=p(f1);return [[A_[0],A_[1],y0],[B_[0],B_[1],y0],[B_[0],B_[1],y1],[A_[0],A_[1],y1]]}
+const sideLen=sd=>Math.hypot(sd.b[0]-sd.a[0],sd.b[1]-sd.a[1]);
+const along=(sd,v)=>sd.a[0]===sd.b[0]?v-sd.a[1]:v-sd.a[0];
+function house(){
+  const stone='#e7dfca',stoneD='#c9bfa6',stoneDD='#b2a78c',H=3.4,Y=UY;
+  const roomRect=l=>`<rect class="room" data-loc="${l.id}" x="${l.x0}" y="${l.z0}" width="${l.x1-l.x0}" height="${l.z1-l.z0}" fill="${KCOL[l.k]||'#cdb89a'}" stroke="#5a4632" stroke-width="1" ${NS}/><g style="pointer-events:none">${furniture(l)}</g>`;
+  const faceCol=sd=>{const r=rp(sd.n[0],sd.n[1]);return r[1]>0||r[1]<0?stoneD:stoneDD};
+  // lados do corpo principal e do anexo (cozinha); trechos e portas por lado
+  const main=sideList(-30,-8,30,8),annex=sideList(2,-16,10,-8).filter(s=>s.id!=='S');
+  const SEG={N:[[0,32],[40,60]]},DOOR={S:[[36,'#5a3a22'],[50,'#c9e2ea']],N:[[3.5,'#5a3a22']]},ADOOR={N:[[4,'#5a3a22']]};
+  const wallSide=(sd,y0,y1,doors,wins,segs,col)=>{let s='';for(const [u0,u1] of (segs||[[0,sideLen(sd)]]))s+=poly(segPts(sd,u0,u1,y0,y1),col);
+    for(const [u,c] of (doors||[]))s+=poly(segPts(sd,u-.9,u+.9,y0,Math.min(y1,y0+2.6)),c,c==='#c9e2ea'?'stroke="#8a7a5a" stroke-width=".8"':'');
+    if(wins)for(const [u0,u1] of (segs||[[0,sideLen(sd)]]))for(let u=u0+.9;u<u1-1.4;u+=wins.step)if(!(doors||[]).some(([d])=>Math.abs(u+.6-d)<1.8))wins.arr.push(segPts(sd,u,u+1.2,wins.y0,wins.y1));
+    return s};
+  const porch=(tall)=>{let s=isoBox(3,8,9,10,.4,'#d6ccb2','#b2a78c','#c2b89c')+isoBox(3.6,10,8.4,11,.2,'#d6ccb2','#b2a78c','#c2b89c');for(const cx of [3.2,8.2])s+=isoBox(cx,8.6,cx+.6,9.2,tall?4.4:3.2,'#f2ecdc','#d8cfb6','#e6dec8');if(tall)s+=isoBox(2.8,8.4,9.2,9.8,.5,'#e9e1cc','#cfc4aa','#ddd3bb',4.4);return s};
+  const S_front=isFront(main[1]);
+  // ---------- TÉRREO
+  let g='',w0=[];
+  for(const sd of annex)if(!isFront(sd))g+=wallSide(sd,0,H,ADOOR[sd.id],{arr:w0,step:2.4,y0:1.2,y1:2.4},null,faceCol(sd));
+  for(const sd of main)if(!isFront(sd))g+=wallSide(sd,0,H,DOOR[sd.id],{arr:w0,step:2.4,y0:1.4,y1:2.8},SEG[sd.id],faceCol(sd));
+  if(!S_front)g+=porch(false);
+  g+=plan(.6,LOCS.filter(l=>l.room&&!l.lv).map(roomRect).join(''));
+  const it0=[...iwallItems([['x',2,-30,2,[-26,-18.5,-11.5,-3]],['x',-1,-30,2,[-26.5,-20,-15,-11,-6.5,-1]],['z',-22,2,8,[5]],['z',-15,2,8,[5]],['z',-8,2,8,[5]],
+    ['z',-23,-8,-1,[]],['z',-17,-8,-1,[]],['z',-13,-8,-1,[]],['z',-9,-8,-1,[]],['z',-4,-8,-1,[]],['z',2,-8,-1,[]],['z',2,2,8,[5]],['z',10,-8,8,[.5,5]],
+    ['x',-1,10,30,[13.5,20.5,27]],['x',2,10,30,[20]],['z',17,-8,-1,[-4.5]],['z',24,-8,-1,[]],['x',-8,2,10,[6]]],G0,1.9),
+    ...LOCS.filter(l=>l.room&&!l.lv).flatMap(l=>furn3d(l,.6)),...stairItems(0,9)];
+  g+=it0.sort((p,q)=>p.d-q.d).map(i=>i.s).join('')+bannister();
+  {const [sx,sy]=P(3,2,UY+1.8);g+=`<text class="rl" x="${sx}" y="${sy}">stairs ↑ first floor</text>`}
+  for(const sd of [...main,...annex])if(isFront(sd)){const segs=sd.id==='N'&&main.includes(sd)?SEG.N:null,dr=(main.includes(sd)?DOOR:ADOOR)[sd.id]||[];
+    g+=wallSide(sd,0,.6,null,null,segs,stoneDD);
+    const gaps=[];let segs2=segs||[[0,sideLen(sd)]];for(const [u0,u1] of segs2){let cur=u0;for(const [d] of [...dr].sort((a,b)=>a[0]-b[0])){if(d>u0&&d<u1){gaps.push([cur,d-1]);cur=d+1}}gaps.push([cur,u1])}
+    g+=wallSide(sd,.6,1.1,null,null,gaps,stone)}
+  if(S_front)g+=porch(false);
+  // ---------- 1º ANDAR (térreo fechado por baixo)
+  let u='',w1=[];const annexBox=isoBox(2,-16,10,-8,3.6,'#55606e','#b2a78c','#c9bfa6'),annexFront=isFront(annex.find(s=>s.id==='N'));
+  if(!annexFront)u+=annexBox;
+  if(!S_front)u+=porch(true);
+  for(const sd of main)if(isFront(sd)){u+=wallSide(sd,0,Y,DOOR[sd.id],{arr:w1,step:3.2,y0:2,y1:4.6},null,faceCol(sd))+wallSide(sd,Y-.6,Y,null,null,null,stoneDD)}
+  if(annexFront)u+=annexBox;
+  for(const sd of main)if(!isFront(sd))u+=wallSide(sd,Y,Y+3,null,{arr:w1,step:2.6,y0:Y+1.2,y1:Y+2.6},null,faceCol(sd));
+  u+=plan(Y+.02,LOCS.filter(l=>l.lv).map(roomRect).join('')+`<rect x="2" y="0" width="8" height="8" fill="#24170f" stroke="#5a4632" stroke-width="1" ${NS}/>`);
+  const it1=[...iwallItems([['x',2,-30,2,[-27,-21,-15.5,-10.5,-3]],['x',-1,-30,2,[-27,-21,-15.5,-10.5,-3]],['z',-24,2,8,[]],['z',-18,2,8,[]],['z',-13,2,8,[]],['z',-8,2,8,[]],
+    ['z',-24,-8,-1,[]],['z',-18,-8,-1,[]],['z',-13,-8,-1,[]],['z',-8,-8,-1,[]],['z',2,-8,-1,[]],['z',10,-8,0,[-.5]],
+    ['x',-1,10,30,[12.5,17.5,22.5,27.5]],['x',2,10,30,[13.5,20.5,27]],['z',15,-8,-1,[]],['z',20,-8,-1,[]],['z',25,-8,-1,[]],['z',17,2,8,[5]],['z',24,2,8,[]]],Y,1.8),
+    ...LOCS.filter(l=>l.lv).flatMap(l=>furn3d(l,Y)),...stairItems(6,9)];
+  u+=it1.sort((p,q)=>p.d-q.d).map(i=>i.s).join('');
+  {const q=[[2,8],[2,0],[10,0],[10,8],[2,8]].map(([x,z])=>P(x,z,Y+1.2));u+=`<path d="M${q.map(p=>p.join(',')).join(' L')}" stroke="#4a2c18" stroke-width="1.6" fill="none"/>`+[[2,0],[6,0],[10,0],[2,4],[10,4],[2,8],[10,8]].map(([x,z])=>{const a=P(x,z,Y),b=P(x,z,Y+1.2);return `<path d="M${a[0]},${a[1]} L${b[0]},${b[1]}" stroke="#4a2c18" stroke-width="1.2"/>`}).join('')}
+  {const [ex,ey]=P(3,4,Y+1.8);u+=`<text class="rl" x="${ex}" y="${ey}">stairs ↓ ground floor</text>`}
+  for(const sd of main)if(isFront(sd))u+=wallSide(sd,Y,Y+.5,null,null,null,stone);
+  if(S_front)u+=porch(true);
+  WINS0=w0;WINS1=w1;WINS=S.floor===1?w1:w0;
+  return `<g id="hG">${g}<g class="wins">${w0.map(w=>poly(w,'#9fb5bd','class="win"')).join('')}</g></g><g id="hU" style="display:none">${u}<g class="wins">${w1.map(w=>poly(w,'#9fb5bd','class="win"')).join('')}</g></g>`;
+}
+const KCOL={hall:'#e9e2d0',biblio:'#a9774c',escritorio:'#9c6e46',visitas:'#c99a6b',jantar:'#b88457',galeria:'#cdbd9c',solario:'#d6e3c8',jogos:'#a68d6a',quarto:'#cdb89a',principal:'#d9c6a8',gabinete:'#b08a62',deposito:'#9d8f78',cozinha:'#bfb39a',aula:'#c9b48e',infantil:'#e8d6c2',camarim:'#d2bd9b',salao:'#d8b77e',corredor:'#bda98a',patamar:'#cdb89a'};
+
+let WINS0=[],WINS1=[];
+let WINS=[];
+const svg=$('#map');
+function drawMap(){svg.innerHTML=buildMap();svg.querySelector('#world').insertAdjacentHTML('beforeend',LOCS.filter(l=>!l.room).map(l=>plan(0,`<circle class="hot" data-loc="${l.id}" cx="${l.x}" cy="${l.z}" r="${l.r+3}"/>`)).join(''))}
+drawMap();
+
+/* ---------- câmera: arrastar, pinçar, rolar ---------- */
+const VB={x:-430,y:-330,w:900,h:560};
+const VIEWS={get house(){const c=P(0,0,3);return [c[0],c[1],560,400]},get all(){const c=P(2,20);return [c[0],c[1],1500,980]}};
+function fitH(){const W=svg.clientWidth||900,H=svg.clientHeight||560;VB.h=VB.w*H/W}
+function setVB(){fitH();if(typeof S!=='undefined'&&S.sel&&Math.abs(VB.w-(drawTrail.w||0))>VB.w*.2)requestAnimationFrame(drawTrail);svg.setAttribute('viewBox',`${VB.x.toFixed(1)} ${VB.y.toFixed(1)} ${VB.w.toFixed(1)} ${VB.h.toFixed(1)}`);{const pxu=(svg.clientWidth||900)/VB.w;svg.style.setProperty('--fs',(12/pxu).toFixed(2)+'px');svg.classList.toggle('far',pxu<.95);svg.classList.toggle('vfar',pxu<.42)}scaleTokens()}
+function view(k){const [cx,cy,w,h]=VIEWS[k],W=svg.clientWidth||900,H=svg.clientHeight||560;VB.w=Math.max(w,h*W/H);fitH();VB.x=cx-VB.w/2;VB.y=cy-VB.h/2;setVB()}
+function zoomAt(f,sx,sy){const W=svg.clientWidth,H=svg.clientHeight,px=VB.x+sx/W*VB.w,py=VB.y+sy/H*VB.h;const nw=Math.min(1800,Math.max(150,VB.w*f));const k=nw/VB.w;VB.x=px-(px-VB.x)*k;VB.y=py-(py-VB.y)*k;VB.w=nw;setVB()}
+const pts2=new Map();let moved=0,pinch=null;
+let spinning=null,spinRaf=0;
+svg.addEventListener('pointerdown',e=>{if(e.button===2||e.shiftKey||S.spin&&e.pointerType==='mouse'||S.spin&&pts2.size===0&&e.pointerType!=='mouse'){spinning={x:e.clientX,a:ANG,wp:worldAt(VB.x+VB.w/2,VB.y+VB.h/2),id:e.pointerId};moved=0;if(S.follow)unfollow();svg.setPointerCapture?.(e.pointerId);return}
+  pts2.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(pts2.size===2){const [a,b]=[...pts2.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])}}});
+svg.addEventListener('pointermove',e=>{
+  if(spinning&&e.pointerId===spinning.id){const dx=e.clientX-spinning.x;moved=Math.abs(dx);const na=spinning.a+dx*.012;if(!spinRaf)spinRaf=requestAnimationFrame(()=>{spinRaf=0;setAngle(na,spinning&&spinning.wp)});spinning.na=na;return}
+  if(!pts2.has(e.pointerId))return;const prev=pts2.get(e.pointerId),r=svg.getBoundingClientRect();pts2.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts2.size===1){const dx=e.clientX-prev[0],dy=e.clientY-prev[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>10&&S.follow)unfollow();VB.x-=dx*VB.w/r.width;VB.y-=dy*VB.h/r.height;setVB()}
+  else if(pts2.size===2&&pinch){const [a,b]=[...pts2.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);moved+=10;zoomAt(pinch.d/d,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch.d=d}
+});
+const endP=e=>{if(spinning&&e.pointerId===spinning.id){const sp=spinning;spinning=null;if(Math.abs(moved)<4&&e.type==='pointerup'&&e.button!==2){const el=document.elementFromPoint(e.clientX,e.clientY);const tk=el&&el.closest('.tk');if(tk)select(tk.dataset.id);else{const lc=el&&el.closest('[data-loc]');if(lc)showHere(lc.dataset.loc)}}return}
+  const wasTap=pts2.size===1&&moved<8;pts2.delete(e.pointerId);if(pts2.size<2)pinch=null;
+  if(!wasTap||e.type!=='pointerup')return;
+  const el=document.elementFromPoint(e.clientX,e.clientY);if(!el)return;
+  const tk=el.closest('.tk');if(tk){select(tk.dataset.id);return}
+  const lc=el.closest('[data-loc]');if(lc)showHere(lc.dataset.loc);
+};
+svg.addEventListener('pointerup',endP);svg.addEventListener('pointercancel',endP);svg.addEventListener('pointerleave',e=>{pts2.delete(e.pointerId)});
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoomAt(e.deltaY>0?1.12:1/1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('#zIn').onclick=()=>zoomAt(1/1.3,svg.clientWidth/2,svg.clientHeight/2);$('#zOut').onclick=()=>zoomAt(1.3,svg.clientWidth/2,svg.clientHeight/2);
+$('#vHouse').onclick=()=>{unfollow();view('house')};$('#vAll').onclick=()=>{unfollow();view('all')};
+const ro=new ResizeObserver(()=>setVB());ro.observe(svg);
+
+/* ---------- luz do dia ---------- */
+const SKY=[[180,'#18204a',.62],[330,'#1e2850',.58],[360,'#3a4a66',.45],[420,'#f0a77a',.22],[540,'#ffffff',0],[990,'#ffffff',0],[1110,'#e0825a',.28],[1200,'#3b3570',.5],[1260,'#18204a',.62]];
+const lerpC=(a,b,f)=>{const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);const c=[16,8,0].map(s=>Math.round(((pa>>s)&255)*(1-f)+((pb>>s)&255)*f));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+function light(m){
+  let a=SKY[0],b=SKY[SKY.length-1],f=1;
+  for(let i=0;i<SKY.length-1;i++)if(m>=SKY[i][0]&&m<=SKY[i+1][0]){a=SKY[i];b=SKY[i+1];f=(m-a[0])/(b[0]-a[0]||1)}
+  if(m<SKY[0][0]){b=SKY[0];f=1}
+  const t=$('#tint');t.setAttribute('fill',lerpC(a[1],b[1],f));t.setAttribute('opacity',(a[2]+(b[2]-a[2])*f).toFixed(2));
+  const night=m>=1170||m<400;
+  svg.querySelectorAll('.win').forEach(w=>w.setAttribute('fill',night?'#ffd27a':'#9fb5bd'));
+  $('#glows').innerHTML=night?WINS.filter((_,i)=>i%2===0).map(w=>{const [x,y]=P(w[0][0],w[0][1],w[0][2]+.7);return `<circle cx="${x}" cy="${y}" r="10" fill="url(#glow)" opacity=".55"/>`}).join(''):'';
+  $('#bgsky').setAttribute('fill',night?'#0e1426':'url(#sky)');
+}
+
+/* ---------- peões ---------- */
+const tokEls={};
+/* ---------- bonequinhos ---------- */
+const HAIRC={preto:'#1d1814',castanho:'#5a3b22','castanho claro':'#8a6440',loiro:'#d9b46a',ruivo:'#b4532a',grisalho:'#9a958c',branco:'#e8e4da'};
+const SKINS={clara:'#f1d0b0',media:'#e2b088',morena:'#c08660',escura:'#7f5236'};
+const BUILDS={magro:'Slim',medio:'Medium',robusto:'Sturdy',obeso:'Very stout'};
+const CLOTHES={terno:'Suit',smoking:'Dinner jacket',criado:'Servant\'s livery',vestido:'Dress',empregada:'Maid\'s uniform',capa:'Long cloak'};
+const HAIRS={curto:'Short',penteado:'Slicked back',calvo:'Balding',careca:'Bald',longo:'Long',coque:'Bun',ondulado:'Wavy',desgrenhado:'Messy'};
+const EXTRAS={lagrima:'Silver tear on the mask',bigode:'Moustache',barba:'Beard',oculos:'Glasses',monoculo:'Monocle',cicatriz:'Scar',queimadura:'Burns',bengala:'Cane',cartola:'Top hat',chapeu:'Hat',boina:'Beret',tricornio:'Tricorn hat',mascara:'Beaked mask',touca:'Maid\'s cap'};
+const L=(b,r,rc,h,hc,s,x)=>({b,r,rc,h,hc,s,x});
+const LOOK0={bell:L('medio','terno','#6b4f3a','curto','castanho','clara',[]),collins:L('medio','criado','#1d1d22','calvo','grisalho','clara',['queimadura']),davies:L('magro','terno','#c9b48a','penteado','castanho claro','clara',[]),
+ravencourt:L('obeso','terno','#2a2a33','penteado','preto','clara',['bengala']),derby:L('magro','terno','#4a3f5c','penteado','preto','clara',[]),rashton:L('medio','terno','#384a5a','curto','loiro','clara',[]),
+dance:L('magro','terno','#2b2b2b','calvo','branco','clara',['oculos']),gold:L('magro','terno','#3a3a3a','desgrenhado','preto','clara',['barba']),anna:L('magro','empregada','#22304a','coque','castanho','clara',['touca']),
+evelyn:L('magro','vestido','#3f6b46','coque','loiro','clara',[]),michael:L('medio','terno','#5a6b4a','curto','castanho','clara',[]),peter:L('robusto','terno','#5b4a32','curto','castanho','clara',['bigode']),
+helena:L('medio','vestido','#4a1f2f','coque','castanho','clara',[]),plague:L('robusto','capa','#121212','curto','preto','clara',['mascara','cartola','bengala']),lagrima:L('magro','capa','#3a3346','curto','preto','clara',['mascara','prata','capuz','lagrima']),lacaio:L('medio','criado','#2b3b2b','penteado','preto','clara',[]),
+daniel:L('medio','terno','#1f2433','penteado','castanho','clara',[]),stanwin:L('robusto','terno','#3b3326','curto','preto','clara',['cicatriz']),cunningham:L('magro','criado','#2a2a2a','curto','ruivo','clara',[]),
+millicent:L('medio','vestido','#5b3a5a','coque','grisalho','clara',[]),grace:L('magro','vestido','#c96b6b','ondulado','loiro','clara',[]),madeline:L('magro','empregada','#151518','coque','preto','clara',['laco','avental_curto']),
+dickie:L('robusto','terno','#4a4a3a','calvo','grisalho','clara',['bigode','oculos']),lucy:L('magro','empregada','#4a2b30','coque','ruivo','clara',['touca_babado','sardas'])};
+const lookOf=c=>c.look||LOOK0[c.id]||L('medio','terno',c.color,'curto','castanho','clara',[]);
+function fig(Lk,color,st,act){
+  const w={magro:7,medio:8.4,robusto:10,obeso:13}[Lk.b]||8.4,skin=esc(SKINS[Lk.s]||Lk.s||'#f1d0b0'),hc=esc(HAIRC[Lk.hc]||Lk.hc||'#5a3b22'),X=new Set(Lk.x||[]),col=esc(color);
+  const rc=/^#[0-9a-f]{6}$/i.test(Lk.rc)?Lk.rc:'#333333',r=Lk.r,skirt=r==='vestido'||r==='empregada'||r==='capa';
+  const jk=r==='smoking'?'#15151a':rc,jkD=shade(jk,-.3),mask=X.has('mascara'),hurt=st==='ferido',ob=Lk.b==='obeso';
+  const OL='stroke="rgba(25,18,12,.55)" stroke-width=".45"';
+  let o='';
+  // cabelo atrás (no sistema da cabeça)
+  let hb='';if(!mask&&Lk.h==='longo')hb=`<rect x="-5.3" y="-33" width="10.6" height="11" rx="3" fill="${hc}" ${OL}/>`;if(!mask&&Lk.h==='ondulado')hb=`<rect x="-5.5" y="-33" width="11" height="7.4" rx="3.4" fill="${hc}" ${OL}/>`;
+  const HEAD=s=>`<g transform="translate(0,-31) scale(1.18) translate(0,29.6)">${s}</g>`;
+  o+=HEAD(hb);
+  // pernas
+  if(!skirt){const lw=w*.4,tr=r==='smoking'?'#16161a':shade(rc,-.32);
+    for(const sd of [-1,1]){const x=sd<0?-w/2+.6:w/2-.6-lw;o+=`<g class="${sd<0?'legL':'legR'}"><rect x="${x}" y="-13.4" width="${lw}" height="12.8" rx="${lw/2.4}" fill="${tr}" ${OL}/><ellipse cx="${x+lw/2+sd*.5}" cy="-.8" rx="${lw/2+1}" ry="1.3" fill="#1a1410"/></g>`}}
+  else o+=`<ellipse cx="-1.7" cy="-.7" rx="1.6" ry="1" fill="#1a1410"/><ellipse cx="1.7" cy="-.7" rx="1.6" ry="1" fill="#1a1410"/>`;
+  // tronco
+  o+=ob?`<path d="M${-w/2+1.5},-26.5 Q${-w/2-2.2},-17 ${-w/2+.6},-11.5 Q0,-7.6 ${w/2-.6},-11.5 Q${w/2+2.2},-17 ${w/2-1.5},-26.5Z" fill="${jk}" ${OL}/>`
+       :`<path d="M${-w/2},-13 L${-w/2},-23.5 Q${-w/2},-26.6 ${-w/2+2.8},-26.6 L${w/2-2.8},-26.6 Q${w/2},-26.6 ${w/2},-23.5 L${w/2},-13Z" fill="${jk}" ${OL}/>`;
+  o+=`<path d="M${w/2-2.4},-26 L${w/2-.3},-24 L${w/2-.2},-13.3 L${w/2-2.4},-13.3Z" fill="#000" opacity=".16"/><path d="M${-w/2+.5},-24 L${-w/2+1.6},-25.6 L${-w/2+1.6},-14 L${-w/2+.5},-14Z" fill="#fff" opacity=".12"/>`;
+  if(r==='terno'||r==='smoking'||r==='criado')o+=`<polygon points="-2,-26.6 2,-26.6 0,-20.3" fill="#f4f1e8"/><polygon points="-2.1,-26.4 -.3,-20.6 -3,-23.2" fill="${jkD}"/><polygon points="2.1,-26.4 .3,-20.6 3,-23.2" fill="${jkD}"/>`;
+  if(r==='terno')o+=`<polygon points="0,-25.8 .85,-23.6 0,-19 -.85,-23.6" fill="${col}"/><rect x="${-w/2+1.4}" y="-23.6" width="1.4" height=".8" fill="#f4f1e8"/><circle cx="0" cy="-17" r=".45" fill="${jkD}"/><circle cx="0" cy="-15" r=".45" fill="${jkD}"/>`;
+  if(r==='smoking')o+=`<polygon points="-2,-26.2 0,-25.4 -2,-24.6" fill="#111"/><polygon points="2,-26.2 0,-25.4 2,-24.6" fill="#111"/>`;
+  if(r==='criado')o+=[-19,-16.6,-14.2].map(y=>`<circle cx="-1.3" cy="${y}" r=".55" fill="#d8b45a"/><circle cx="1.3" cy="${y}" r=".55" fill="#d8b45a"/>`).join('');
+  // saia / capa
+  if(r==='vestido'||r==='empregada'){const hem=w/2+(r==='vestido'?3.6:2.6),f=jk;
+    o+=`<g class="skirt"><path d="M${-w/2+.2},-18.5 L${-hem},-1.6 Q0,.9 ${hem},-1.6 L${w/2-.2},-18.5Z" fill="${f}" ${OL}/><path d="M${hem*.35},-17 L${hem*.55},-1.2 M${-hem*.2},-17 L${-hem*.4},-1" stroke="${shade(f.length===7?f:'#333333',-.3)}" stroke-width=".5"/><path d="M${w/2-1},-18 L${hem},-1.6 Q${hem*.6},-.3 ${hem*.3},0Z" fill="#000" opacity=".14"/></g>`;
+    if(r==='vestido')o+=`<rect x="${-w/2}" y="-19.2" width="${w}" height="1.4" fill="${col}"/><path d="M-1.8,-26.6 L0,-23.4 L1.8,-26.6Z" fill="${skin}"/>`+[-2,-1,0,1,2].map(i=>`<circle cx="${i*.8}" cy="${-24.6+Math.abs(i)*-.4}" r=".35" fill="#f3efe4"/>`).join('');
+    if(r==='empregada')o+=(X.has('avental_curto')?`<path d="M${-w/2+1.6},-19 L${w/2-1.6},-19 L${w/2-.6},-10 Q0,-8.6 ${-w/2+.6},-10Z" fill="#f6f3ea" ${OL}/><path d="M${-w/2+.6},-10 Q0,-8.6 ${w/2-.6},-10" stroke="#d8cfb8" stroke-width=".9" stroke-dasharray=".8 .6" fill="none"/>`:`<path d="M${-w/2+1.2},-19 L${w/2-1.2},-19 L${w/2},-3 Q0,-2 ${-w/2},-3Z" fill="#f6f3ea" ${OL}/>`)+`<rect x="${-w/2+1.8}" y="-24.4" width="${w-3.6}" height="5.6" rx=".6" fill="#f6f3ea"/><path d="M-2,-26.6 L0,-25 L2,-26.6" stroke="#f6f3ea" stroke-width="1.1" fill="none"/>`}
+  if(r==='capa')o+=`<g class="skirt"><path d="M${-w/2-1},-26 Q${-w/2-5.5},-13 ${-w/2-5},-1.4 Q0,1 ${w/2+5},-1.4 Q${w/2+5.5},-13 ${w/2+1},-26Z" fill="${jk}" ${OL}/><path d="M-1,-22 L-2.5,-1 M2.5,-21 L3.6,-1.2" stroke="${shade(jk,.25)}" stroke-width=".6"/></g>`;
+  if(X.has('casaco')){const hm=w/2+3.2;o+=`<path d="M${-w/2-.4},-26.4 L${-hm},-2 L${-1.6},-2 L${-1.2},-24 Z" fill="#c8b48a" ${OL}/><path d="M${w/2+.4},-26.4 L${hm},-2 L1.6,-2 L1.2,-24 Z" fill="#b9a479" ${OL}/><path d="M-3.2,-26.6 L-1.2,-22.5 M3.2,-26.6 L1.2,-22.5" stroke="#8c7a52" stroke-width=".6"/>`}
+  // braços + objetos da atividade
+  const ax=w/2+(ob?.5:1.5),hx=ax,hy=-12.6,A=act||'',slv=X.has('casaco')?'#c8b48a':jk;let pR='',pL='',pB='';
+  const glass=`<path d="M${hx-1.3},${hy-4.2} L${hx+1.3},${hy-4.2} Q${hx+1.2},${hy-1.8} ${hx},${hy-1.6} Q${hx-1.2},${hy-1.8} ${hx-1.3},${hy-4.2}Z" fill="#8a1c2e" stroke="#ddd" stroke-width=".35"/><path d="M${hx},${hy-1.6} L${hx},${hy}" stroke="#ddd" stroke-width=".4"/>`;
+  if(A==='lendo')pB=`<g class="book"><path d="M-4.4,-19.4 L0,-18.4 L4.4,-19.4 L4.4,-13.6 L0,-12.6 L-4.4,-13.6Z" fill="#6b2b2b" ${OL}/><path d="M-3.9,-19 L-.2,-18.1 L-.2,-13.1 L-3.9,-14Z" fill="#f6f1e2"/><path d="M.2,-18.1 L3.9,-19 L3.9,-14 L.2,-13.1Z" fill="#efe8d4"/><path class="pg" d="M.2,-18.1 L3.9,-19 L3.9,-14 L.2,-13.1Z" fill="#fffaf0" stroke="#c9bfa6" stroke-width=".25"/><path d="M-3.2,-17 h2.4 M-3.2,-15.8 h2.4 M1,-16.6 h2.2" stroke="#9a8f78" stroke-width=".25"/></g>`;
+  if(A==='escrevendo'){pB=`<g><rect x="-5" y="-18.4" width="5.6" height="4.4" fill="#3b2b4a" ${OL}/><rect x="-4.5" y="-18" width="4.6" height="3.6" fill="#f6f1e2"/><path class="ink" d="M-4,-16.8 h3 M-4,-15.6 h2" stroke="#333" stroke-width=".3"/></g>`;pR=`<path d="M${hx},${hy} l-.8,-4.2" stroke="#1b1b1b" stroke-width=".8" stroke-linecap="round"/>`}
+  if(A==='comendo'){pL=`<ellipse cx="${-ax}" cy="-11.6" rx="3.2" ry="1.1" fill="#f4f1e8" stroke="#bdb29a" stroke-width=".35"/><circle cx="${-ax+.6}" cy="-12.2" r=".8" fill="#9b5a2a"/>`;pR=`<path d="M${hx},${hy} L${hx},${hy-4.5} M${hx-.6},${hy-4.5} v-1.2 M${hx},${hy-4.5} v-1.2 M${hx+.6},${hy-4.5} v-1.2" stroke="#c9c9c9" stroke-width=".4"/>`}
+  if(A==='bebendo'||A==='brindando')pR=glass;
+  if(A==='fumando')pR=`<path d="M${hx-.2},${hy-.4} l-.2,-3" stroke="#f4f1e8" stroke-width=".7"/><circle cx="${hx-.4}" cy="${hy-3.5}" r=".35" fill="#ff7a2a"/>`,pB=`<g class="smoke" fill="#e8e8e8"><circle cx="1.6" cy="-30" r="1.1"/><circle cx="2.6" cy="-33" r="1.5"/><circle cx="1.4" cy="-36.5" r="1.9"/></g>`;
+  if(A==='cacando')pR=`<path d="M${hx-.2},${hy-3.4} L${hx+.3},${hy+11}" stroke="#5a3d28" stroke-width="1.5" stroke-linecap="round"/><path d="M${hx+.1},${hy+4} L${hx+.4},${hy+13}" stroke="#2a2a2e" stroke-width=".8"/>`;
+  if(A==='investigando')pR=`<path d="M${hx},${hy} L${hx},${hy+3.6}" stroke="#5a3d28" stroke-width="1.1"/><circle cx="${hx}" cy="${hy+6}" r="2.5" fill="rgba(200,230,255,.5)" stroke="#c9a54a" stroke-width=".9"/>`;
+  if(A==='pintando'){pR=`<path d="M${hx},${hy} L${hx+.4},${hy+4.6}" stroke="#7a5a3a" stroke-width=".7"/><circle cx="${hx+.45}" cy="${hy+4.9}" r=".55" fill="#b3122e"/>`;pB=`<g><path d="M${w/2+6},-.5 L${w/2+9.5},-23 L${w/2+13},-.5 M${w/2+9.5},-23 L${w/2+9.5},-.5" stroke="#7a5a3a" stroke-width="1" fill="none"/><rect x="${w/2+5}" y="-22" width="9" height="10" fill="#f6f1e2" stroke="#7a5a3a" stroke-width=".7"/><path d="M${w/2+6},-15 q2,-4 4,-1 t3,-2" stroke="#2f6a86" stroke-width=".8" fill="none"/><circle cx="${w/2+11}" cy="-19" r="1.2" fill="#d9a441"/></g>`}
+  if(A==='chorando')pB=`<g class="tears" fill="#8fd0ff"><circle cx="-1.8" cy="-28.4" r=".55"/><circle cx="1.8" cy="-28.4" r=".55"/></g>`;
+  if(A==='limpando')pR=`<path d="M${hx},${hy} L${hx+.2},${hy+5}" stroke="#7a5a3a" stroke-width=".8"/><path d="M${hx-1.6},${hy+5} Q${hx+.2},${hy+9} ${hx+2},${hy+5}Z" fill="#d9c6a8"/>`;
+  if(A==='cozinhando')pR=`<path d="M${hx},${hy} L${hx+3.4},${hy+1}" stroke="#2a2a2e" stroke-width=".8"/><ellipse cx="${hx+6}" cy="${hy+1.3}" rx="3" ry="1.1" fill="#3b3b40"/>`;
+  if(r!=='capa'){
+    o+=`<g class="armL"><rect x="${-ax-1.5}" y="-25.8" width="3" height="12.6" rx="1.5" fill="${slv}" ${OL}/><rect x="${-ax-1.5}" y="-14.6" width="3" height="1" fill="#f4f1e8" opacity="${r==='terno'||r==='smoking'?1:0}"/><circle cx="${-ax}" cy="-12.6" r="1.45" fill="${skin}" ${OL}/>${pL}</g>`;
+    o+=hurt?`<path d="M${ax},-24.5 L${ax},-18.5 L${-.5},-18.5" stroke="${jk}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-.8" cy="-18.5" r="1.4" fill="${skin}"/><path d="M${ax+1.6},-26 L${-2.6},-17.2 L${ax+.8},-16.8Z" fill="#f6f3ea" opacity=".95"/>`
+      :`<g class="armR"><rect x="${ax-1.5}" y="-25.8" width="3" height="12.6" rx="1.5" fill="${slv}" ${OL}/><rect x="${ax-1.5}" y="-14.6" width="3" height="1" fill="#f4f1e8" opacity="${r==='terno'||r==='smoking'?1:0}"/><circle cx="${ax}" cy="-12.6" r="1.45" fill="${skin}" ${OL}/>${pR}</g>`}
+  o+=pB;
+  if(X.has('bengala'))o+=`<path d="M${-ax-.2},-12.6 L${-ax-1.8},0 M${-ax-.2},-12.6 q.3,-1.8 2,-1.3" stroke="#3a2414" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+  // cabeça
+  let h=`<rect x="-1.1" y="-26" width="2.2" height="2.4" fill="${skin}"/>`;
+  h+=`<circle cx="-4.5" cy="-29.4" r="1" fill="${shade(SKINS[Lk.s]||'#f1d0b0',-.1)}"/><circle cx="4.5" cy="-29.4" r="1" fill="${shade(SKINS[Lk.s]||'#f1d0b0',-.1)}"/>`;
+  h+=`<circle cx="0" cy="-29.6" r="4.6" fill="${mask?(X.has('prata')?'#cfd4dc':'#ece4cf'):skin}" ${OL}/><path d="M2.6,-33 Q4.8,-30 3,-26.4 Q4.6,-29.6 2.6,-33Z" fill="#000" opacity=".08"/>`;
+  if(X.has('queimadura'))h+=`<path d="M-4.4,-31 Q-3,-33.4 -.6,-32 Q-.2,-29 -1.4,-26.4 Q-3.8,-26.8 -4.4,-31Z" fill="#b5655a" opacity=".62"/>`;
+  const HP={curto:'M-4.7,-30 Q-4.8,-35.6 0,-35.4 Q4.8,-35.6 4.7,-30 Q3.5,-33 0,-32.8 Q-3.5,-33 -4.7,-30Z',penteado:'M-4.7,-29.5 Q-5,-35.8 .5,-35.3 Q5,-35 4.7,-30 Q2,-33.5 -1,-33 Q-3.5,-32.5 -4.7,-29.5Z',
+    calvo:'M-4.8,-27.6 Q-5.3,-31.4 -3.6,-32.4 L-3.5,-28.8Z M4.8,-27.6 Q5.3,-31.4 3.6,-32.4 L3.5,-28.8Z',desgrenhado:'M-5,-29 L-5.7,-33 L-3.5,-34 L-3,-36.6 L-.8,-35 L.8,-37.2 L2.4,-35 L4.7,-36.2 L4.4,-33.5 L5.7,-32 L4.8,-29 Q3,-32.6 0,-32.6 Q-3,-32.6 -5,-29Z'};
+  const hp=HP[Lk.h]||(Lk.h==='careca'?'':HP.curto);if(hp&&!mask)h+=`<path d="${hp}" fill="${hc}" ${OL}/><path d="M-2.6,-34.4 Q-.5,-35.2 1.6,-34.6" stroke="#fff" stroke-width=".5" opacity=".25" fill="none"/>`;
+  if(Lk.h==='coque'&&!mask)h+=`<circle cx="0" cy="-35.6" r="2.3" fill="${hc}" ${OL}/>`;
+  if(mask)h+=`<path d="M1,-30 L${X.has('prata')?'7.4,-26':'8.5,-25.2'} L1,-27.3Z" fill="${X.has('prata')?'#b9c0cb':'#e2d8bf'}" stroke="${X.has('prata')?'#6f7886':'#8a7d63'}" stroke-width=".4"/><circle cx="-1.6" cy="-30.4" r="1.3" fill="#1e1e1e" stroke="#b9a77a" stroke-width=".5"/><circle cx="1.8" cy="-30.4" r="1.3" fill="#1e1e1e" stroke="#b9a77a" stroke-width=".5"/><circle cx="-1.2" cy="-30.8" r=".35" fill="#fff" opacity=".6"/>`;
+  else if(st==='apagado'||st==='dormindo')h+=`<path d="M-2.4,-29.6 q.8,.6 1.6,0 M.8,-29.6 q.8,.6 1.6,0" stroke="#222" stroke-width=".45" fill="none"/>`;
+  else if(st==='morto')h+=`<path d="M-2.3,-30.3 l1.2,1.2 m0,-1.2 l-1.2,1.2 M1.1,-30.3 l1.2,1.2 m0,-1.2 l-1.2,1.2" stroke="#222" stroke-width=".5"/>`;
+  else h+=`<g class="eyes"><ellipse cx="-1.6" cy="-29.8" rx=".6" ry=".75" fill="#221a14"/><ellipse cx="1.6" cy="-29.8" rx=".6" ry=".75" fill="#221a14"/><circle cx="-1.4" cy="-30.1" r=".2" fill="#fff"/><circle cx="1.8" cy="-30.1" r=".2" fill="#fff"/></g><circle cx="-2.8" cy="-28.4" r=".9" fill="#e07a6a" opacity=".22"/><circle cx="2.8" cy="-28.4" r=".9" fill="#e07a6a" opacity=".22"/><path d="M-.8,-27.3 Q0,-26.8 .8,-27.3" stroke="#7a4030" stroke-width=".35" fill="none"/><ellipse class="mo" cx="0" cy="-27.1" rx=".8" ry=".7" fill="#5a1e1e"/>`;
+  if(X.has('lagrima'))h+=`<path d="M-2.4,-28.9 q-.6,1 0,1.6 q.6,-.6 0,-1.6Z" fill="#dfe6ee" stroke="#8a94a0" stroke-width=".2"/>`;
+  if(X.has('bigode'))h+=`<path d="M-2.2,-27.6 Q0,-28.4 2.2,-27.6 Q0,-26.8 -2.2,-27.6Z" fill="${hc}"/>`;
+  if(X.has('tiara'))h+=`<path d="M-3.4,-34.2 L-2.4,-36.4 L-1.3,-35 L0,-37.6 L1.3,-35 L2.4,-36.4 L3.4,-34.2Z" fill="#eef3ff" stroke="#8fa3c0" stroke-width=".35"/><circle cx="0" cy="-36.4" r=".55" fill="#bfe3ff"/>`;
+  if(X.has('sol')){const rays=[...Array(14)].map((_,i)=>{const a=i/14*Math.PI*2,a1=a-.13,a2=a+.13,r0=5.2,r1=i%2?9.4:11.6;return `${(Math.cos(a1)*r0).toFixed(2)},${(-29.6+Math.sin(a1)*r0).toFixed(2)} ${(Math.cos(a)*r1).toFixed(2)},${(-29.6+Math.sin(a)*r1).toFixed(2)} ${(Math.cos(a2)*r0).toFixed(2)},${(-29.6+Math.sin(a2)*r0).toFixed(2)}`}).join(' ');h+=`<g class="sunmask"><polygon points="${rays}" fill="#f2b632" stroke="#b8781a" stroke-width=".35"/><circle cx="0" cy="-29.6" r="5.3" fill="#f7c843" stroke="#b8781a" stroke-width=".45"/><ellipse cx="-1.7" cy="-30.2" rx="1" ry=".6" fill="#3a2410"/><ellipse cx="1.7" cy="-30.2" rx="1" ry=".6" fill="#3a2410"/><path d="M-1.4,-27.6 Q0,-26.6 1.4,-27.6" stroke="#b8781a" stroke-width=".5" fill="none"/></g>`}
+  if(X.has('barba'))h+=`<path d="M-4.3,-29.2 Q-4,-24.2 0,-24 Q4,-24.2 4.3,-29.2 Q2,-26.4 0,-26.6 Q-2,-26.4 -4.3,-29.2Z" fill="${hc}"/>`;
+  if(X.has('oculos'))h+=`<circle cx="-1.7" cy="-29.8" r="1.3" fill="rgba(255,255,255,.15)" stroke="#222" stroke-width=".4"/><circle cx="1.7" cy="-29.8" r="1.3" fill="rgba(255,255,255,.15)" stroke="#222" stroke-width=".4"/><path d="M-.4,-29.9 h.8" stroke="#222" stroke-width=".4"/>`;
+  if(X.has('monoculo'))h+=`<circle cx="1.7" cy="-29.8" r="1.4" fill="none" stroke="#d8b45a" stroke-width=".5"/><path d="M3,-29.2 Q3.6,-26 2.4,-23" stroke="#d8b45a" stroke-width=".3" fill="none"/>`;
+  if(X.has('cicatriz'))h+=`<path d="M-3.2,-31.2 L-1.9,-29.6 L-2.7,-28.3 L-1.7,-26.9" stroke="#8a2a2a" stroke-width=".55" fill="none"/>`;
+  if(X.has('cartola'))h+=`<rect x="-3.2" y="-41" width="6.4" height="6.8" fill="#111" ${OL}/><rect x="-3.2" y="-36" width="6.4" height="1" fill="${col}"/><rect x="-5.2" y="-34.6" width="10.4" height="1.2" rx=".6" fill="#111"/>`;
+  if(X.has('chapeu'))h+=`<ellipse cx="0" cy="-33.8" rx="6.2" ry="1.4" fill="#2b2520"/><path d="M-3.6,-33.8 Q-3.6,-38.6 0,-38.4 Q3.6,-38.6 3.6,-33.8Z" fill="#2b2520" ${OL}/>`;
+  if(X.has('boina'))h+=`<ellipse cx="-.6" cy="-34.3" rx="5.2" ry="2.3" fill="#5a1f2a" ${OL}/><circle cx="-.6" cy="-36.6" r=".6" fill="#5a1f2a"/>`;
+  if(X.has('tricornio'))h+=`<path d="M-7.2,-33 Q0,-30.8 7.2,-33 L4.6,-37.8 Q0,-36.6 -4.6,-37.8Z" fill="#141414" ${OL}/>`;
+  if(X.has('capuz'))h+=`<path d="M-5.6,-26.2 Q-6.6,-36.4 0,-37.2 Q6.6,-36.4 5.6,-26.2 Q4.8,-34.4 0,-34.6 Q-4.8,-34.4 -5.6,-26.2Z" fill="${jk}" ${OL}/><path d="M-3.6,-35.6 Q0,-36.6 3.6,-35.6" stroke="${shade(jk,.3)}" stroke-width=".5" fill="none"/>`;
+  if(X.has('laco'))h+=`<path d="M-1.6,-35.2 L-4.2,-36.8 L-4.2,-33.6Z M1.6,-35.2 L4.2,-36.8 L4.2,-33.6Z" fill="#111" ${OL}/><circle cx="0" cy="-35.2" r=".9" fill="#111"/>`;
+  if(X.has('sardas'))h+=[[-2.6,-28.2],[-1.9,-27.7],[-3.2,-27.6],[2.6,-28.2],[1.9,-27.7],[3.2,-27.6]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".22" fill="#a8562e" opacity=".8"/>`).join('');
+  if(X.has('touca_babado'))h+=`<path d="M-4,-33.8 Q0,-37.4 4,-33.8 Q0,-32.8 -4,-33.8Z" fill="#fff" ${OL}/><path d="M-4,-33.8 Q-3.3,-35 -2.6,-34.2 Q-1.9,-35.6 -1.2,-34.6 Q-.4,-36 .4,-34.7 Q1.2,-35.7 1.9,-34.4 Q2.7,-35.2 3.4,-34.1" stroke="#d8cfb8" stroke-width=".4" fill="none"/>`;
+  if(X.has('touca'))h+=`<path d="M-3.6,-34 Q0,-36.6 3.6,-34 Q0,-33 -3.6,-34Z" fill="#fff" ${OL}/>`;
+  if(hurt||st==='acamado')h+=`<path d="M-4.8,-31.4 Q0,-33.2 4.8,-31.4 L4.7,-29.9 Q0,-31.6 -4.7,-29.9Z" fill="#f6f3ea" ${OL}/><circle cx="2.4" cy="-31.3" r=".8" fill="#b3122e"/>`;
+  o+=`<g class="head">${HEAD(h)}</g>`;
+  const ground=`<ellipse cx="1.2" cy=".5" rx="${w/2+4.5}" ry="2.6" fill="rgba(0,0,0,.32)"/><ellipse cx="0" cy="0" rx="${w/2+4.8}" ry="3.1" fill="${col}" opacity=".45" stroke="${col}" stroke-width="1"/>`;
+  if(st==='acamado')return `<ellipse cx="-14" cy="0" rx="${w/2+22}" ry="5.6" fill="rgba(0,0,0,.28)"/><ellipse cx="-53" cy="-3.4" rx="7" ry="3.4" fill="#f4efe2" stroke="rgba(25,18,12,.4)" stroke-width=".5"/><g transform="translate(-22,-2) rotate(-84)">${o}</g><g class="blk"><path d="M-47,-9.5 Q-30,-12.5 -18,-9 Q-15,-5 -17,.6 Q-32,2 -47,.6 Q-49,-4 -47,-9.5Z" fill="#e9e2d0" stroke="rgba(25,18,12,.5)" stroke-width=".5"/><path d="M-38,-8.5 Q-37,-3 -38,.8 M-28,-9.2 Q-27,-4 -28,1" stroke="rgba(0,0,0,.18)" stroke-width=".6" fill="none"/></g><g transform="translate(-44,-17)"><circle r="3.4" fill="#fff" stroke="#b3122e" stroke-width=".7"/><path d="M-2,0h4M0,-2v4" stroke="#b3122e" stroke-width="1.3"/></g>`;
+  if(st==='dormindo')return `<ellipse cx="-14" cy="0" rx="${w/2+22}" ry="5.6" fill="rgba(0,0,0,.28)"/><ellipse cx="-53" cy="-3.4" rx="7" ry="3.4" fill="#f4efe2" stroke="rgba(25,18,12,.4)" stroke-width=".5"/><g transform="translate(-22,-2) rotate(-84)">${o}</g><g class="blk"><path d="M-47,-9.5 Q-30,-12.5 -18,-9 Q-15,-5 -17,.6 Q-32,2 -47,.6 Q-49,-4 -47,-9.5Z" fill="${col}" stroke="rgba(25,18,12,.5)" stroke-width=".5"/><path d="M-47,-9.5 Q-30,-12.5 -18,-9 L-18.4,-7.4 Q-30,-10.6 -46.8,-7.8Z" fill="#f4efe2"/><path d="M-38,-8.5 Q-37,-3 -38,.8 M-28,-9.2 Q-27,-4 -28,1" stroke="rgba(0,0,0,.18)" stroke-width=".6" fill="none"/></g><g class="zz sl" font-family="Cinzel,serif" font-weight="700" fill="#cfe0ff" stroke="#1b2a22" stroke-width=".8" paint-order="stroke"><text x="-58" y="-12" font-size="7">z</text><text x="-63" y="-20" font-size="9">z</text><text x="-69" y="-29" font-size="11">Z</text></g>`;
+  if(st==='apagado')return `<ellipse cx="-10" cy="0" rx="${w/2+20}" ry="5.4" fill="rgba(0,0,0,.3)"/><ellipse cx="-10" cy="0" rx="${w/2+20}" ry="5" fill="${col}" opacity=".35"/><g transform="translate(-22,-2) rotate(-84)">${o}</g><g class="zz" font-family="Cinzel,serif" font-weight="700" fill="#f4f1e8" stroke="#1b2a22" stroke-width=".8" paint-order="stroke"><text x="-30" y="-10" font-size="7">z</text><text x="-36" y="-17" font-size="9">z</text><text x="-43" y="-26" font-size="11">Z</text></g>`;
+  if(st==='morto')return `<ellipse cx="-10" cy="0" rx="${w/2+20}" ry="5.4" fill="rgba(0,0,0,.35)"/><ellipse cx="-17" cy="1.2" rx="7" ry="2.4" fill="#6e0f1d" opacity=".8"/><g transform="translate(-22,-2) rotate(-84)" style="filter:grayscale(.75) brightness(.9)">${o}</g>`;
+  return ground+`<g class="aid"><ellipse cx="0" cy="0" rx="${w/2+8}" ry="4.6" fill="none" stroke="#f2c94c" stroke-width="1.4"/><ellipse class="pulse" cx="0" cy="0" rx="${w/2+8}" ry="4.6" fill="none" stroke="#f2c94c" stroke-width="1.2"/></g><g class="body">${o}</g>`+(hurt?`<g transform="translate(${w/2+6},-36)"><circle r="3.2" fill="#fff" stroke="#b3122e" stroke-width=".6"/><path d="M-1.9,0h3.8M0,-1.9v3.8" stroke="#b3122e" stroke-width="1.2"/></g>`:'');
+}
+const mini=(c,st)=>`<svg class="mini" viewBox="-12 -44 24 46" width="20" height="40" aria-hidden="true">${fig(lookOf(c),c.color,st==='morto'||st==='apagado'||st==='dormindo'?'':st)}</svg>`;
+const F=.72;
+function pawn(c){
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','tk');g.dataset.id=c.id;g.dataset.dir='1';
+  g.innerHTML=`<g class="fig" transform="scale(${F})" style="--d:${(-Math.random()*2.6).toFixed(2)}s"></g>
+  <g class="lbl"><rect class="pill" rx="8" height="16" y="-18"/><text class="nm" y="-6.5"></text>
+  <g class="bub" style="display:none"><g class="bin"><rect rx="11" height="25" y="-52" fill="#fffdf6" stroke="#1b2a22" stroke-width="1.4"/><path d="M-5,-27.6 L0,-20 L5,-27.6Z" fill="#fffdf6" stroke="#1b2a22" stroke-width="1.4"/><rect x="-5.6" y="-28.8" width="11.2" height="2.4" fill="#fffdf6"/><text y="-35" text-anchor="middle" font-size="13.5" font-family="Spectral,serif" font-style="italic" fill="#1b2a22"></text><g class="dots" fill="#1b2a22"><circle cx="-8" cy="-39.5" r="2.3"/><circle cx="0" cy="-39.5" r="2.3"/><circle cx="8" cy="-39.5" r="2.3"/></g></g></g>
+  <g class="arrowWrap" style="display:none"><g class="arrowNar"><path d="M-7,-34 L7,-34 L0,-22Z" fill="#b3122e" stroke="#fff" stroke-width="1.2"/></g></g></g>`;
+  $('#toks').appendChild(g);return g;
+}
+function scaleTokens(){const W=svg.clientWidth||900,pxu=W/VB.w,ls=1/pxu;document.querySelectorAll('.tk:not(.anon)').forEach(g=>{const k=+(g.dataset.k2||0),top=(g.classList.contains('dead')||g.classList.contains('out')?16:32)*F/.72;g.querySelector('.lbl').setAttribute('transform',`translate(0,${(-top-2-k*17*ls).toFixed(1)}) scale(${ls.toFixed(3)})`)})}
+
+let pos={};
+function apply(){
+  const T=curT(),ch=S.mode==='chap'?sortedCh()[S.ci]:null,cb=CBY();
+  $('#clk').textContent=fmt(T);{const mm=((T%1440)+1440)%1440;$('#hH').setAttribute('transform',`rotate(${(mm/60%12)*30})`);$('#hM').setAttribute('transform',`rotate(${(mm%60)*6})`)}
+  $('#clkSub').textContent=S.scene==='past'?'19 years earlier · the day Thomas died':ch?`Chapter ${ch.n} · narrated by ${short((cb[ch.host]||{name:'?'}).name)}`:'By time';
+  svg.classList.toggle('nonames',!S.names);
+  updateReveal(T,ch);paintFinds();$('#vChar').classList.toggle('dim',!(S.sel||S.follow));if(S.follow){const fc=CBY()[S.follow];if(fc)$('#folN').textContent=short(fc.name)}LE={};pos=where();light(T);const aids=aidenHosts(),aid=aids[0];
+  const prevT=S.lastT;S.lastT=T;let atk=null;
+  if(prevT!=null&&T>prevT&&T-prevT<=90){const a=D.entries.filter(e=>visE(e)&&(e.alvo&&cb[e.alvo]&&cb[e.c]||e.atacado&&cb[e.c])&&tm(e.t)>prevT&&tm(e.t)<=T).sort((a,b)=>tm(a.t)-tm(b.t)).pop();if(a)atk=a.atacado?{c:null,alvo:a.c,arma:a.arma||'objeto',res:a.st||'ferido',t:a.t}:a}
+  if(atk&&tokEls[atk.alvo]){tokEls[atk.alvo]._lock=stateAt(atk.alvo,tm(atk.t)-1);tokEls[atk.alvo]._lockT=performance.now()}
+  const groups={};for(const id in pos){if(S.hidden.has(id)||!cb[id])continue;(groups[pos[id]]=groups[pos[id]]||[]).push(id)}
+  const talks=activeTalks(T,ch).filter(t=>pos[t.c]&&pos[t.c]===pos[t.fala]&&!S.hidden.has(t.c)&&!S.hidden.has(t.fala)),TK={};TK_=TK;
+  for(const t of talks){TK[t.c]={o:t.fala,first:1,a:t.assunto};TK[t.fala]={o:t.c,first:0,a:t.assunto};const g=groups[pos[t.c]];g.splice(g.indexOf(t.fala),1);g.splice(g.indexOf(t.c)+1,0,t.fala)}
+  for(const id in tokEls)if(!cb[id]){tokEls[id].remove();delete tokEls[id]}
+  const placed=[];
+  for(const lid in groups){
+    const l=LBY[lid],ids=groups[lid],n=ids.length;
+    if(l.room&&n>1){const w=l.x1-l.x0-2,d=l.z1-l.z0-2,cols=Math.max(1,Math.min(n,Math.round(Math.sqrt(n*w/d)))),rows=Math.ceil(n/cols);
+      ids.forEach((id,i)=>{const c=i%cols,r=Math.floor(i/cols);placed.push({id,lid,k:i,x:l.x0+1+w*(c+.5)/cols,z:l.z0+1+d*(r+.5)/rows,y:l.y-.4})})}
+    else{const rad=n===1?0:Math.min(l.r,.8+n*.55);ids.forEach((id,i)=>{const a=i/n*Math.PI*2+.4;placed.push({id,lid,k:i,x:l.x+Math.cos(a)*rad,z:l.z+Math.sin(a)*rad,y:l.room?l.y-.4:0})})}
+  }
+  const shown=new Set(placed.map(p=>p.id));
+  for(const c of dchars()){const g=tokEls[c.id]||(tokEls[c.id]=pawn(c));g._hide=!shown.has(c.id);if(g._hide)g.style.display='none';
+    if(g._lock!==undefined&&(!g._lockT||performance.now()-g._lockT>6000)){delete g._lock}
+    const st=ST[c.id]||'',fst=g._lock!==undefined?g._lock:st,act=ACT[c.id]||'',key=JSON.stringify([lookOf(c),c.color,fst,act]);if(g.dataset.k!==key){g.querySelector('.fig').innerHTML=fig(lookOf(c),c.color,fst,act);g.dataset.k=key}
+    for(const k of [...g.classList])if(k.startsWith('a-'))g.classList.remove(k);if(act&&!fst)g.classList.add('a-'+act);
+    const nar=ch&&ch.host===c.id,t=(st==='morto'?'† ':'')+(nar?'Narrator · ':S.aidHL&&aids.includes(c.id)?'Aiden · ':'')+short(c.name)+(st?' · '+STN[st]:''),w=t.length*6+14;g.classList.toggle('dead',st==='morto');g.classList.toggle('out',st==='apagado'||st==='dormindo'||st==='acamado');g.classList.toggle('hurt',st==='ferido');
+    g.querySelector('.nm').textContent=t;const p=g.querySelector('.pill');p.setAttribute('width',w);p.setAttribute('x',-w/2);
+    const ks=lookOf(c).kid?.62:1;if(g._s!==ks){g._s=ks;face(g,g.dataset.dir||'1')}g.classList.toggle('sel',S.sel===c.id);if(S.sel===c.id)g.style.setProperty('--hc',c.color);g.classList.toggle('nar',!!nar);g.classList.toggle('isaid',aids.includes(c.id));g.classList.toggle('vil',VIL.has(c.id));g.querySelector('.arrowWrap').style.display=nar?'':'none'}
+  placed.sort((a,b)=>(a.x+a.z+a.y*2)-(b.x+b.z+b.y*2)).forEach(p=>{const g=tokEls[p.id],[sx,sy]=P(p.x,p.z,p.y);g.dataset.k2=p.k%3;
+    const lying=g.classList.contains('dead')||g.classList.contains('out'),from=g.dataset.loc,ff=floorOf(p.lid);g.dataset.loc=p.lid;g.dataset.at=sx.toFixed(1)+','+sy.toFixed(1);
+    if(g._busy||MOV.has(g)&&MOV.get(g).keep){}
+    else if(walkAt(p.id,g)){}
+    else if(TELE.has(p.id)&&from&&from!==p.lid){setPos(g,[sx,sy]);g._f=ff;MOV.delete(g);const f2=g.querySelector('.fig');f2.classList.remove('poof');void f2.getBBox;requestAnimationFrame(()=>f2.classList.add('poof'))}
+    else if(!g._cur||!g._vis||lying||RM||Math.hypot(g._cur[0]-sx,g._cur[1]-sy)>70||from&&floorOf(from)!==ff&&floorOf(from)>=0&&ff>=0){setPos(g,[sx,sy]);g._f=ff;MOV.delete(g);g.classList.remove('walk')}
+    else if(Math.hypot(g._cur[0]-sx,g._cur[1]-sy)>1)moveTo(g,[[sx,sy]],Math.min(900,200+Math.hypot(g._cur[0]-sx,g._cur[1]-sy)*12),[ff,ff]).then(()=>{g._f=ff});
+    else g._f=ff;
+    g._vis=true;visTok(g);$('#toks').appendChild(g)});
+  {let c0=0,c1=0;for(const id in pos){if(S.hidden.has(id))continue;const f=floorOf(pos[id]);if(f===0)c0++;if(f===1)c1++}$('#c0').textContent=c0?c0+(c0>1?' people':' person'):'empty';$('#c1').textContent=c1?c1+(c1>1?' people':' person'):'empty'}
+  for(const c of D.chars)if(!shown.has(c.id)&&tokEls[c.id])tokEls[c.id]._vis=false;
+  // narrador e selecionado por cima
+  for(const id of [...aids,S.sel,ch&&ch.host])if(id&&tokEls[id])$('#toks').appendChild(tokEls[id]);
+  scaleTokens();drawTrail();renderChips();renderItin();renderChapCard();
+  for(const c of D.chars){const g=tokEls[c.id];if(!g)continue;const k=TK[c.id];g.classList.toggle('talk',!!k&&!g.classList.contains('out')&&!g.classList.contains('dead'));g.classList.toggle('t2',!!k&&!k.first);
+    const b=g.querySelector('.bub');b.style.display=k?'':'none';
+    if(k){const txt='',w=Math.max(42,txt.length*6.9+22);b.querySelector('rect').setAttribute('width',w);b.querySelector('rect').setAttribute('x',-w/2);b.querySelector('text').textContent=txt;b.querySelector('.dots').style.display=txt?'none':'';
+      const o=tokEls[k.o];if(o&&o.dataset.at&&g.dataset.at&&!MOV.has(g)){const d=+o.dataset.at.split(',')[0]<+g.dataset.at.split(',')[0]?'-1':'1';face(g,d)}}}
+  svg.classList.toggle('focus',!!(S.sel||S.follow));for(const id in tokEls){const g=tokEls[id],k=TK[id];g.classList.toggle('withsel',!!(S.sel&&k&&k.o===S.sel))}
+  infoCard();
+  if(atk)runAttack(atk);
+}
+function drawTrail(){
+  const t=$('#trail');t.innerHTML='';if(!S.sel)return;const c=CBY()[S.sel];if(!c)return;
+  const es=allEntries().filter(e=>e.c===S.sel&&LBY[e.l]).sort((a,b)=>tm(a.t)-tm(b.t));if(!es.length)return;
+  const ps=es.map(e=>SP(e.l));let d=`M${ps[0][0]},${ps[0][1]}`;
+  for(let i=1;i<es.length;i++){for(const q of [...route(es[i-1].l,es[i].l).map(SP),ps[i]])d+=` L${q[0].toFixed(1)},${q[1].toFixed(1)}`}
+  drawTrail.w=VB.w;const sw=Math.max(.7,VB.w/560);
+  t.innerHTML=`<path d="${d}" fill="none" stroke="#fff" stroke-width="${sw*2}" opacity=".45" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${esc(c.color)}" stroke-width="${sw}" stroke-dasharray="${sw*2.2} ${sw*1.8}" stroke-linecap="round"/>`+ps.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${sw*3}" fill="${esc(c.color)}" stroke="#fff" stroke-width="${sw*.8}"/><text x="${p[0]}" y="${p[1]+sw*1.5}" text-anchor="middle" font-size="${sw*3.4}" font-family="Cinzel" fill="#fff" stroke="#000" stroke-width="${sw*.5}" paint-order="stroke">${i+1}</text>`).join('');
+}
+
+function showHere(lid){if(LBY[lid].room)setFloor(LBY[lid].lv);
+  const l=LBY[lid],cb=CBY(),ids=Object.keys(pos).filter(id=>pos[id]===lid&&cb[id]);
+  const el=$('#here');el.style.display='block';
+  el.innerHTML=`<h3>${esc(l.name)} <button aria-label="Close">×</button></h3><div style="color:#4b5a50;font-size:15px">${ids.length?'Here at '+fmt(curT())+':':'Nobody recorded here at '+fmt(curT())+'.'}</div><div class="who">${ids.map(id=>`<button class="chip" data-id="${esc(id)}" style="--c:${esc(cb[id].color)}">${mini(cb[id],ST[id])}${esc(short(cb[id].name))}${ST[id]?` <em>${STN[ST[id]]||ST[id]}</em>`:''}</button>`).join('')}</div>`;
+  el.querySelector('h3 button').onclick=()=>el.style.display='none';
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>select(b.dataset.id));
+  if($('#eL').closest('details').open)$('#eL').value=lid;
+}
+
+/* ---------- andares ---------- */
+S.floor=0;
+function setFloor(f){if(S.floor===f&&svg.classList.contains('fl'+f))return;S.floor=f;$('#hG').style.display=f?'none':'';$('#hU').style.display=f?'':'none';
+  svg.classList.toggle('fl1',f===1);svg.classList.toggle('fl0',f===0);$('#fl0').setAttribute('aria-pressed',f===0);$('#fl1').setAttribute('aria-pressed',f===1);
+  WINS=f?WINS1:WINS0;light(curT());for(const id in tokEls)visTok(tokEls[id]);}
+function visTok(g){if(g._hide){g.style.display='none';return}if(MOV.has(g))return;const f=g._f;g.style.display=(f==null||f<0||f===S.floor)?'':'none'}
+$('#fl0').onclick=()=>{if(S.follow)unfollow();setFloor(0)};$('#fl1').onclick=()=>{if(S.follow)unfollow();setFloor(1)};
+/* ---------- 19 anos antes: o dia em que Thomas morreu ---------- */
+const KID=(b,r,rc,h,hc,x=[])=>({b,r,rc,h,hc,s:'clara',x,kid:1});
+const PAST={chars:[
+ {id:'evelyn',name:'Evelyn (age 10)',color:'#9bc49b',look:KID('magro','vestido','#6a8fb5','ondulado','loiro')},
+ {id:'thomas',name:'Thomas (age 7)',color:'#f2c94c',look:KID('magro','terno','#3a4a6a','curto','loiro')},
+ {id:'michael',name:'Michael (age 5)',color:'#4fb8ae',look:KID('magro','terno','#5a6b4a','curto','castanho')},
+ {id:'grace',name:'Grace (age 7)',color:'#e8a0a0',look:KID('magro','vestido','#c96b6b','ondulado','loiro')},
+ {id:'cunningham',name:'Charles Cunningham (child)',color:'#9fa0d8',look:KID('magro','terno','#4a4a4a','curto','ruivo')},
+ {id:'helena',name:'Lady Helena Hardcastle',color:'#8a2a50',look:L('medio','vestido','#4a1f2f','coque','castanho','clara',[])},
+ {id:'carver',name:'Charlie Carver (gardener)',color:'#8a6a3a',look:L('robusto','terno','#5a4a32','desgrenhado','castanho','clara',['barba'])},
+ {id:'stanwin',name:'Ted Stanwin (gamekeeper)',color:'#556b2f',look:L('robusto','terno','#4a5a32','curto','preto','clara',[])}],
+entries:[
+ {c:'evelyn',t:'08:30',l:'hall',n:'Organises a treasure hunt for the children (approximate time)'},{c:'evelyn',t:'08:45',l:'floresta',n:'The treasure hunt begins: she is in charge of the children'},
+ {c:'evelyn',t:'09:15',l:'estabulos',n:'Slips away to ride her pony and leaves Thomas behind'},
+ {c:'evelyn',t:'09:30',l:'portaria',n:'Ties up her pony and cuts through the woods',sp:'only'},{c:'evelyn',t:'09:45',l:'barcos',n:'Kills Thomas in the boathouse',alvo:'thomas',arma:'knife',res:'morto',sp:'only'},
+ {c:'evelyn',t:'09:52',l:'lago',n:'Washes in the lake',sp:'only'},{c:'evelyn',t:'10:20',l:'estabulos',n:'Goes back to her pony as if nothing had happened',sp:'only'},{c:'evelyn',t:'11:00',l:'hall',n:'Goes back to the house'},
+ {c:'thomas',t:'08:45',l:'floresta',n:'Treasure hunt',act:'correndo'},{c:'thomas',t:'09:30',l:'floresta',n:'Asks the time and runs off'},{c:'thomas',t:'09:50',l:'lago',n:'Reaches the lake',sp:'hide'},{c:'thomas',t:'09:42',l:'barcos',n:'Goes to meet Evelyn at the boathouse',sp:'only'},
+ {c:'grace',t:'08:45',l:'floresta',n:'Treasure hunt',act:'correndo'},{c:'grace',t:'10:30',l:'hall',n:'The children come back'},
+ {c:'michael',t:'08:45',l:'floresta',n:'Treasure hunt (he is only five)'},{c:'michael',t:'10:30',l:'hall',n:'The children come back'},
+ {c:'cunningham',t:'08:45',l:'floresta',n:'Treasure hunt'},{c:'cunningham',t:'10:30',l:'cozinha',n:'Goes back to the kitchen, where the cook is raising him'},
+ {c:'helena',t:'08:00',l:'q_helena',n:'In the room'},
+ {c:'helena',t:'10:05',l:'barcos',n:'Stays with Thomas\'s body while Carver fetches clean clothes',act:'chorando',sp:'only'},
+ {c:'carver',t:'08:00',l:'carver',n:'In the cabin'},
+ {c:'carver',t:'09:55',l:'lago',n:'Official story: Carver and another man, both drunk, attack Thomas',alvo:'thomas',arma:'knife',res:'morto',sp:'hide'},
+ {c:'carver',t:'09:55',l:'lago',n:'Sees his daughter Evelyn on the lakeshore, covered in blood',sp:'only'},{c:'carver',t:'10:05',l:'cozinha',n:'Goes to the house to fetch clean clothes for her',sp:'only'},{c:'carver',t:'10:25',l:'lago',n:'Takes the blame and persuades Stanwin to accuse him',sp:'only'},{c:'carver',t:'11:00',l:'carver',n:'The knife would later be found under his cabin floorboards'},
+ {c:'stanwin',t:'08:00',l:'floresta',n:'Gamekeeper, in the forest'},{c:'stanwin',t:'10:02',l:'lago',n:'Comes running with his shotgun',sp:'hide'},{c:'stanwin',t:'10:12',l:'barcos',n:'Follows Carver, sees Helena with the body and concludes she did it',sp:'only'}],
+chapters:[]};
+let MAIN=null;S.scene='main';
+function setScene(past){
+  if(past===(S.scene==='past'))return;stop();
+  if(past){MAIN=D;D=JSON.parse(JSON.stringify(PAST));S.scene='past';if(S.mode==='chap')setMode('time');S.T=S.Tf=480}
+  else{D=MAIN;S.scene='main';S.T=S.Tf=420}
+  $('#rng').value=S.T;S.sel=null;unfollow();S.hidden.clear();S.lastT=null;for(const id in tokEls){delete tokEls[id].dataset.at;tokEls[id]._cur=null}
+  document.body.classList.toggle('past',past);$('#past').setAttribute('aria-pressed',past);$('#past').textContent=past?'Back to the day of the ball':'19 years earlier';
+  setFloor(0);refresh();paintFinds();view('all');toast(past?'19 years earlier: the day Thomas died. Times are approximate.':'Back to the day of the ball.');
+}
+$('#past').onclick=()=>setScene(S.scene!=='past');
+/* ---------- destaques opcionais ---------- */
+try{S.aidHL=localStorage.getItem('blackheath-en-aidhl')!=='0';S.vilHL=localStorage.getItem('blackheath-en-vilhl')==='1'}catch(e){S.aidHL=true;S.vilHL=false}
+function paintHL(){svg.classList.toggle('noaid',!S.aidHL);svg.classList.toggle('vilon',!!S.vilHL);$('#aidHL').setAttribute('aria-pressed',S.aidHL);$('#vilHL').setAttribute('aria-pressed',!!S.vilHL);
+  $('#aidHL').textContent=S.aidHL?'Aiden in yellow: on':'Aiden in yellow: off';$('#vilHL').textContent=S.vilHL?'Villains in red: on':'Villains in red: off'}
+$('#aidHL').onclick=()=>{S.aidHL=!S.aidHL;try{localStorage.setItem('blackheath-en-aidhl',S.aidHL?'1':'0')}catch(e){}paintHL();apply()};
+$('#vilHL').onclick=()=>{S.vilHL=!S.vilHL;try{localStorage.setItem('blackheath-en-vilhl',S.vilHL?'1':'0')}catch(e){}paintHL();apply();if(S.vilHL)toast('Spoiler warning: Daniel, the footman and their allies now show up in red.')};
+paintHL();
+/* ---------- a revelação: quem é quem (só com spoilers) ---------- */
+let REVEALED=false;
+function updateReveal(T,ch){
+  const on=S.scene!=='past'&&SPOIL&&(ch?+ch.n>=59:T>=tm('23:05'));
+  // com spoilers, a "Evelyn" do dia já aparece como Felicity e Madeline como a verdadeira Evelyn (ainda disfarçadas)
+  OV=(!on&&SPOIL&&S.scene!=='past')?{evelyn:{name:'Felicity Maddox (posing as Evelyn)'},madeline:{name:'Evelyn Hardcastle (disguised as Madeline)'}}:on?{evelyn:{name:'Felicity Maddox (the false Evelyn)',look:L('magro','vestido','#3a5fa8','desgrenhado','loiro','clara',[])},madeline:{name:'Evelyn Hardcastle (the real one, disguised as Madeline)',color:'#9bc49b',look:L('magro','empregada','#151518','coque','loiro','clara',['avental_curto'])}}:{};
+  if(S.scene!=='past'){const t=T;
+    // fantasias descritas no livro (a partir da hora em que se vestem)
+    if(t!=null&&t>=tm('21:45'))OV.michael={...(OV.michael||{}),look:L('medio','terno','#f08a1c','curto','castanho','clara',['sol'])};
+    if(SPOIL&&t!=null&&t>=tm('19:50')&&!on)OV.evelyn={...(OV.evelyn||{}),look:L('magro','vestido','#3a5fa8','coque','loiro','clara',t>=tm('22:05')&&t<tm('22:45')?['tiara','casaco']:['tiara'])};}
+  if(on!==REVEALED){REVEALED=on;for(const id of ['evelyn','madeline']){const g=tokEls[id];if(g){g.dataset.k='';const f=g.querySelector('.fig');f.classList.remove('poof');requestAnimationFrame(()=>f.classList.add('poof'))}}
+    if(on&&S.lastT!=null)toast('Reveal: the daytime "Evelyn" was Felicity Maddox. The real Evelyn was disguised as Madeline, the maid.')}
+}
+/* ---------- girar o mapa ---------- */
+function worldAt(sx,sy){const rx=(sx/A+sy/B)/2,rz=(sy/B-sx/A)/2;return [rx*CA+rz*SA,-rx*SA+rz*CA]}
+function setAngle(a,keep){const W=svg.clientWidth||900,H=svg.clientHeight||560,cx=VB.x+VB.w/2,cy=VB.y+VB.h/2,wp=keep||worldAt(cx,cy);
+  ANG=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);CA=Math.cos(ANG);SA=Math.sin(ANG);
+  const f=S.floor;drawMap();for(const id in tokEls){const g=tokEls[id];$('#toks').appendChild(g);g._cur=null;g._walkFrom=null;MOV.delete(g)}
+  S.floor=-1;setFloor(f);light(curT());apply();walkFrame();
+  const np=P(wp[0],wp[1]);VB.x=np[0]-VB.w/2;VB.y=np[1]-VB.h/2;setVB();return wp}
+function rotate(d){setAngle(ANG+d*Math.PI/4)}
+function rotateOld(d){const f=S.floor;drawMap();for(const id in tokEls){const g=tokEls[id];$('#toks').appendChild(g);g._cur=null;g._walkFrom=null;MOV.delete(g)}
+  S.floor=-1;setFloor(f);light(curT());apply();if(false&&S.follow){const g=tokEls[S.follow];if(g&&g._cur){const c=g._cur;VB.x=c[0]-VB.w/2;VB.y=c[1]-14-VB.h/2;setVB()}}else view('house')}
+$('#moreBtn').onclick=e=>{const t=$('.tools'),o=!t.classList.contains('open');t.classList.toggle('open',o);e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Less':'More…'};
+document.querySelectorAll('.tools .opt').forEach(b=>b.addEventListener('click',()=>{if(innerWidth<=600){$('.tools').classList.remove('open');$('#moreBtn').textContent='More…';$('#moreBtn').setAttribute('aria-expanded','false')}}));
+$('#rotL').onclick=()=>rotate(-1);$('#rotR').onclick=()=>rotate(1);
+$('#gMode').onclick=e=>{S.spin=!S.spin;e.currentTarget.setAttribute('aria-pressed',S.spin);e.currentTarget.textContent=S.spin?'Drag: spin':'Drag: move';toast(S.spin?'Drag sideways to spin the map.':'Drag to move the map. To spin it, hold Shift or use the right mouse button.')};
+svg.addEventListener('contextmenu',e=>e.preventDefault());
+/* ---------- cartão do que o personagem seguido está fazendo ---------- */
+function infoCard(){
+  const el=$('#doing'),id=S.follow||S.sel,c=CBY()[id];if(!c||!pos[id]&&!(tokEls[id]&&tokEls[id]._walking)){el.hidden=true;return}
+  const T=S.Tf??curT(),es=allEntries().filter(e=>e.c===id&&LBY[e.l]).sort((a,b)=>tm(a.t)-tm(b.t));let hit=null,next=null;for(const e of es){if(tm(e.t)<=T)hit=e;else if(!next)next=e}
+  const g=tokEls[id],walking=g&&g._walking,st=ST[id],act=ACT[id];
+  let what=walking&&next?`On the way to: ${LBY[next.l].name}`:(hit&&hit.n)||'';
+  if(!walking&&TK_[id])what=`Talking with ${short((CBY()[TK_[id].o]||{name:'?'}).name)}`+(TK_[id].a?` — ${TK_[id].a}`:'');
+  const tag=st==='morto'?'† dead':st?STN[st]:(act&&ACTN[act])||'';
+  el.hidden=false;el.style.setProperty('--c',c.color);
+  el.querySelector('.dn').textContent=(aidenHosts().includes(id)?'Aiden · ':'')+short(c.name);
+  el.querySelector('.dl').textContent=(pos[id]?LBY[pos[id]].name:'')+(hit&&hit.ch?` · ch. ${hit.ch}`:'');
+  el.querySelector('.dw').textContent=what+(tag?` (${tag})`:'');
+}
+/* ---------- caminhada no ritmo do relógio ---------- */
+const SPEED=3; // unidades do mapa por minuto do livro
+function locEntries(id){if(!LE[id])LE[id]=allEntries().filter(e=>e.c===id&&LBY[e.l]).sort((a,b)=>tm(a.t)-tm(b.t));return LE[id]}
+let LE={};
+const TELE=new Set(['plague','lagrima']);const VIL=new Set(['daniel','lacaio','lagrima']);
+function walkPlan(id,T){
+  if(S.mode!=='time'||TELE.has(id))return null;
+  const es=locEntries(id);let i=-1;for(let k=0;k<es.length;k++)if(tm(es[k].t)<=T)i=k;
+  if(i<0||i>=es.length-1)return null;const A=es[i],N=es[i+1];if(N.l===A.l)return null;
+  const st=ST[id];if(st==='morto'||st==='apagado'||st==='dormindo'||st==='acamado')return null;
+  const nodes=route(A.l,N.l),ids=[A.l,...nodes,N.l];let len=0;
+  for(let k=1;k<ids.length;k++){if((ids[k-1]==='st_b'&&ids[k]==='st_t')||(ids[k-1]==='st_t'&&ids[k]==='st_b'))continue;const a=NODE(ids[k-1]),b=NODE(ids[k]);len+=Math.hypot(a[0]-b[0],a[1]-b[1])}
+  const tN=tm(N.t),start=Math.max(tm(A.t),tN-len/SPEED);
+  if(T<start||T>=tN)return null;
+  return {ids,f:(T-start)/(tN-start||1)};
+}
+function walkAt(id,g){
+  const T=S.Tf??S.T,w=walkPlan(id,T);
+  if(!w){if(g._walking){g._walking=false;g.classList.remove('walk')}return false}
+  if(!g.dataset.at)return false;
+  const start=g._walkFrom&&g._walkKey===w.ids.join()?g._walkFrom:(g._walkFrom=g._cur?g._cur.slice():g.dataset.at.split(',').map(Number),g._walkKey=w.ids.join(),g._walkFrom);
+  const pts=[start,...w.ids.slice(1).map(SP)],fl=w.ids.map(NODEF),seg=[0];
+  for(let k=1;k<pts.length;k++){const tele=(w.ids[k-1]==='st_b'&&w.ids[k]==='st_t')||(w.ids[k-1]==='st_t'&&w.ids[k]==='st_b');seg.push(seg[k-1]+(tele?0:Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1])))}
+  const d=w.f*seg[seg.length-1];let k=1;while(k<seg.length-1&&seg[k]<d)k++;
+  const a=pts[k-1],b=pts[k],u=(d-seg[k-1])/((seg[k]-seg[k-1])||1),x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;
+  MOV.delete(g);setPos(g,[x,y]);
+  const fa=fl[k-1],fb=fl[k];g._f=fa===fb?fa:(u<1?fa:fb);if(fa>=0&&fb>=0&&fa!==fb)g._f=fb;
+  g.style.display=!g._hide&&(g._f<0||g._f===S.floor)?'':'none';
+  if(Math.abs(b[0]-a[0])>.5){const dir=b[0]<a[0]?'-1':'1';if(g.dataset.dir!==dir)face(g,dir)}
+  g._walking=true;g.classList.toggle('walk',!!S.playing);
+  return true;
+}
+function walkFrame(){if(S.follow||S.sel)infoCard();for(const id in tokEls){const g=tokEls[id];if(g._hide||g._busy||MOV.has(g)&&MOV.get(g).keep)continue;const was=g._walking;if(!walkAt(id,g)&&was){g._walkFrom=null;const at=g.dataset.at.split(',').map(Number);if(g._cur&&Math.hypot(g._cur[0]-at[0],g._cur[1]-at[1])>1)moveTo(g,[at],500,[g._f,g._f]);}}}
+/* ---------- caminhar e atacar ---------- */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const STN={ferido:'wounded',apagado:'unconscious',dormindo:'asleep',acamado:'wounded, in bed',morto:'dead',ok:'recovered'};
+const ACTN={"lendo":"reading","escrevendo":"writing","comendo":"eating","bebendo":"drinking","brindando":"toasting / giving a speech","fumando":"smoking","cacando":"hunting","dancando":"dancing","investigando":"investigating","pintando":"painting","chorando":"crying","limpando":"cleaning","cozinhando":"cooking","correndo":"running / fleeing"};
+const ARMAS={faca:'knife',revolver:'revolver',punhos:'fists',objeto:'heavy object'};
+const MOV=new Map();let raf=0;
+function setPos(g,p){g._cur=[p[0],p[1]];g.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`}
+function face(g,d){g.dataset.dir=d;const k=F*(g._s||1);g.querySelector('.fig').setAttribute('transform',`scale(${k*d},${k})`)}
+function moveTo(g,pts,dur,fls){
+  return new Promise(res=>{
+    const old=MOV.get(g);if(old){MOV.delete(g);old.res()}
+    const path=[g._cur.slice(),...pts],cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+    const total=cum[cum.length-1];if(total<.5||RM){setPos(g,pts[pts.length-1]);if(fls)g._f=fls[fls.length-1];visTok(g);return res()}
+    dur=dur||Math.min(2600,Math.max(450,total/230*1000));
+    MOV.set(g,{path,cum,total,t0:performance.now(),dur,res,fls:fls&&fls.length===path.length?fls:null});g.classList.add('walk');if(!raf)raf=requestAnimationFrame(tick);
+  });
+}
+function tick(now){
+  for(const [g,m] of MOV){
+    const k=Math.min(1,(now-m.t0)/m.dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,d=e*m.total;let i=1;while(i<m.cum.length-1&&m.cum[i]<d)i++;
+    const a=m.path[i-1],b=m.path[i],f=(d-m.cum[i-1])/((m.cum[i]-m.cum[i-1])||1);setPos(g,[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);
+    if(Math.abs(b[0]-a[0])>.5){const dir=b[0]<a[0]?'-1':'1';if(g.dataset.dir!==dir)face(g,dir)}
+    if(m.fls){const fa=m.fls[i-1],fb=m.fls[i];g._f=fa===fb?fa:fa>=0&&fb>=0?(f>.5?fb:fa):fa>=0?fa:fb;
+      const vis=!g._hide&&((fa<0&&fb<0)||fa===S.floor||fb===S.floor);g.style.display=vis?'':'none'}
+    if(k>=1){MOV.delete(g);g.classList.remove('walk');if(m.fls)g._f=m.fls[m.fls.length-1];visTok(g);m.res()}
+  }
+  raf=MOV.size?requestAnimationFrame(tick):0;
+}
+const wait=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,50):ms));
+function fx(html){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','fx');g.innerHTML=html;$('#toks').appendChild(g);setTimeout(()=>g.remove(),900);return g}
+function shadowTok(at){/*sombra*/
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','tk anon');g.dataset.dir='1';
+  g.innerHTML=`<g class="fig" transform="scale(${F})" style="filter:brightness(0) opacity(.88)">${fig(L('robusto','terno','#111111','curto','preto','escura',['chapeu']),'#000000','')}</g>`;
+  $('#toks').appendChild(g);setPos(g,at);return g;
+}
+let ATKF=0; // só mexe a câmera quando o ataque é pedido ou envolve quem você segue
+async function runAttack(e,demo){
+  const V=tokEls[e.alvo],cb=CBY();if(!V||V.style.display==='none')return;
+  let A=e.c?tokEls[e.c]:null,anon=false;
+  if(!A){const v=V._cur;A=shadowTok([v[0]-40,v[1]+6]);anon=true;A.style.opacity=0;A.style.transition='opacity .4s';requestAnimationFrame(()=>A.style.opacity=1)}
+  if(A.style.display==='none')return;
+  if(A._busy)return;A._busy=1;
+  const mine=demo||ATKF>performance.now()||[e.c,e.alvo].includes(S.follow)||[e.c,e.alvo].includes(S.sel);
+  const was=mine&&S.playing;if(was){S.playing=null;$('#play').textContent='▶'}
+  toast(anon?`${short(cb[e.alvo].name)} is attacked!`:`${short(cb[e.c].name)} attacks ${short(cb[e.alvo].name)}!`);
+  if(V._lock===undefined)V._lock=demo?ST[e.alvo]||'':stateAt(e.alvo,tm(e.t)-1);V._lockT=performance.now();
+  V.querySelector('.fig').innerHTML=fig(lookOf(cb[e.alvo]),cb[e.alvo].color,V._lock);V.dataset.k='';V.classList.remove('dead','out');
+  if(!RM&&mine){const vv=V._cur;fly(vv[0],vv[1]-14,Math.min(VB.w,440))}
+  for(let i=0;i<40&&(MOV.has(A)||MOV.has(V));i++)await wait(100);
+  const home=A._cur.slice(),v=V._cur,side=home[0]<=v[0]?-1:1,ls=(VB.w/(svg.clientWidth||900));
+  const gun=e.arma==='revolver',stand=[v[0]+side*(gun?34:13),v[1]+2];
+  $('#toks').appendChild(A);
+  A._busy=1;await moveTo(A,[stand],gun?500:420);face(A,String(-side));face(V,String(side));
+  // arma na mão
+  const arm=A.querySelector('.armR'),hand=arm&&arm.querySelector('circle:last-of-type');
+  if(arm&&hand){const hx=+hand.getAttribute('cx'),hy=+hand.getAttribute('cy');
+    arm.insertAdjacentHTML('beforeend',e.arma==='knife'?`<g class="wpn"><path d="M${hx-.4},${hy} L${hx+.6},${hy+7.5} L${hx+1.5},${hy}Z" fill="#e8eef2" stroke="#6b7a85" stroke-width=".3"/><rect x="${hx-.7}" y="${hy-1.6}" width="2.4" height="1.8" fill="#3a2414"/></g>`
+      :gun?`<g class="wpn"><rect x="${hx-.6}" y="${hy-.4}" width="1.6" height="5.8" fill="#2a2a2e"/><rect x="${hx-.8}" y="${hy-1}" width="2.4" height="2.4" rx=".5" fill="#5a3d28"/></g>`
+      :e.arma==='objeto'?`<g class="wpn"><rect x="${hx-.6}" y="${hy-1}" width="1.6" height="7" fill="#7a5a3a"/><rect x="${hx-1.8}" y="${hy+5}" width="4" height="3" rx=".6" fill="#8d8a82"/></g>`:''); }
+  A.classList.add(gun?'gun':'atk');
+  await wait(gun?330:300);
+  const fs=1/(svg.clientWidth/VB.w),cy=v[1]-18*F,sd=-side;
+  if(gun){const hx=A._cur[0]+sd*-1*8*F*-1,hy=A._cur[1]-22*F;
+    fx(`<line class="tr" x1="${A._cur[0]+side*-1*9*F*-1}" y1="${hy}" x2="${v[0]}" y2="${cy}" stroke="#ffe08a" stroke-width="${1.6*fs}"/><g transform="translate(${A._cur[0]-side*9*F},${hy}) scale(${fs})"><polygon class="pop" points="0,-9 3,-3 10,-4 4,1 7,8 0,3 -7,8 -4,1 -10,-4 -3,-3" fill="#fff3b0" stroke="#e07a1a" stroke-width="1.2"/></g><g transform="translate(${A._cur[0]-side*9*F},${hy-22*fs}) scale(${fs})"><text class="pop" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="16" fill="#fff3b0" stroke="#1b1406" stroke-width="3" paint-order="stroke">BANG!</text></g>`)}
+  else fx(`<g transform="translate(${v[0]},${cy}) scale(${fs})">${e.arma==='knife'?'<path class="sl" d="M-16,-14 Q2,-4 14,14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path class="sl" d="M-16,-14 Q2,-4 14,14" stroke="#b3122e" stroke-width="1.8" fill="none" stroke-linecap="round"/>':''}<polygon class="pop" points="0,-14 4,-5 14,-6 6,1 10,12 0,5 -10,12 -6,1 -14,-6 -4,-5" fill="#fff3b0" stroke="#b3122e" stroke-width="1.5"/></g>`);
+  V.classList.add('hit');await wait(450);V.classList.remove('hit');
+  const nst=demo?(e.res||'ferido'):(ST[e.alvo]||e.res||'ferido');V.classList.toggle('out',nst==='apagado'||nst==='dormindo'||nst==='acamado');V.classList.toggle('dead',nst==='morto');
+  V.querySelector('.fig').innerHTML=fig(lookOf(cb[e.alvo]),cb[e.alvo].color,nst);
+  await wait(gun?400:250);A.classList.remove('atk','gun');A.querySelectorAll('.wpn').forEach(w=>w.remove());
+  if(anon){A.style.opacity=0;await wait(450);A.remove()}else await moveTo(A,[home],450);
+  await wait(demo?1600:0);
+  delete V._lock;V.dataset.k='';A._busy=0;
+  if(was&&!S.playing){S.Tf=S.T;$('#play').click()}else apply();
+}
+function replayAttack(e){
+  if(!e)return;ATKF=performance.now()+4000;if(S.mode!=='time')setMode('time');
+  S.T=Math.max(180,tm(e.t)-5);$('#rng').value=S.T;apply();
+  setTimeout(()=>{S.T=tm(e.t);$('#rng').value=S.T;apply();const v=tokEls[e.alvo||e.c];if(v&&v.dataset.at){const [x,y]=v.dataset.at.split(',').map(Number);fly(x,y-14,420)}},MOV.size?1200:200);
+}
+$('#eDemo').onclick=()=>{
+  const a=$('#eC').value,v=$('#eA').value;if(!v||a===v){msg('Pick the attacker (Character) and the victim (Attacks whom?).');return}
+  if(!tokEls[a]||!tokEls[v]||!pos[a]||!pos[v]){msg('Both need to be on the map at this time.');return}
+  S.hidden.delete(a);S.hidden.delete(v);
+  const [x,y]=tokEls[v].dataset.at.split(',').map(Number);fly(x,y-14,420);
+  setTimeout(()=>runAttack({c:a,alvo:v,arma:$('#eW').value,res:$('#eR').value,t:fmt(curT())},true),800);
+};
+/* ---------- onde está Aiden ---------- */
+function aidenHosts(){if(S.scene==='past')return []; // por capítulo: o narrador; por horário: todo hospedeiro cujo dia já começou e que está acordado
+  if(S.mode==='chap'){const c=sortedCh()[S.ci];return c?[c.host]:[]}
+  const T=S.T,cb=CBY(),seen=[];
+  for(const c of [...D.chapters].sort((a,b)=>a.n-b.n)){if(!cb[c.host]||seen.includes(c.host))continue;
+    const ts=D.chapters.filter(x=>x.host===c.host).map(x=>tm(x.t)),st=stateAt(c.host,T);
+    if(Math.min(...ts)<=T&&st!=='morto'&&st!=='dormindo'&&st!=='apagado')seen.push(c.host)}
+  return seen;
+}
+let aidI=-1;
+function fly(cx,cy,w){
+  const a={x:VB.x,y:VB.y,w:VB.w},W=svg.clientWidth,H=svg.clientHeight,tw=Math.min(w,VB.w),th=tw*H/W,b={x:cx-tw/2,y:cy-th/2,w:tw},t0=performance.now(),D0=matchMedia('(prefers-reduced-motion:reduce)').matches?1:750;
+  const n=fly.n=(fly.n||0)+1;const step=t=>{if(fly.n!==n)return;const k=Math.min(1,(t-t0)/D0),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;VB.x=a.x+(b.x-a.x)*e;VB.y=a.y+(b.y-a.y)*e;VB.w=a.w+(b.w-a.w)*e;setVB();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),3800)}
+$('#vChar').onclick=()=>{const id=S.follow||S.sel;if(!id){toast('Tap a character first to choose who to follow up close.');return}const g=tokEls[id];if(!g||!g._cur||g.style.display==='none'){findChar(id)}else{S.sel=id;follow(id);apply()}setTimeout(()=>{const g2=tokEls[id];if(g2&&g2._cur)fly(g2._cur[0],g2._cur[1]-14,170)},60)};
+$('#folX').onclick=()=>{S.sel=null;unfollow();apply()};
+function findChar(id){
+  const c=CBY()[id];if(!c)return;S.hidden.delete(id);apply();const g=tokEls[id];
+  if(!pos[id]||!g||!g.dataset.at){
+    const T=curT(),ts=allEntries().filter(e=>e.c===id&&LBY[e.l]).map(e=>tm(e.t)).sort((a,b)=>a-b),nx=ts.find(t=>t>T);
+    if(nx==null){toast(`${short(c.name)} has no recorded place yet.`);return}
+    if(S.mode!=='time')setMode('time');stop();S.T=S.Tf=nx;$('#rng').value=nx;apply();
+    toast(`${short(c.name)} first appears at ${fmt(nx)}. Jumped to that time.`);
+  }
+  const g2=tokEls[id];if(!g2||!g2.dataset.at)return;
+  setFloor(Math.max(0,floorOf(pos[id])));S.sel=id;follow(id);apply();const [x,y]=g2.dataset.at.split(',').map(Number);fly(x,y-14,380);spot(g2);
+  const st=ST[id];if(pos[id])toast(`${short(c.name)} · ${LBY[pos[id]].name}`+(st?` · ${STN[st]||st}`:ACT[id]?` · ${ACTN[ACT[id]]}`:''));
+}
+const fndId=id=>id==='evelyn'&&SPOIL&&S.scene!=='past'?'madeline':id; // com spoilers, "Evelyn" leva à verdadeira Evelyn disfarçada
+document.querySelectorAll('.fnd').forEach(b=>{b.onclick=()=>findChar(fndId(b.dataset.id))});
+function paintFinds(){const cb=CBY();document.querySelectorAll('.fnd').forEach(b=>{const c=cb[fndId(b.dataset.id)];b.style.display=c?'':'none';if(c){const k=JSON.stringify([c.id,lookOf(c)]);if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=mini(c,'')+'<span>'+esc(b.dataset.id==='evelyn'?'Evelyn':short(c.name).split(' ')[0])+'</span>'}}})}
+let aidKey='';
+const spot=g=>{g.classList.add('spot');clearTimeout(g._s);g._s=setTimeout(()=>g.classList.remove('spot'),4000)};
+const aidFind=()=>{
+  const all=aidenHosts(),cb=CBY();
+  if(!all.length){$('#clkSub').textContent='Add chapters with a narrator so the map knows where Aiden is.';return}
+  all.forEach(id=>S.hidden.delete(id));apply();
+  const ids=all.filter(id=>pos[id]&&tokEls[id]&&tokEls[id].dataset.at);
+  if(!ids.length){$('#clkSub').textContent=`Aiden is in ${all.map(id=>short(cb[id].name)).join(', ')}, with no recorded place at ${fmt(curT())}.`;return}
+  const key=ids.join()+curT();if(key!==aidKey){aidKey=key;aidI=-1}
+  aidI=ids.length>1?(aidI+1)%(ids.length+1):0;
+  const at=id=>tokEls[id].dataset.at.split(',').map(Number);
+  if(ids.length>1&&aidI===0){
+    const ps=ids.map(at),xs=ps.map(q=>q[0]),ys=ps.map(q=>q[1]),W=svg.clientWidth,H=svg.clientHeight;
+    fly((Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2-14,Math.max(380,Math.max(...xs)-Math.min(...xs)+160,(Math.max(...ys)-Math.min(...ys)+200)*W/H));
+    ids.forEach(id=>spot(tokEls[id]));
+    $('#clkSub').textContent=`At ${fmt(curT())}, Aiden is in ${ids.length} bodies: ${ids.map(id=>short(cb[id].name)).join(', ')}. Tap again to see them one by one.`;return}
+  const id=ids[ids.length>1?aidI-1:0];if(floorOf(pos[id])>=0)setFloor(floorOf(pos[id]));const [x,y]=at(id);fly(x,y-14,380);spot(tokEls[id]);
+  $('#clkSub').textContent=`Aiden in ${short(cb[id].name)}'s body · ${LBY[pos[id]].name}`+(ids.length>1?` (${aidI} of ${ids.length})`:'');
+};
+/* ---------- personagens ---------- */
+function select(id){if(S.sel===id){S.sel=null;unfollow()}else{S.sel=id;S.hidden.delete(id);follow(id)}apply()}
+function follow(id){S.follow=id;const c=CBY()[id];$('#fol').style.display='';$('#folN').textContent=c?short(c.name):'';if(VB.w>480){const g=tokEls[id];if(g&&g._cur)fly(g._cur[0],g._cur[1]-14,420)}setTimeout(()=>{if(!S.followRaf)S.followRaf=requestAnimationFrame(followTick)},RM?0:760)}
+function unfollow(){S.follow=null;$('#fol').style.display='none'}
+function followTick(){S.followRaf=0;const g=S.follow&&tokEls[S.follow];if(!g)return;if(g._f===0||g._f===1){if(g._f!==S.floor)setFloor(g._f)}if(g._cur&&!g._hide){const tx=g._cur[0],ty=g._cur[1]-14,cx=VB.x+VB.w/2,cy=VB.y+VB.h/2;if(Math.hypot(tx-cx,ty-cy)>.5){VB.x+=(tx-cx)*.12;VB.y+=(ty-cy)*.12;setVB()}}S.followRaf=requestAnimationFrame(followTick)}
+function renderChips(){
+  const list=dchars().sort((a,b)=>b.host-a.host);
+  $('#chips').innerHTML=list.map(c=>{const p=pos[c.id];return `<button class="chip ${S.hidden.has(c.id)?'off':''} ${S.sel===c.id?'on':''} ${ST[c.id]==='morto'?'gone':''}" data-id="${esc(c.id)}" style="--c:${esc(c.color)}">${mini(c,ST[c.id])}${esc(short(c.name))}<em>${ST[c.id]==='morto'?'† dead · ':ST[c.id]?STN[ST[c.id]]+' · ':ACT[c.id]?(ACTN[ACT[c.id]]||'')+' · ':''}${p?esc(LBY[p].name):'—'}</em></button>`}).join('');
+  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{select(b.dataset.id);if(S.sel)$('.stage').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+}
+function renderItin(){
+  const c=CBY()[S.sel];
+  if(!c){$('#itT').textContent='Trajeto';$('#itin').innerHTML='<p class="muted">Pick a character to see where they went that day.</p>';return}
+  $('#itT').textContent='Route of '+short(c.name);
+  const cb=CBY(),es=allEntries().filter(e=>e.c===c.id).sort((a,b)=>tm(a.t)-tm(b.t));
+  let lastIdx=-1;es.forEach((e,j)=>{if(tm(e.t)<=curT())lastIdx=j});
+  $('#itin').innerHTML=es.length?`<ul class="it" style="--c:${esc(c.color)}">${es.map((e,j)=>`<li class="${j===lastIdx?'now':''}"><button class="del" data-i="${e.i}" aria-label="Delete entry">×</button><b>${esc(e.t)}</b> · ${esc((LBY[e.l]||{name:e.l}).name)}${e.ch?` <small>ch. ${esc(e.ch)}</small>`:''}${e.st==='morto'?' <small style="color:var(--blood)">† dead</small>':e.st==='acamado'?' <small style="color:var(--blood)">wounded, in bed</small>':e.st==='ferido'||e.st==='apagado'||e.st==='dormindo'?` <small style="color:var(--blood)">${STN[e.st]}</small>`:e.st==='ok'?' <small>recovered</small>':''}${e.fala&&cb[e.fala]?` <small>talking with ${esc(short(cb[e.fala].name))}${e.ate?' until '+esc(e.ate):''}${e.assunto?': '+esc(e.assunto):''}</small>`:''}${e.act?` <small>· ${esc(ACTN[e.act]||e.act)}</small>`:''}${e.atacado?' <small style="color:var(--blood)">attacked</small>':''}${e.alvo&&cb[e.alvo]?` <small style="color:var(--blood)">attacks ${esc(short(cb[e.alvo].name))}${e.arma?' · '+esc(ARMAS[e.arma]||e.arma):''}</small>`:''}${e.n?`<br><small>${esc(e.n)}</small>`:''}${e.alvo||e.atacado||e.der&&!e.talk?'':''}</li>`).join('')}</ul>`:'<p class="muted">No entries yet.</p>';
+  $('#itin').querySelectorAll('.del').forEach(b=>b.onclick=()=>{D.entries.splice(+b.dataset.i,1);save();apply()});
+  $('#itin').querySelectorAll('.replay').forEach(b=>b.onclick=()=>replayAttack(D.entries[+b.dataset.i]));
+}
+
+/* ---------- capítulos ---------- */
+function renderChapStrip(){
+  const cb=CBY(),cs=sortedCh();
+  $('#chs').innerHTML=cs.map((c,i)=>`<button class="ch" data-i="${i}" style="--c:${esc((cb[c.host]||{color:'#888'}).color)}">${cb[c.host]?`<span style="float:right;margin:-2px -4px 0 6px">${mini(cb[c.host],'')}</span>`:''}Ch. ${esc(c.n)}<small><i></i>${esc(short((cb[c.host]||{name:'?'}).name))}</small></button>`).join('')||'<p class="muted">No chapters yet.</p>';
+  $('#chs').querySelectorAll('.ch').forEach(b=>b.onclick=()=>goCh(+b.dataset.i));
+}
+function renderChapCard(){
+  if(S.mode!=='chap')return;const c=sortedCh()[S.ci],cb=CBY();
+  $('#chT').textContent=c?`Chapter ${c.n}: ${(cb[c.host]||{name:'?'}).name}`:'—';
+  $('#chS').textContent=c?`${c.t} · ${c.s||''}`:'';
+  $('#chs').querySelectorAll('.ch').forEach(b=>{if(+b.dataset.i===S.ci)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+}
+function goCh(i){const n=sortedCh().length;if(!n)return;S.ci=Math.max(0,Math.min(n-1,i));apply();const b=$(`#chs .ch[data-i="${S.ci}"]`);if(b)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+$('#cPrev').onclick=()=>goCh(S.ci-1);$('#cNext').onclick=()=>goCh(S.ci+1);
+document.addEventListener('keydown',e=>{if(S.mode!=='chap'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowLeft')goCh(S.ci-1);if(e.key==='ArrowRight')goCh(S.ci+1)});
+
+/* ---------- modos e tempo ---------- */
+function setMode(m){S.mode=m;$('#mTime').setAttribute('aria-selected',m==='time');$('#mChap').setAttribute('aria-selected',m==='chap');$('#pTime').hidden=m!=='time';$('#pChap').hidden=m!=='chap';$('#chcard').hidden=m!=='chap';stop();if(m==='chap')renderChapStrip();apply()}
+$('#mTime').onclick=()=>setMode('time');$('#mChap').onclick=()=>{if(S.scene==='past'){toast('The past has no chapters: use the timeline.');return}setMode('chap')};
+$('#rng').oninput=e=>{S.T=+e.target.value;S.Tf=S.T;apply()};
+function stop(){S.playing=null;$('#play').textContent='▶';for(const id in tokEls)tokEls[id].classList.remove('walk')}
+S.speed=2.5;try{S.speed=+localStorage.getItem('blackheath-en-speed2')||2.5}catch(e){}
+$('#spd').value=String([0.5,1,2.5,5,10].includes(S.speed)?S.speed:2.5);S.speed=+$('#spd').value;
+$('#spd').onchange=e=>{S.speed=+e.target.value;try{localStorage.setItem('blackheath-en-speed2',S.speed)}catch(x){}};
+const barRO=new ResizeObserver(()=>{document.body.style.setProperty('--barh',($('#ctl').offsetHeight+8)+'px');document.body.style.setProperty('--hh',$('header').offsetHeight+'px')});barRO.observe($('#ctl'));barRO.observe($('header'));
+$('#play').onclick=()=>{if(S.playing)return stop();if(S.T>=1435)S.T=180;S.Tf=S.T;$('#play').textContent='❚❚';
+  const tok={};S.playing=tok;let last=performance.now();
+  const loop=now=>{if(S.playing!==tok)return;const dt=Math.min(100,now-last);last=now;S.Tf=Math.min(1435,(S.Tf??S.T)+S.speed*dt/1000);const n=Math.floor(S.Tf);
+    if(n!==S.T){S.T=n;$('#rng').value=S.T;apply()}else walkFrame();if(S.Tf>=1435){stop();return}requestAnimationFrame(loop)};requestAnimationFrame(loop)};
+$('#tNames').onclick=e=>{S.names=!S.names;e.currentTarget.setAttribute('aria-pressed',S.names);apply()};
+// escolher um grupo desfaz a seleção de um personagem só
+const groupPick=()=>{S.sel=null;unfollow()};
+$('#qAll').onclick=()=>{groupPick();S.hidden.clear();apply()};$('#qNone').onclick=()=>{groupPick();D.chars.forEach(c=>S.hidden.add(c.id));apply()};
+$('#qHosts').onclick=()=>{groupPick();S.hidden=new Set(D.chars.filter(c=>!c.host).map(c=>c.id));apply()};
+
+/* ---------- editor ---------- */
+const msg=t=>{$('#msg').textContent=t;clearTimeout(msg.h);msg.h=setTimeout(()=>$('#msg').textContent='',3500)};
+function fillSelects(){
+  const opt=a=>a.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');
+  $('#eC').innerHTML=opt(D.chars.map(c=>[c.id,c.name]));
+  $('#eL').innerHTML=opt(LOCS.map(l=>[l.id,l.name]));$('#eA').innerHTML='<option value="">Nobody</option>'+opt(D.chars.map(c=>[c.id,c.name]));$('#eF').innerHTML='<option value="">Nobody</option>'+opt(D.chars.map(c=>[c.id,c.name]));
+  $('#cH').innerHTML=opt([...D.chars].sort((a,b)=>b.host-a.host).map(c=>[c.id,c.name+(c.host?' ★':'')]));
+  $('#cList').innerHTML=sortedCh().map(c=>`<li><span>Ch. ${esc(c.n)} · ${esc(c.t)} · ${esc(short((CBY()[c.host]||{name:'?'}).name))}</span><button data-n="${esc(c.n)}" aria-label="Delete chapter">×</button></li>`).join('');
+  $('#cList').querySelectorAll('button').forEach(b=>b.onclick=()=>{D.chapters=D.chapters.filter(c=>String(c.n)!==b.dataset.n);S.ci=0;save();refresh()});
+}
+/* ---------- aparência ---------- */
+function lookForm(){
+  const opt=(o,sel)=>Object.entries(o).map(([v,t])=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`).join('');
+  const c=CBY()[$('#lkC').value]||D.chars[0];if(!c)return;const k=lookOf(c);
+  $('#lkB').innerHTML=opt(BUILDS,k.b);$('#lkR').innerHTML=opt(CLOTHES,k.r);$('#lkH').innerHTML=opt(HAIRS,k.h);
+  $('#lkHC').innerHTML=opt(Object.fromEntries(Object.keys(HAIRC).map(n=>[n,({preto:'Black',castanho:'Brown','castanho claro':'Light brown',loiro:'Blonde',ruivo:'Red',grisalho:'Grey',branco:'White'})[n]||n])),k.hc);
+  $('#lkS').innerHTML=opt({clara:'Fair',media:'Medium',morena:'Tan',escura:'Dark'},k.s);
+  $('#lkRC').value=/^#[0-9a-f]{6}$/i.test(k.rc)?k.rc:'#333333';$('#lkK').value=c.color;
+  $('#lkX').innerHTML='<legend>Details</legend>'+Object.entries(EXTRAS).map(([v,t])=>`<label><input type="checkbox" value="${esc(v)}" ${(k.x||[]).includes(v)?'checked':''}>${esc(t)}</label>`).join('');
+  $('#lkP').innerHTML=fig(k,c.color,'');
+}
+function lookSave(){
+  const c=CBY()[$('#lkC').value];if(!c)return;
+  c.look={b:$('#lkB').value,r:$('#lkR').value,rc:$('#lkRC').value,h:$('#lkH').value,hc:$('#lkHC').value,s:$('#lkS').value,x:[...$('#lkX').querySelectorAll('input:checked')].map(i=>i.value)};
+  c.color=$('#lkK').value;save();$('#lkP').innerHTML=fig(c.look,c.color,'');apply();
+}
+$('#lkC').onchange=lookForm;$('#fL').addEventListener('input',e=>{if(e.target.id!=='lkC')lookSave()});
+$('#lkReset').onclick=()=>{const c=CBY()[$('#lkC').value];if(c){delete c.look;save();lookForm();apply()}};
+function refresh(){fillSelects();paintFinds();const v=$('#lkC').value;$('#lkC').innerHTML=D.chars.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');if(v&&CBY()[v])$('#lkC').value=v;lookForm();renderChapStrip();apply()}
+$('#fE').onsubmit=e=>{e.preventDefault();const n=$('#eN').value;D.entries.push({c:$('#eC').value,t:$('#eT').value,l:$('#eL').value,n:$('#eX').value.trim(),ch:n?+n:null,st:$('#eS').value||undefined,alvo:$('#eA').value||undefined,res:$('#eA').value?$('#eR').value:undefined,arma:$('#eA').value||$('#eAt').checked?$('#eW').value:undefined,fala:$('#eF').value||undefined,act:$('#eAc').value||undefined,atacado:$('#eAt').checked?'?':undefined,ate:$('#eF').value&&$('#eU').value?$('#eU').value:undefined,assunto:$('#eF').value?$('#eAs').value.trim()||undefined:undefined});$('#eF').value='';$('#eAs').value='';$('#eAc').value='';$('#eAt').checked=false;$('#eU').value='';save();$('#eX').value='';$('#eS').value='';$('#eA').value='';S.sel=$('#eC').value;S.hidden.delete(S.sel);apply();msg('Entry added.')};
+$('#fC').onsubmit=e=>{e.preventDefault();const n=+$('#cN').value;D.chapters=D.chapters.filter(c=>+c.n!==n);D.chapters.push({n,host:$('#cH').value,t:$('#cT').value,s:$('#cS').value.trim()});save();S.ci=sortedCh().findIndex(c=>c.n===n);refresh();msg('Chapter '+n+' saved.')};
+function syncJson(){$('#json').value=JSON.stringify(D)}
+$('#dCopy').onclick=async()=>{syncJson();try{await navigator.clipboard.writeText($('#json').value);msg('Data copied.')}catch(e){$('#json').select();msg('Text selected: copy it by hand.')}};
+$('#dLoad').onclick=()=>{try{const d=JSON.parse($('#json').value);if(!valid(d))throw 0;D=d;save();S.ci=0;S.sel=null;refresh();msg('Data applied.')}catch(e){msg('That text doesn\'t look like valid map data.')}};
+$('#dReset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to erase your edits';b.style.background='var(--blood)';b.style.color='#fff';clearTimeout(b._t);b._t=setTimeout(()=>{delete b.dataset.arm;b.textContent='Restore original data';b.style.background='';b.style.color=''},4000);return}
+  delete b.dataset.arm;b.textContent='Restore original data';b.style.background='';b.style.color='';D=seed();save();S.ci=0;S.sel=null;refresh();msg('Original data restored.')};
+$('#spoil').setAttribute('aria-pressed',SPOIL);$('#spoil').textContent=SPOIL?'Spoilers: on':'Spoilers: off';
+$('#spoil').onclick=()=>{SPOIL=!SPOIL;try{localStorage.setItem('hardcastle-spoil',SPOIL?'1':'0')}catch(e){}$('#spoil').setAttribute('aria-pressed',SPOIL);$('#spoil').textContent=SPOIL?'Spoilers: on':'Spoilers: off';for(const id in tokEls)tokEls[id].dataset.k='';apply();toast(SPOIL?'Ending reveals shown.':'Ending reveals hidden.')};
+$('#reset').onclick=()=>{stop();unfollow();setFloor(0);S.T=S.Tf=180;$('#rng').value=180;S.ci=0;S.sel=null;S.hidden.clear();$('#here').style.display='none';for(const id in tokEls)delete tokEls[id].dataset.at;view('house');if(S.mode==='chap')renderChapStrip();apply();const b=$('#chs .ch');if(b)b.scrollIntoView({inline:'start',block:'nearest'})};
+
+setFloor(0);view('house');syncJson();refresh();paintFinds();
+}
+
+(function(){const g=document.getElementById('gate');let seen=false;try{seen=sessionStorage.getItem('hardcastle-gate')==='1'}catch(e){}
+if(seen){g.remove();return}document.body.style.overflow='hidden';
+const q=x=>document.querySelector(x);const go=sp=>{const b=q('#spoil');if(b&&(b.getAttribute('aria-pressed')==='true')!==sp)b.click();try{sessionStorage.setItem('hardcastle-gate','1')}catch(e){}g.remove();document.body.style.overflow=''};
+q('#gNo').onclick=()=>go(false);q('#gYes').onclick=()=>go(true);q('#gNo').focus()})();
+document.querySelectorAll('.skin a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('hardcastle-look',a.dataset.look)}catch(e){}}));
+try{localStorage.setItem('hardcastle-look','3d')}catch(e){}
+</script>
+</body>
+</html>
