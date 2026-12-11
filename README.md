@@ -4,7 +4,7 @@
 
 An unofficial, fan-made **interactive map** of Stuart Turton's murder mystery, in **pixel art** or **3D**. Watch the day of the masquerade ball at **Blackheath** unfold room by room: who sits in the library, who sneaks through the woods, who ends up face-down by the reflecting pool. 🎭
 
-### 👉 [Open the pixel map](https://aramtref.github.io/7-Deaths-of-Evelyn-Hardcastle-Map/) · [Open the 3D map](https://aramtref.github.io/7-Deaths-of-Evelyn-Hardcastle-Map/classic.html)
+### 👉 [Open the pixel map](https://heyjewelbeetle.github.io/7-Deaths-of-Evelyn-Hardcastle-Map/) · [Open the 3D map](https://heyjewelbeetle.github.io/7-Deaths-of-Evelyn-Hardcastle-Map/classic.html)
 
 🎨 **Two looks, same story.** Switch any time with the **Look: Pixel / 3D** buttons at the top:
 
@@ -70,7 +70,7 @@ Everything is **procedural pixel art**: no sprite sheets, no pasted pictures. �
 It's a static site with no build step: `index.html` is the pixel look, `classic.html` the 3D one. 🎉
 
 ```bash
-git clone https://github.com/aramtref/7-Deaths-of-Evelyn-Hardcastle-Map.git
+git clone https://github.com/HeyJewelBeetle/7-Deaths-of-Evelyn-Hardcastle-Map.git
 cd 7-Deaths-of-Evelyn-Hardcastle-Map
 python3 -m http.server 8000
 ```
