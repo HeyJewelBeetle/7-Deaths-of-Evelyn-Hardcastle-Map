@@ -2,9 +2,9 @@
 
 > 🔍 *Where was everyone when the clock struck eleven?*
 
-An unofficial, fan-made **pixel-art map** of Stuart Turton's murder mystery. Watch the day of the masquerade ball at **Blackheath** unfold room by room: who sits in the library, who sneaks through the woods, who ends up face-down by the reflecting pool. 🎭
+An unofficial, fan-made **interactive map** of Stuart Turton's murder mystery, in **pixel art** or **3D**. Watch the day of the masquerade ball at **Blackheath** unfold room by room: who sits in the library, who sneaks through the woods, who ends up face-down by the reflecting pool. 🎭
 
-### 👉 [Open the map](https://aramtref.github.io/7-Deaths-of-Evelyn-Hardcastle-Map/)
+### 👉 [Open the pixel map](https://aramtref.github.io/7-Deaths-of-Evelyn-Hardcastle-Map/) · [Open the 3D map](https://aramtref.github.io/7-Deaths-of-Evelyn-Hardcastle-Map/classic.html)
 
 🎨 **Two looks, same story.** Switch any time with the **Look: Pixel / 3D** buttons at the top:
 
@@ -38,12 +38,14 @@ The final twists stay hidden behind the **Spoilers** button, and the map asks be
 | 🟡 **Aiden's hosts** | Highlight the bodies Aiden wakes up in |
 | 🔴 **Villains** | Highlight the footman and his allies (spoiler!) |
 | 🕯️ **19 years earlier** | Replay the morning Thomas died by the lake |
-| 🔄 **Spin the house (3D look)** | Drag to rotate the model all the way round |
+| 🔄 **Spin the house (3D)** | Drag to rotate the model all the way round |
 | 👗 **Costumes** | Michael's sun mask, Evelyn's ball gown, and two very different Plague Doctors |
 
 ---
 
 ## 🎨 How it's drawn
+
+### 👾 Pixel look (`index.html`)
 
 Everything is **procedural pixel art**: no sprite sheets, no pasted pictures. 🧱
 
@@ -53,11 +55,19 @@ Everything is **procedural pixel art**: no sprite sheets, no pasted pictures. �
 - 🛟 On graphics cards that can't build its shaders, the map switches to a 2D canvas fallback with the same art.
 - 🧍 Every character is a little pixel figure built from the book's descriptions: hair, clothes, masks, hats, canes and all.
 
+### 🏰 3D look (`classic.html`)
+
+- 🧭 An isometric SVG model of the house and grounds that you can **spin a full 360°**.
+- 🪜 Both floors are stacked with stairs and doors, laid out after the book's own map.
+- 🛋️ Furniture, beds and sofas in 3D; the sky changes colour with the hour.
+- 💥 Little animations for walking, talking, attacks, sleeping and fainting.
+- 📱 One self-contained file: no engine, works in any browser.
+
 ---
 
 ## 🚀 Run it locally
 
-It's a static site with no build step. 🎉
+It's a static site with no build step: `index.html` is the pixel look, `classic.html` the 3D one. 🎉
 
 ```bash
 git clone https://github.com/aramtref/7-Deaths-of-Evelyn-Hardcastle-Map.git
