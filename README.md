@@ -1,1 +1,72 @@
-# 7-Deaths-of-Evelyn-Hardcastle-Map
+# 🕰️ The 7½ Deaths of Evelyn Hardcastle: Hour by Hour
+
+> 🔍 *Where was everyone when the clock struck eleven?*
+
+An unofficial, fan-made **pixel-art map** of Stuart Turton's murder mystery. Watch the day of the masquerade ball at **Blackheath** unfold room by room: who sits in the library, who sneaks through the woods, who ends up face-down by the reflecting pool. 🎭
+
+### 👉 [Open the map](https://aramtref.github.io/7-Deaths-of-Evelyn-Hardcastle-Map/)
+
+---
+
+## ⚠️ Spoiler warning
+
+This map follows **the whole book**: even the basic view shows who gets hurt, who dies, and when. 📖 Read the novel first if you can!
+
+The final twists stay hidden behind the **Spoilers** button, and the map asks before it shows them. 🙈
+
+---
+
+## ✨ What you can do
+
+| | |
+|---|---|
+| ⏯️ **Play the day** | Press ▶ and watch everyone walk the halls in step with the story clock |
+| 📚 **Go chapter by chapter** | Jump through all 60 chapters and see who narrates each one |
+| 👣 **Follow someone** | Tap any figure (or its name in the list) and the camera tracks them, with their full route for the day |
+| 🔎 **Character close-up** | Zoom right in on whoever you're following |
+| 🏚️ **Two floors** | Switch between the ground floor and the first floor; people climb the stairs and use the doors |
+| 🗺️ **The whole estate** | Zoom out to the lake, the forest, the graveyard, the stables, the gatehouse and the wishing well |
+| 🌅 **Day and night** | The light follows the clock: dawn, noon, an orange dusk, then lamps glowing in every window 🕯️ |
+| 💬 **Who's talking** | Little speech bubbles when characters meet, and *z z* when someone sleeps 😴 |
+| 🟡 **Aiden's hosts** | Highlight the bodies Aiden wakes up in |
+| 🔴 **Villains** | Highlight the footman and his allies (spoiler!) |
+| 🕯️ **19 years earlier** | Replay the morning Thomas died by the lake |
+| 👗 **Costumes** | Michael's sun mask, Evelyn's ball gown, and two very different Plague Doctors |
+
+---
+
+## 🎨 How it's drawn
+
+Everything is **procedural pixel art**: no sprite sheets, no pasted pictures. 🧱
+
+- 🏛️ The house is a roofless dollhouse seen from above: marble checkerboard hall, polished ballroom, library shelves, bedrooms with their beds and rugs.
+- 🌲 Trees, hedges, headstones and roofs are painted from shapes, forms and materials, then **lit** by the engine.
+- 💡 Light and shadows are computed with the **pixelcore** WebGL2 engine (in `engine/`).
+- 🛟 On graphics cards that can't build its shaders, the map switches to a 2D canvas fallback with the same art.
+- 🧍 Every character is a little pixel figure built from the book's descriptions: hair, clothes, masks, hats, canes and all.
+
+---
+
+## 🚀 Run it locally
+
+It's a static site with no build step. 🎉
+
+```bash
+git clone https://github.com/aramtref/7-Deaths-of-Evelyn-Hardcastle-Map.git
+cd 7-Deaths-of-Evelyn-Hardcastle-Map
+python3 -m http.server 8000
+```
+
+Then open **http://localhost:8000** 🌐
+
+---
+
+## 📌 Notes
+
+- 🔢 Chapter numbers follow the **Brazilian edition** and may differ slightly in yours.
+- ⏱️ Times the book doesn't state are marked as approximate.
+- 🙏 This is a fan project, **not affiliated** with Stuart Turton or his publishers. All characters and events belong to the novel *The 7½ Deaths of Evelyn Hardcastle* (*The Seven Deaths of Evelyn Hardcastle* in some countries).
+
+---
+
+<p align="center">🎭 Made with love for a book that keeps you guessing 🎭</p>
